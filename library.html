@@ -75,16 +75,17 @@
 }
 
 /* Book Cover */
-.book-cover {
-    height: 320px;
-    background: linear-gradient(135deg, #ffe6ef, #e5f2ff);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    box-sizing: border-box;
-}
+    .book-cover {
+        width: 100%;
+        height: auto;
+        background: white;
+    }
+
+    .book-cover img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
 
 .book-cover span {
     color: #e88eae;
@@ -167,10 +168,9 @@
 
         <div class="book-card">
             <div class="book-cover">
-                <span>LEVEL 0</span>
-                <h2>My First Japanese Story</h2>
-                <p>BOOK 1</p>
-            </div>
+            <img src="images/book-covers/Level 0 - Book 1 Cover.png"
+            alt="Level 0 - Book 1 Cover">
+        </div>
         
             <div class="book-info">
                 <h3>My First Japanese Story</h3>
