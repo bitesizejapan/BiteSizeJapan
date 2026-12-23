@@ -129,15 +129,19 @@
 }
 
 /* Read Button */
-.book-info button {
-    background-color: #e88eae;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-    margin-top: 15px;
-}
+    .read-button {
+        display: inline-block;
+        background-color: #e88eae;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        margin-top: 15px;
+    }
+
+    .read-button:hover {
+        background-color: #d87598;
+    }
 
 .book-info button:hover {
     background-color: #d87598;
@@ -177,7 +181,7 @@
                 <p>A simple story for beginner Japanese learners.</p>
                 <span class="level">Level 0 • Book 1</span>
                 <br>
-                <button>Read Book</button>
+                <a href="reader.html" class="read-button">Read Book</a>
             </div>
         </div>
 
