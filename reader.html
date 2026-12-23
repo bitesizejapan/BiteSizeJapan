@@ -13,8 +13,8 @@
 
     <h1>Bite Size Japan Reader</h1>
 
-    <p>Loading your book...</p>
-
+    <p id="loading-message">Loading your book...</p>
+    
     <canvas id="pdf-page"></canvas>
 
     <!-- PDF.js Library -->
@@ -33,6 +33,7 @@
         pdfjsLib.getDocument(pdfUrl).promise.then(function(pdf) {
 
             console.log("PDF loaded successfully!");
+            document.getElementById("loading-message").textContent = "Book loaded successfully!";
             console.log("Total pages:", pdf.numPages);
 
             // Load the first page
