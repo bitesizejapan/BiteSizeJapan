@@ -38,44 +38,101 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
     <script>
+// Location of our PDF
+const pdfUrl = "books/level-0/Level%200%20-%20Book%201.pdf";
 
-        // Google Drive PDF location
-        const pdfUrl = "books/level-0/Level%200%20-%20Book%201.pdf";
-        
-        // Set up PDF.js
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+// Set up PDF.js
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-        // Load the PDF
-        pdfjsLib.getDocument(pdfUrl).promise.then(function(pdf) {
+// Load the PDF
+pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
-            console.log("PDF loaded successfully!");
-            document.getElementById("loading-message").textContent = "Book loaded successfully!";
-            console.log("Total pages:", pdf.numPages);
+    console.log("PDF loaded successfully!");
+    console.log("Total pages:", pdf.numPages);
 
-            // Load the first page
-            pdf.getPage(1).then(function(page) {
+    // Find our flipbook container
+    const flipbookContainer = document.getElementById("flipbook");
 
-                const canvas = document.getElementById("pdf-page");
-                const context = canvas.getContext("2d");
+    // Store all our individual book pages
+    const bookPages = [];
 
-                const viewport = page.getViewport({ scale: 1.5 });
+    // Go through every page in the PDF
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
+        // Get the current PDF page
+        const page = await pdf.getPage(pageNumber);
 
-                page.render({
-                    canvasContext: context,
-                    viewport: viewport
-                });
+        // Create a book page
+        const pageElement = document.createElement("div");
+        pageElement.className = "page";
 
-            });
+        // Create a canvas for the PDF page
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
 
-        }).catch(function(error) {
+        // Calculate page dimensions
+        const originalViewport = page.getViewport({ scale: 1 });
 
-            console.error("PDF loading failed:", error);
+        const scale = Math.min(
+            400 / originalViewport.width,
+            560 / originalViewport.height
+        );
 
-        });
+        const viewport = page.getViewport({ scale: scale });
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        // Render the PDF page onto the canvas
+        await page.render({
+            canvasContext: context,
+            viewport: viewport
+        }).promise;
+
+        // Add canvas to our book page
+        pageElement.appendChild(canvas);
+
+        // Add book page to our collection
+        bookPages.push(pageElement);
+    }
+
+    // Create the flipbook
+    const pageFlip = new St.PageFlip(flipbookContainer, {
+
+        width: 400,
+        height: 560,
+
+        size: "stretch",
+
+        minWidth: 300,
+        maxWidth: 800,
+
+        minHeight: 420,
+        maxHeight: 1120,
+
+        showCover: true,
+        mobileScrollSupport: false
+
+    });
+
+    // Load all PDF pages into StPageFlip
+    pageFlip.loadFromHTML(bookPages);
+
+    // Update loading message
+    document.getElementById("loading-message").textContent =
+        "Your book is ready!";
+
+    console.log("Flipbook created successfully!");
+
+}).catch(function(error) {
+
+    console.error("PDF loading failed:", error);
+
+    document.getElementById("loading-message").textContent =
+        "Sorry, we couldn't load your book.";
+
+});
 
     </script>
 
