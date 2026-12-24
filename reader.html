@@ -192,14 +192,20 @@ pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
     // Previous page button
     document.getElementById("previous-button").addEventListener("click", function() {
-        console.log("Previous button clicked!");
-        pageFlip.flipPrev();
-    });
+
+    console.log("Current page:", pageFlip.getCurrentPageIndex());
+
+    pageFlip.flipPrev();
+
+});
     
     // Next page button
     document.getElementById("next-button").addEventListener("click", function() {
-        console.log("Next button clicked!");
+    
+        console.log("Current page:", pageFlip.getCurrentPageIndex());
+    
         pageFlip.flipNext();
+    
     });
 
     // Update loading message
