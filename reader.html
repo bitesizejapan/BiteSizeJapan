@@ -104,9 +104,6 @@
 
     <div id="page-controls">
     <button id="previous-button">← Previous</button>
-    <button id="next-button" onclick="alert('The Next button works!')">
-        Next →
-    </button>
     </div>
     
     <!-- PDF.js Library -->
@@ -198,12 +195,12 @@ pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
 // Previous page button
 document.getElementById("previous-button").onclick = function() {
-    pageFlip.flipPrev("top");
+    pageFlip.flipPrev();
 };
 
 // Next page button
 document.getElementById("next-button").onclick = function() {
-    pageFlip.flipNext("top");
+    pageFlip.flipNext();
 };
 
 console.log("BUTTON LISTENERS ATTACHED!");
