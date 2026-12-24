@@ -102,7 +102,9 @@
 
     <div id="page-controls">
     <button id="previous-button">← Previous</button>
-    <button id="next-button">Next →</button>
+    <button id="next-button" onclick="alert('The Next button works!')">
+        Next →
+    </button>
     </div>
     
     <!-- PDF.js Library -->
@@ -119,7 +121,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 // Load the PDF
 pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
-    console.log("VERSION 1.0");
+    console.log("VERSION 1.1");
     console.log("PDF loaded successfully!");
     console.log("PDF SCRIPT IS RUNNING!");
     console.log("Total pages:", pdf.numPages);
