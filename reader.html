@@ -120,6 +120,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
     console.log("PDF loaded successfully!");
+    console.log("PDF SCRIPT IS RUNNING!");
     console.log("Total pages:", pdf.numPages);
 
     // Find our flipbook container
