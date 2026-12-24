@@ -191,17 +191,15 @@ pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
     // Load all PDF pages into StPageFlip
     pageFlip.loadFromHTML(bookPages);
 
-   // Previous page button
-document.getElementById("previous-button").addEventListener("click", function() {
-    console.log("PREVIOUS CLICKED");
-    console.log("Current page:", pageFlip.getCurrentPageIndex());
-});
+// Previous page button
+document.getElementById("previous-button").onclick = function() {
+    pageFlip.flipPrev("top");
+};
 
 // Next page button
-document.getElementById("next-button").addEventListener("click", function() {
-    console.log("NEXT CLICKED");
-    console.log("Current page:", pageFlip.getCurrentPageIndex());
-});
+document.getElementById("next-button").onclick = function() {
+    pageFlip.flipNext("top");
+};
 
 console.log("BUTTON LISTENERS ATTACHED!");
     
