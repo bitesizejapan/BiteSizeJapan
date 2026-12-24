@@ -67,6 +67,8 @@
     justify-content: center;
     gap: 20px;
     margin: 25px auto;
+    position: relative;
+    z-index: 1000;
 }
 
 #page-controls button {
@@ -121,7 +123,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 // Load the PDF
 pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
-    console.log("VERSION 1.1");
+    console.log("VERSION 1.2");
     console.log("PDF loaded successfully!");
     console.log("PDF SCRIPT IS RUNNING!");
     console.log("Total pages:", pdf.numPages);
