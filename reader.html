@@ -190,6 +190,16 @@ pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
     // Load all PDF pages into StPageFlip
     pageFlip.loadFromHTML(bookPages);
 
+    // Previous page button
+    document.getElementById("previous-button").addEventListener("click", function() {
+    pageFlip.flipPrev();
+    });
+
+    // Next page button
+    document.getElementById("next-button").addEventListener("click", function() {
+    pageFlip.flipNext();
+    });
+
     // Update loading message
     document.getElementById("loading-message").textContent =
         "Your book is ready!";
