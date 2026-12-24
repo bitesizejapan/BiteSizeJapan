@@ -205,6 +205,21 @@ pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
     // Load all PDF pages into StPageFlip
     pageFlip.loadFromHTML(bookPages);
 
+    // Page counter
+    const pageCounter = document.getElementById("page-counter");
+    
+    // Set the initial page number
+    pageCounter.textContent = "Page 1 of " + pdf.numPages;
+    
+    // Update the counter whenever a page turns
+    pageFlip.on("flip", function(event) {
+    
+        const currentPage = event.data + 1;
+    
+        pageCounter.textContent = "Page " + currentPage + " of " + pdf.numPages;
+    
+    });
+    
 // Previous page button
 document.getElementById("previous-button").onclick = function() {
     pageFlip.flipPrev();
