@@ -528,6 +528,33 @@
          LIBRARY SEARCH JAVASCRIPT
     ======================================== -->
 
+    <!-- Book Info Popup -->
+<div id="bookPopup" class="book-popup">
+    <div class="book-popup-content">
+
+        <button class="popup-close" onclick="closeBookPopup()">
+            &times;
+        </button>
+
+        <img id="popupCover" src="" alt="Book Cover">
+
+        <div class="popup-details">
+            <h2 id="popupTitle"></h2>
+            <p id="popupBookNumber"></p>
+            <p id="popupDescription"></p>
+            <p id="popupDifficulty"></p>
+            <p id="popupPages"></p>
+            <p id="popupTopics"></p>
+
+            <a id="popupReadButton" href="#" class="read-button">
+                Read Book
+            </a>
+        </div>
+
+    </div>
+</div>
+
+    
     <script>
 
         function searchBooks() {
