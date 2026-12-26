@@ -18,6 +18,7 @@
     <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 
     <style>
+
         /* ========================================
            GENERAL PAGE STYLING
         ======================================== */
@@ -29,6 +30,7 @@
             color: #333;
             text-align: center;
         }
+
 
         /* ========================================
            HEADER & NAVIGATION
@@ -55,6 +57,7 @@
             margin-left: 25px;
         }
 
+
         /* ========================================
            READER AREA
         ======================================== */
@@ -76,6 +79,7 @@
             color: #777;
             margin: 10px 0 25px;
         }
+
 
         /* ========================================
            FULLSCREEN BUTTON
@@ -105,6 +109,7 @@
             background-color: #e58bb5;
         }
 
+
         /* ========================================
            FLIPBOOK
         ======================================== */
@@ -115,7 +120,7 @@
             max-width: 1100px;
             height: 560px;
 
-            /* Subtle physical-book shadow */
+            /* Subtle book shadow */
             filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
         }
 
@@ -131,6 +136,7 @@
             height: 100%;
             object-fit: contain;
         }
+
 
         /* ========================================
            PAGE NAVIGATION
@@ -172,35 +178,6 @@
             min-width: 110px;
         }
 
-        /* ========================================
-           FULLSCREEN MODE
-        ======================================== */
-
-        #reader-stage:fullscreen {
-            background-color: #f8f7fb;
-            width: 100%;
-            height: 100%;
-            max-width: none;
-            padding: 25px 20px;
-            overflow: auto;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        #reader-stage:fullscreen #flipbook {
-            flex-shrink: 0;
-        }
-
-        #reader-stage:fullscreen #reader-controls {
-            flex-shrink: 0;
-        }
-
-        #reader-stage:fullscreen #page-controls {
-            flex-shrink: 0;
-        }
 
         /* ========================================
            MOBILE LAYOUT
@@ -256,7 +233,9 @@
 
 <body>
 
-    <!-- WEBSITE HEADER -->
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
 
     <header>
 
@@ -271,7 +250,9 @@
     </header>
 
 
-    <!-- READER AREA -->
+    <!-- ========================================
+         READER AREA
+    ======================================== -->
 
     <main id="reader-stage">
 
@@ -304,7 +285,9 @@
     </main>
 
 
-    <!-- PDF.js Library -->
+    <!-- ========================================
+         PDF.JS LIBRARY
+    ======================================== -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -317,7 +300,11 @@
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-        // Load the PDF
+
+        // ========================================
+        // LOAD THE PDF
+        // ========================================
+
         pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
             console.log("PDF loaded successfully!");
@@ -367,7 +354,11 @@
                 bookPages.push(pageElement);
             }
 
-            // Create the flipbook
+
+            // ========================================
+            // CREATE THE FLIPBOOK
+            // ========================================
+
             const pageFlip = new St.PageFlip(flipbookContainer, {
 
                 width: 400,
@@ -389,7 +380,11 @@
             // Load all PDF pages into StPageFlip
             pageFlip.loadFromHTML(bookPages);
 
-            // Page counter
+
+            // ========================================
+            // PAGE COUNTER
+            // ========================================
+
             const pageCounter = document.getElementById("page-counter");
 
             // Set the initial page number
@@ -405,6 +400,11 @@
 
             });
 
+
+            // ========================================
+            // PAGE NAVIGATION BUTTONS
+            // ========================================
+
             // Previous page button
             document.getElementById("previous-button").onclick = function() {
                 pageFlip.flipPrev();
@@ -415,11 +415,16 @@
                 pageFlip.flipNext();
             };
 
-            // Update loading message
+
+            // ========================================
+            // LOADING MESSAGE
+            // ========================================
+
             document.getElementById("loading-message").textContent =
                 "Your book is ready!";
 
             console.log("Flipbook created successfully!");
+
 
         }).catch(function(error) {
 
@@ -431,17 +436,19 @@
         });
 
 
+        // ========================================
         // FULLSCREEN BUTTON
+        // ========================================
 
         const fullscreenButton = document.getElementById("fullscreen-button");
 
         fullscreenButton.addEventListener("click", function() {
 
-            const readerStage = document.getElementById("reader-stage");
+            const flipbook = document.getElementById("flipbook");
 
             if (!document.fullscreenElement) {
 
-                readerStage.requestFullscreen();
+                flipbook.requestFullscreen();
 
             } else {
 
@@ -453,7 +460,6 @@
 
 
         // Update button text when fullscreen changes
-
         document.addEventListener("fullscreenchange", function() {
 
             if (document.fullscreenElement) {
