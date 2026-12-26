@@ -48,7 +48,46 @@
         color: #555;
         margin-left: 25px;
     }
-      
+
+
+    /* ========================================
+       MOBILE LAYOUT
+    ======================================== */
+    
+    @media (max-width: 600px) {
+    
+        header {
+            flex-direction: column;
+            gap: 15px;
+        }
+    
+        nav a {
+            margin: 0 8px;
+        }
+    
+    }
+
+    /* ========================================
+       PAGE INTRODUCTION
+    ======================================== */
+    
+    .page-intro {
+        text-align: center;
+        padding: 45px 20px 25px;
+    }
+    
+    .page-intro h1 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+    
+    .page-intro p {
+        color: #888;
+        font-size: 16px;
+        margin: 0;
+    }
+    
     </style>
 
 </head>
@@ -70,6 +109,16 @@
         </nav>
 
     </header>
+
+    <!-- PAGE INTRODUCTION -->
+    
+    <section class="page-intro">
+    
+        <h1>Japanese Learning Videos</h1>
+    
+        <p>Learn Japanese one bite at a time with our video lessons!</p>
+    
+    </section>
 
 </body>
 
