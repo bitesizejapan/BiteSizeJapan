@@ -685,7 +685,6 @@
                 const title = card.querySelector("h3").textContent;
                 const description = card.querySelector("p").textContent;
                 const bookNumber = card.querySelector(".level").textContent;
-                const readLink = card.querySelector(".read-button").href;
         
                 document.getElementById("popupCover").src = cover;
                 document.getElementById("popupTitle").textContent = title;
@@ -715,8 +714,12 @@
                 
                 document.getElementById("popupTopics").textContent =
                     "Topics: " + bookInfo[title].topics;
-                                document.getElementById("popupReadButton").href = readLink;
-                        
+                                const readerLinks = {
+                                    "First Meeting": "reader-book-0.1.html",
+                                    "Greetings": "reader-book-0.2.html"
+                                };
+                                
+                                document.getElementById("popupReadButton").href = readerLinks[title];                        
                                 document.getElementById("bookPopup").style.display = "flex";
                             });
                         
