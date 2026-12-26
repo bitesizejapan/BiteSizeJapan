@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,9 +8,11 @@
 
     <title>Library | Bite Size Japan</title>
 
-   <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Nunito Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
 
         /* ========================================
@@ -70,54 +73,109 @@
 
 
         /* ========================================
-           LIBRARY SEARCH BAR
+           NEW RELEASES SECTION
         ======================================== */
 
-        .library-search {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-
+        .new-releases {
             width: 90%;
-            max-width: 600px;
-
-            margin: 35px auto 30px;
+            max-width: 1100px;
+            margin: 40px auto;
         }
 
-        .library-search input {
-            flex: 1;
-            min-width: 0;
-
-            padding: 14px 18px;
-
-            border: 1px solid #e5dce1;
-            border-radius: 25px;
-
-            font-size: 15px;
-            outline: none;
+        .new-releases h2 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 20px;
         }
 
-        .library-search input:focus {
-            border-color: #e88eae;
-            box-shadow: 0 0 5px rgba(232, 142, 174, 0.3);
+        .new-release-card {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f5d5e0;
         }
 
-        .library-search button {
-            padding: 14px 24px;
+        .new-release-cover {
+            background: #c75f86;
+            padding: 4px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(199, 95, 134, 0.25);
+        }
 
+        .new-release-card img {
+            display: block;
+            width: 180px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .new-release-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .new-release-label {
+            color: #d87598;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .new-release-details h3 {
+            margin: 10px 0 5px;
+            font-size: 30px;
+            color: #333;
+        }
+
+        .new-release-number {
+            color: #c75f86;
+            font-weight: bold;
+        }
+
+        .new-release-details p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            background-color: #fce5ed;
+            color: #c75f86;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+
+        /* ========================================
+           READ BOOK BUTTON
+        ======================================== */
+
+        .read-button {
+            display: inline-block;
             background-color: #e88eae;
             color: white;
-
-            border: none;
-            border-radius: 25px;
-
-            font-size: 15px;
-            cursor: pointer;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-top: auto;
+            text-align: center;
         }
 
-        .library-search button:hover {
+        .read-button:hover {
             background-color: #d87598;
+        }
+
+        .new-release-details .read-button {
+            margin-top: 18px;
         }
 
 
@@ -131,23 +189,17 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-
-            margin: 25px auto 50px;
+            margin: 40px auto 25px;
         }
 
         .level-link {
             display: inline-block;
-
             padding: 10px 22px;
-
             background-color: white;
             color: #c75f86;
-
             text-decoration: none;
-
             border: 1px solid #f1c5d5;
             border-radius: 25px;
-
             font-size: 14px;
             transition: 0.2s;
         }
@@ -167,6 +219,59 @@
             color: #aaa;
             border-color: #e5e3e6;
             cursor: default;
+        }
+
+
+        /* ========================================
+           LIBRARY SEARCH BAR
+        ======================================== */
+
+        .library-search {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 90%;
+            max-width: 600px;
+            margin: 25px auto 30px;
+        }
+
+        .library-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 18px;
+            border: 1px solid #e5dce1;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .library-search input:focus {
+            border-color: #e88eae;
+            box-shadow: 0 0 5px rgba(232, 142, 174, 0.3);
+        }
+
+        .library-search button {
+            padding: 14px 24px;
+            background-color: #e88eae;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .library-search button:hover {
+            background-color: #d87598;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            color: #888;
+            margin: 25px 0;
         }
 
 
@@ -196,18 +301,12 @@
             flex-wrap: nowrap;
             align-items: stretch;
             gap: 25px;
-
             overflow-x: auto;
-
             width: 100%;
             box-sizing: border-box;
-
             padding: 10px 5px 20px;
-
             scroll-behavior: smooth;
         }
-
-        /* Carousel Scrollbar */
 
         .book-carousel::-webkit-scrollbar {
             height: 8px;
@@ -230,19 +329,15 @@
 
         .book-card {
             background-color: white;
-
             width: 170px;
             flex: 0 0 170px;
-
             border-radius: 12px;
             overflow: hidden;
-
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
             transition: transform 0.2s;
-
             display: flex;
             flex-direction: column;
+            cursor: pointer;
         }
 
         .book-card:hover {
@@ -250,7 +345,7 @@
         }
 
 
-        /* Book Covers */
+        /* BOOK COVERS */
 
         .book-cover {
             width: 100%;
@@ -270,57 +365,44 @@
 
         .book-info {
             padding: 15px;
-
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
 
-        /* Book Title */
-
         .book-info h3 {
             margin-top: 0;
             margin-bottom: 12px;
-
             height: 2.6em;
             line-height: 1.3em;
-
             display: -webkit-box;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 2;
             overflow: hidden;
         }
 
-        /* Book Description */
-
         .book-info p {
             font-size: 14px;
             color: #777;
-
             height: 4.5em;
             line-height: 1.5em;
-
             display: -webkit-box;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 3;
             overflow: hidden;
-
             margin: 0;
         }
 
 
-        /* Level Badge */
+        /* LEVEL BADGE */
 
         .level {
             display: inline-block;
             align-self: center;
-        
             background-color: #fce5ed;
             color: #c75f86;
-        
             padding: 6px 10px;
             border-radius: 15px;
-        
             font-size: 12px;
             margin-top: 12px;
             margin-bottom: 15px;
@@ -328,300 +410,198 @@
 
 
         /* ========================================
-           READ BOOK BUTTON
+           BOOK INFO POPUP
         ======================================== */
 
-        .read-button {
-            display: inline-block;
-
-            background-color: #e88eae;
-            color: white;
-
-            text-decoration: none;
-
-            padding: 10px 20px;
-            border-radius: 20px;
-
-            margin-top: auto;
-
-            text-align: center;
-        }
-
-        .read-button:hover {
-            background-color: #d87598;
-        }
-
-
-
-    /* Book Info Popup */
-    .book-popup {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.55);
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        box-sizing: border-box;
-    }
-    
-    .book-popup-content {
-        position: relative;
-        display: flex;
-        gap: 30px;
-        align-items: center;
-        background-color: white;
-        width: 90%;
-        max-width: 650px;
-        padding: 30px;
-        border-radius: 16px;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
-    }
-    
-    .book-popup-content img {
-        width: 200px;
-        max-width: 40%;
-        height: auto;
-        border-radius: 8px;
-    }
-    
-    .popup-details {
-        flex: 1;
-    }
-    
-    .popup-details h2 {
-        color: #c75f86;
-        margin-top: 0;
-    }
-    
-    .popup-details p {
-        color: #777;
-        line-height: 1.5;
-    }
-    
-    .popup-close {
-        position: absolute;
-        top: 10px;
-        right: 15px;
-        background: none;
-        border: none;
-        font-size: 28px;
-        color: #999;
-        cursor: pointer;
-    }
-    
-    .popup-close:hover {
-        color: #c75f86;
-    }
-    
-    .popup-details .read-button {
-        margin-top: 15px;
-    }
-    
-    /* Mobile Popup Layout */
-    @media (max-width: 600px) {
-        .book-popup-content {
-            flex-direction: column;
-            gap: 15px;
-            text-align: center;
-            max-height: 85vh;
-            overflow-y: auto;
-        }
-    
-        .book-popup-content img {
-            width: 150px;
-            max-width: 60%;
-        }
-    }
-
-    /* New Releases Section */
-    .new-releases {
-        width: 90%;
-        max-width: 1100px;
-        margin: 40px auto;
-    }
-    
-    .new-releases h2 {
-        font-size: 26px;
-        color: #333;
-        margin-bottom: 20px;
-    }
-    
-    .new-release-card {
-        display: flex;
-        align-items: center;
-        gap: 35px;
-        background: white;
-        padding: 30px;
-        border-radius: 16px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        border: 1px solid #f5d5e0;
-    }
-    
-    .new-release-cover {
-        background: #c75f86;
-        padding: 4px;
-        border: none;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(199, 95, 134, 0.25);
-    }
-    
-    .new-release-card img {
-        display: block;
-        width: 180px;
-        height: auto;
-        border-radius: 5px;
-    }
-    
-    .new-release-details {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .new-release-label {
-        color: #d87598;
-        font-size: 12px;
-        font-weight: bold;
-        letter-spacing: 1.5px;
-    }
-    
-    .new-release-details h3 {
-        margin: 10px 0 5px;
-        font-size: 30px;
-        color: #333;
-    }
-    
-    .new-release-number {
-        color: #c75f86;
-        font-weight: bold;
-    }
-    
-    .new-release-details p {
-        margin: 5px 0;
-        color: #666;
-    }
-    
-    .difficulty-badge {
-        display: inline-block;
-        background-color: #fce5ed;
-        color: #c75f86;
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 10px;
-    }
-    
-    .new-release-details .read-button {
-        margin-top: 18px;
-    }
-    
-    /* Mobile New Releases Layout */
-    @media (max-width: 600px) {
-        .new-release-card {
-            flex-direction: column;
-            text-align: center;
-            gap: 20px;
-        }
-    
-        .new-release-card img {
-            width: 180px;
-        }
-    
-        .new-release-details {
+        .book-popup {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.55);
+            justify-content: center;
             align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
         }
-    }
-            
-    /* Browse All Books Button */
-    .browse-books {
-        text-align: center;
-        margin: 25px auto 45px;
-    }
-    
-    .browse-books a {
-        display: inline-block;
-        padding: 12px 28px;
-        background-color: white;
-        color: #c75f86;
-        border: 2px solid #e88eae;
-        border-radius: 25px;
-        text-decoration: none;
-        font-size: 15px;
-        font-weight: bold;
-        transition: 0.2s;
-    }
-    
-    .browse-books a:hover {
-        background-color: #e88eae;
-        color: white;
-    }
 
-    /* Website Footer */
-    .site-footer {
-        background-color: white;
-        margin-top: 60px;
-        border-top: 1px solid #f1dce4;
-    }
-    
-    .footer-content {
-        text-align: center;
-        padding: 35px 20px 25px;
-    }
-    
-    .footer-logo {
-        font-size: 24px;
-        font-weight: bold;
-        color: #e88eae;
-    }
-    
-    .footer-content p {
-        color: #888;
-        font-size: 14px;
-        margin: 12px 0 20px;
-    }
-    
-    .footer-links {
-        display: flex;
-        justify-content: center;
-        gap: 25px;
-        flex-wrap: wrap;
-    }
-    
-    .footer-links a {
-        color: #c75f86;
-        text-decoration: none;
-        font-size: 14px;
-    }
-    
-    .footer-links a:hover {
-        color: #e88eae;
-    }
-    
-    .footer-bottom {
-        background-color: #fdf5f8;
-        text-align: center;
-        padding: 15px;
-    }
-    
-    .footer-bottom p {
-        color: #999;
-        font-size: 12px;
-        margin: 0;
-    }
-        
+        .book-popup-content {
+            position: relative;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            background-color: white;
+            width: 90%;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-popup-content img {
+            width: 200px;
+            max-width: 40%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .popup-details {
+            flex: 1;
+        }
+
+        .popup-details h2 {
+            color: #c75f86;
+            margin-top: 0;
+        }
+
+        .popup-details p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .popup-close:hover {
+            color: #c75f86;
+        }
+
+        .popup-details .read-button {
+            margin-top: 15px;
+        }
+
+
+        /* ========================================
+           WEBSITE FOOTER
+        ======================================== */
+
+        .site-footer {
+            background-color: white;
+            margin-top: 60px;
+            border-top: 1px solid #f1dce4;
+        }
+
+        .footer-content {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e88eae;
+        }
+
+        .footer-content p {
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #c75f86;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #e88eae;
+        }
+
+        .footer-bottom {
+            background-color: #fdf5f8;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            main {
+                padding: 35px 4%;
+            }
+
+            main h1 {
+                font-size: 29px;
+            }
+
+            .new-release-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .new-release-card img {
+                width: 180px;
+            }
+
+            .new-release-details {
+                align-items: center;
+            }
+
+            .book-popup-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+
+            .book-popup-content img {
+                width: 150px;
+                max-width: 60%;
+            }
+
+        }
+
     </style>
 
 </head>
 
+
 <body>
 
-    <!-- WEBSITE HEADER -->
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
+
     <header>
 
         <div class="logo">Bite Size Japan</div>
@@ -635,8 +615,13 @@
     </header>
 
 
-    <!-- LIBRARY CONTENT -->
+    <!-- ========================================
+         LIBRARY CONTENT
+    ======================================== -->
+
     <main>
+
+        <!-- PAGE TITLE & DESCRIPTION -->
 
         <h1>Japanese Reading Library</h1>
 
@@ -645,50 +630,10 @@
         </p>
 
 
-        <!-- LIBRARY SEARCH -->
-        <div class="library-search">
+        <!-- ====================================
+             NEW RELEASES
+        ==================================== -->
 
-            <input
-                type="text"
-                id="bookSearch"
-                placeholder="Search books by title, topic, or number..."
-            >
-
-            <button type="button" onclick="searchBooks()">
-                Search
-            </button>
-
-        </div>
-
-        <!-- EMPTY SEARCH MESSAGE -->
-        <p id="noResults" style="display: none; text-align: center; color: #888; margin: 25px 0;">
-            No books found. Try another search!
-        </p>
-
-
-        <!-- LEVEL NAVIGATION -->
-        <div class="level-navigation">
-
-            <a href="#level-0" class="level-link active">
-                Level 0
-            </a>
-
-            <span class="level-link disabled">
-                Level 1
-            </span>
-
-            <span class="level-link disabled">
-                Level 2
-            </span>
-
-            <span class="level-link disabled">
-                Level 3
-            </span>
-
-        </div>
-
-
-        <!-- NEW RELEASES -->
         <section class="new-releases">
 
             <h2>New Releases</h2>
@@ -696,10 +641,12 @@
             <div class="new-release-card">
 
                 <div class="new-release-cover">
+
                     <img
                         src="images/book-covers/Level 0 - Book 2 Cover.png"
                         alt="Level 0 Book 2 - Greetings"
                     >
+
                 </div>
 
                 <div class="new-release-details">
@@ -725,13 +672,60 @@
         </section>
 
 
-        <!-- BROWSE ALL BOOKS BUTTON -->
-        <div class="browse-books">
-            <a href="#level-0">Browse All Books ↓</a>
+        <!-- ====================================
+             LEVEL NAVIGATION
+        ==================================== -->
+
+        <div class="level-navigation">
+
+            <a href="#level-0" class="level-link active">
+                Level 0
+            </a>
+
+            <span class="level-link disabled">
+                Level 1
+            </span>
+
+            <span class="level-link disabled">
+                Level 2
+            </span>
+
+            <span class="level-link disabled">
+                Level 3
+            </span>
+
         </div>
 
 
-        <!-- LEVEL 0 BOOKSHELF -->
+        <!-- ====================================
+             LIBRARY SEARCH
+        ==================================== -->
+
+        <div class="library-search">
+
+            <input
+                type="text"
+                id="bookSearch"
+                placeholder="Search books by title, topic, or number..."
+            >
+
+            <button type="button" onclick="searchBooks()">
+                Search
+            </button>
+
+        </div>
+
+        <!-- EMPTY SEARCH MESSAGE -->
+
+        <p id="noResults">
+            No books found. Try another search!
+        </p>
+
+
+        <!-- ====================================
+             LEVEL 0 BOOKSHELF
+        ==================================== -->
+
         <section class="book-library" id="level-0">
 
             <h2 class="level-heading">
@@ -742,13 +736,16 @@
 
 
                 <!-- BOOK 0.1 -->
+
                 <div class="book-card">
 
                     <div class="book-cover">
+
                         <img
                             src="images/book-covers/Level 0 - Book 1 Cover.png"
                             alt="Level 0 - Book 1 Cover"
                         >
+
                     </div>
 
                     <div class="book-info">
@@ -769,13 +766,16 @@
 
 
                 <!-- BOOK 0.2 -->
+
                 <div class="book-card">
 
                     <div class="book-cover">
+
                         <img
                             src="images/book-covers/Level 0 - Book 2 Cover.png"
                             alt="Level 0 - Book 2 Cover"
                         >
+
                     </div>
 
                     <div class="book-info">
@@ -802,7 +802,10 @@
     </main>
 
 
-    <!-- WEBSITE FOOTER -->
+    <!-- ========================================
+         WEBSITE FOOTER
+    ======================================== -->
+
     <footer class="site-footer">
 
         <div class="footer-content">
@@ -826,7 +829,10 @@
     </footer>
 
 
-    <!-- BOOK INFO POPUP -->
+    <!-- ========================================
+         BOOK INFO POPUP
+    ======================================== -->
+
     <div id="bookPopup" class="book-popup">
 
         <div class="book-popup-content">
@@ -862,26 +868,26 @@
     </div>
 
 
-    <!-- LIBRARY JAVASCRIPT -->
+    <!-- ========================================
+         LIBRARY JAVASCRIPT
+    ======================================== -->
+
     <script>
 
         // SEARCH BOOKS
+
         function searchBooks() {
 
-            // Get the search text
             const searchInput = document
                 .getElementById("bookSearch")
                 .value
                 .toLowerCase()
                 .trim();
 
-            // Get all book cards
             const books = document.querySelectorAll(".book-card");
 
-            // Track matching books
             let foundBooks = 0;
 
-            // Check each book
             books.forEach(function(book) {
 
                 const bookText = book.textContent.toLowerCase();
@@ -900,6 +906,7 @@
             });
 
             // Show message if no books match
+
             document.getElementById("noResults").style.display =
                 foundBooks === 0 ? "block" : "none";
 
@@ -907,6 +914,7 @@
 
 
         // SEARCH WHEN ENTER IS PRESSED
+
         document
             .getElementById("bookSearch")
             .addEventListener("keydown", function(event) {
@@ -919,6 +927,7 @@
 
 
         // OPEN BOOK INFO POPUP
+
         document.querySelectorAll(".book-card").forEach(function(card) {
 
             card.addEventListener("click", function() {
@@ -933,6 +942,7 @@
 
 
                 // Display book information
+
                 document.getElementById("popupCover").src = cover;
 
                 document.getElementById("popupTitle").textContent = title;
@@ -943,6 +953,7 @@
 
 
                 // Book-specific information
+
                 const bookInfo = {
 
                     "First Meeting": {
@@ -961,6 +972,7 @@
 
 
                 // Display additional information
+
                 document.getElementById("popupDifficulty").textContent =
                     "Difficulty: " + bookInfo[title].difficulty;
 
@@ -972,6 +984,7 @@
 
 
                 // Reader page links
+
                 const readerLinks = {
 
                     "First Meeting": "reader-book-0.1.html",
@@ -984,6 +997,7 @@
 
 
                 // Open popup
+
                 document.getElementById("bookPopup").style.display = "flex";
 
             });
@@ -992,6 +1006,7 @@
 
 
         // CLOSE BOOK INFO POPUP
+
         function closeBookPopup() {
 
             document.getElementById("bookPopup").style.display = "none";
@@ -1000,6 +1015,7 @@
 
 
         // CLOSE POPUP WHEN CLICKING OUTSIDE
+
         document.getElementById("bookPopup").addEventListener("click", function(event) {
 
             if (event.target === this) {
@@ -1014,5 +1030,5 @@
 
 </body>
 
-
 </html>
+```
