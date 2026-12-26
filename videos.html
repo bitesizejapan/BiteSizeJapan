@@ -57,6 +57,11 @@
             margin-left: 25px;
         }
 
+        nav a:hover,
+        nav a.active {
+            color: #c75f86;
+        }
+
 
         /* ========================================
            PAGE INTRODUCTION
@@ -336,8 +341,6 @@
             align-items: center;
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
-
-        /* Draw the play triangle */
 
         .play-button::before {
             content: "";
@@ -672,8 +675,9 @@
         <nav>
             <a href="index.html">Home</a>
             <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
+            <a href="videos.html" class="active">Videos</a>
             <a href="printables.html">Printables</a>
+            <a href="flashcards.html">Flashcards</a>
             <a href="about.html">About</a>
         </nav>
 
@@ -937,6 +941,7 @@
                 <a href="library.html">Library</a>
                 <a href="videos.html">Videos</a>
                 <a href="printables.html">Printables</a>
+                <a href="flashcards.html">Flashcards</a>
                 <a href="about.html">About</a>
             </div>
 
