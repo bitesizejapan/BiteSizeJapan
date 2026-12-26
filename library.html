@@ -619,13 +619,9 @@
 
 </head>
 
-
 <body>
 
-    <!-- ========================================
-         WEBSITE HEADER
-    ======================================== -->
-
+    <!-- WEBSITE HEADER -->
     <header>
 
         <div class="logo">Bite Size Japan</div>
@@ -639,10 +635,7 @@
     </header>
 
 
-    <!-- ========================================
-         LIBRARY CONTENT
-    ======================================== -->
-
+    <!-- LIBRARY CONTENT -->
     <main>
 
         <h1>Japanese Reading Library</h1>
@@ -652,10 +645,7 @@
         </p>
 
 
-        <!-- ====================================
-             LIBRARY SEARCH
-        ==================================== -->
-
+        <!-- LIBRARY SEARCH -->
         <div class="library-search">
 
             <input
@@ -670,11 +660,13 @@
 
         </div>
 
+        <!-- EMPTY SEARCH MESSAGE -->
+        <p id="noResults" style="display: none; text-align: center; color: #888; margin: 25px 0;">
+            No books found. Try another search!
+        </p>
 
-        <!-- ====================================
-             LEVEL NAVIGATION
-        ==================================== -->
 
+        <!-- LEVEL NAVIGATION -->
         <div class="level-navigation">
 
             <a href="#level-0" class="level-link active">
@@ -696,68 +688,67 @@
         </div>
 
 
-            <!-- New Releases Section -->
-            <section class="new-releases">
-                <h2>New Releases</h2>
-            
-                <div class="new-release-card">
-            
-                    <div class="new-release-cover">
-                        <img
-                            src="images/book-covers/Level 0 - Book 2 Cover.png"
-                            alt="Level 0 Book 2 - Greetings"
-                        >
-                    </div>
-            
-                    <div class="new-release-details">
-                        <span class="new-release-label">✦ NEW RELEASE</span>
-            
-                        <h3>Greetings</h3>
-            
-                        <p class="new-release-number">Level 0 • Book 2</p>
-            
-                        <p>An introduction to Japanese greetings.</p>
-            
-                        <span class="difficulty-badge">N6–N5</span>
-            
-                        <a href="reader-book-0.2.html" class="read-button">
-                            Explore Book →
-                        </a>
-                    </div>
-            
+        <!-- NEW RELEASES -->
+        <section class="new-releases">
+
+            <h2>New Releases</h2>
+
+            <div class="new-release-card">
+
+                <div class="new-release-cover">
+                    <img
+                        src="images/book-covers/Level 0 - Book 2 Cover.png"
+                        alt="Level 0 Book 2 - Greetings"
+                    >
                 </div>
-            </section>
 
+                <div class="new-release-details">
 
-            <div class="browse-books">
-                <a href="#level-0">Browse All Books ↓</a>
+                    <span class="new-release-label">✦ NEW RELEASE</span>
+
+                    <h3>Greetings</h3>
+
+                    <p class="new-release-number">Level 0 • Book 2</p>
+
+                    <p>An introduction to Japanese greetings.</p>
+
+                    <span class="difficulty-badge">N6–N5</span>
+
+                    <a href="reader-book-0.2.html" class="read-button">
+                        Explore Book →
+                    </a>
+
+                </div>
+
             </div>
 
-                <!-- ====================================
-             LEVEL 0 BOOKSHELF
-        ==================================== -->
+        </section>
 
+
+        <!-- BROWSE ALL BOOKS BUTTON -->
+        <div class="browse-books">
+            <a href="#level-0">Browse All Books ↓</a>
+        </div>
+
+
+        <!-- LEVEL 0 BOOKSHELF -->
         <section class="book-library" id="level-0">
 
             <h2 class="level-heading">
                 Level 0 – Beginner Readers
             </h2>
 
-
             <div class="book-carousel">
 
 
                 <!-- BOOK 0.1 -->
-
                 <div class="book-card">
 
                     <div class="book-cover">
-
                         <img
                             src="images/book-covers/Level 0 - Book 1 Cover.png"
                             alt="Level 0 - Book 1 Cover"
                         >
-
                     </div>
 
                     <div class="book-info">
@@ -778,16 +769,13 @@
 
 
                 <!-- BOOK 0.2 -->
-
                 <div class="book-card">
 
                     <div class="book-cover">
-
                         <img
                             src="images/book-covers/Level 0 - Book 2 Cover.png"
                             alt="Level 0 - Book 2 Cover"
                         >
-
                     </div>
 
                     <div class="book-info">
@@ -813,61 +801,71 @@
 
     </main>
 
-    <!-- Website Footer -->
+
+    <!-- WEBSITE FOOTER -->
     <footer class="site-footer">
-    
+
         <div class="footer-content">
+
             <div class="footer-logo">Bite Size Japan</div>
-    
+
             <p>Making Japanese reading a little easier, one bite at a time.</p>
-    
+
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="library.html">Library</a>
                 <a href="about.html">About</a>
             </div>
+
         </div>
-    
+
         <div class="footer-bottom">
             <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
         </div>
-    
+
     </footer>
 
-    
-    <!-- ========================================
-         LIBRARY SEARCH JAVASCRIPT
-    ======================================== -->
 
-    <!-- Book Info Popup -->
-<div id="bookPopup" class="book-popup">
-    <div class="book-popup-content">
+    <!-- BOOK INFO POPUP -->
+    <div id="bookPopup" class="book-popup">
 
-        <button class="popup-close" onclick="closeBookPopup()">
-            &times;
-        </button>
+        <div class="book-popup-content">
 
-        <img id="popupCover" src="" alt="Book Cover">
+            <button class="popup-close" onclick="closeBookPopup()">
+                &times;
+            </button>
 
-        <div class="popup-details">
-            <h2 id="popupTitle"></h2>
-            <p id="popupBookNumber"></p>
-            <p id="popupDescription"></p>
-            <p id="popupDifficulty"></p>
-            <p id="popupPages"></p>
-            <p id="popupTopics"></p>
+            <img id="popupCover" src="" alt="Book Cover">
 
-            <a id="popupReadButton" href="#" class="read-button">
-                Read Book
-            </a>
+            <div class="popup-details">
+
+                <h2 id="popupTitle"></h2>
+
+                <p id="popupBookNumber"></p>
+
+                <p id="popupDescription"></p>
+
+                <p id="popupDifficulty"></p>
+
+                <p id="popupPages"></p>
+
+                <p id="popupTopics"></p>
+
+                <a id="popupReadButton" href="#" class="read-button">
+                    Read Book
+                </a>
+
+            </div>
+
         </div>
 
     </div>
-</div>
 
-    
+
+    <!-- LIBRARY JAVASCRIPT -->
     <script>
 
+        // SEARCH BOOKS
         function searchBooks() {
 
             // Get the search text
@@ -880,25 +878,35 @@
             // Get all book cards
             const books = document.querySelectorAll(".book-card");
 
+            // Track matching books
+            let foundBooks = 0;
+
             // Check each book
             books.forEach(function(book) {
 
                 const bookText = book.textContent.toLowerCase();
 
-                // Show matching books and hide others
                 if (bookText.includes(searchInput)) {
+
                     book.style.display = "flex";
+                    foundBooks++;
+
                 } else {
+
                     book.style.display = "none";
+
                 }
 
             });
 
+            // Show message if no books match
+            document.getElementById("noResults").style.display =
+                foundBooks === 0 ? "block" : "none";
+
         }
 
 
-        // Allow visitors to search by pressing Enter
-
+        // SEARCH WHEN ENTER IS PRESSED
         document
             .getElementById("bookSearch")
             .addEventListener("keydown", function(event) {
@@ -909,78 +917,102 @@
 
             });
 
-        // Open Book Info Popup
+
+        // OPEN BOOK INFO POPUP
         document.querySelectorAll(".book-card").forEach(function(card) {
-        
-            card.addEventListener("click", function(event) {
-        
-                // Don't open the popup if the Read Book button was clicked
-                if (event.target.closest(".read-button")) {
-                    return;
-                }
-        
+
+            card.addEventListener("click", function() {
+
                 const cover = card.querySelector(".book-cover img").src;
+
                 const title = card.querySelector("h3").textContent;
+
                 const description = card.querySelector("p").textContent;
+
                 const bookNumber = card.querySelector(".level").textContent;
-        
+
+
+                // Display book information
                 document.getElementById("popupCover").src = cover;
+
                 document.getElementById("popupTitle").textContent = title;
+
                 document.getElementById("popupBookNumber").textContent = bookNumber;
+
                 document.getElementById("popupDescription").textContent = description;
-                // Get book-specific information
+
+
+                // Book-specific information
                 const bookInfo = {
+
                     "First Meeting": {
                         difficulty: "N6–N5",
                         pages: 28,
                         topics: "Introductions"
                     },
-                
+
                     "Greetings": {
                         difficulty: "N6–N5",
                         pages: 22,
                         topics: "Greetings"
                     }
+
                 };
-                
-                // Display book information
+
+
+                // Display additional information
                 document.getElementById("popupDifficulty").textContent =
                     "Difficulty: " + bookInfo[title].difficulty;
-                
+
                 document.getElementById("popupPages").textContent =
                     "Number of pages: " + bookInfo[title].pages;
-                
+
                 document.getElementById("popupTopics").textContent =
                     "Topics: " + bookInfo[title].topics;
-                                const readerLinks = {
-                                    "First Meeting": "reader-book-0.1.html",
-                                    "Greetings": "reader-book-0.2.html"
-                                };
-                                
-                                document.getElementById("popupReadButton").href = readerLinks[title];                        
-                                document.getElementById("bookPopup").style.display = "flex";
-                            });
-                        
-                        });
-        
-        
-        // Close Book Info Popup
-        function closeBookPopup() {
-            document.getElementById("bookPopup").style.display = "none";
-        }
-        
-        
-        // Close popup when clicking outside the window
-        document.getElementById("bookPopup").addEventListener("click", function(event) {
-            if (event.target === this) {
-                closeBookPopup();
-            }
+
+
+                // Reader page links
+                const readerLinks = {
+
+                    "First Meeting": "reader-book-0.1.html",
+
+                    "Greetings": "reader-book-0.2.html"
+
+                };
+
+                document.getElementById("popupReadButton").href = readerLinks[title];
+
+
+                // Open popup
+                document.getElementById("bookPopup").style.display = "flex";
+
+            });
+
         });
 
 
+        // CLOSE BOOK INFO POPUP
+        function closeBookPopup() {
+
+            document.getElementById("bookPopup").style.display = "none";
+
+        }
+
+
+        // CLOSE POPUP WHEN CLICKING OUTSIDE
+        document.getElementById("bookPopup").addEventListener("click", function(event) {
+
+            if (event.target === this) {
+
+                closeBookPopup();
+
+            }
+
+        });
 
     </script>
 
 </body>
+
 
 </html>
