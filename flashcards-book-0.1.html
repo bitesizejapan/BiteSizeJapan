@@ -458,52 +458,68 @@
     const frontSelect = document.getElementById("frontSelect");
     const backSelect = document.getElementById("backSelect");
 
-    // Update the displayed flashcard
+// Update the displayed flashcard
 
-    function updateCard() {
+function updateCard() {
 
-        const front = frontSelect.value;
-        const back = backSelect.value;
-        const card = cards[currentCard];
+    const front = frontSelect.value;
+    const back = backSelect.value;
+    const card = cards[currentCard];
+
+    document.getElementById("frontLabel").textContent =
+        front.charAt(0).toUpperCase() + front.slice(1);
+
+    document.getElementById("backLabel").textContent =
+        back.charAt(0).toUpperCase() + back.slice(1);
+
+    document.getElementById("frontText").textContent = card[front];
+    document.getElementById("backText").textContent = card[back];
+
+    document.getElementById("progress").textContent =
+        `Card ${currentCard + 1} of ${cards.length}`;
+}
+
+// Flip the flashcard
+
+function flipCard() {
+    flashcard.classList.toggle("flipped");
+}
+
+// Move to another card only after the flip-back animation finishes
+
+function changeCard(direction) {
+
+    if (flashcard.classList.contains("flipped")) {
 
         flashcard.classList.remove("flipped");
 
-        document.getElementById("frontLabel").textContent =
-            front.charAt(0).toUpperCase() + front.slice(1);
+        setTimeout(function() {
 
-        document.getElementById("backLabel").textContent =
-            back.charAt(0).toUpperCase() + back.slice(1);
+            currentCard = (currentCard + direction + cards.length) % cards.length;
 
-        document.getElementById("frontText").textContent = card[front];
-        document.getElementById("backText").textContent = card[back];
+            updateCard();
 
-        document.getElementById("progress").textContent =
-            `Card ${currentCard + 1} of ${cards.length}`;
-    }
+        }, 550);
 
-    // Flip the flashcard
+    } else {
 
-    function flipCard() {
-        flashcard.classList.toggle("flipped");
-    }
-
-    // Move to the next card
-
-    function nextCard() {
-
-        currentCard = (currentCard + 1) % cards.length;
+        currentCard = (currentCard + direction + cards.length) % cards.length;
 
         updateCard();
     }
+}
 
-    // Move to the previous card
+// Move to the next card
 
-    function previousCard() {
+function nextCard() {
+    changeCard(1);
+}
 
-        currentCard = (currentCard - 1 + cards.length) % cards.length;
+// Move to the previous card
 
-        updateCard();
-    }
+function previousCard() {
+    changeCard(-1);
+}
 
     // Shuffle the flashcards
 
