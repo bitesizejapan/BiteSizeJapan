@@ -491,6 +491,23 @@
         margin-top: 12px;
     }
 
+    /* Mobile New Releases Layout */
+    @media (max-width: 600px) {
+        .new-release-card {
+            flex-direction: column;
+            text-align: center;
+        }
+    
+        .new-release-card img {
+            width: 180px;
+        }
+    
+        .new-release-details {
+            align-items: center;
+        }
+    }
+        
+        
     </style>
 
 </head>
@@ -594,20 +611,6 @@
             </div>
         </section>
 
-        @media (max-width: 600px) {
-            .new-release-card {
-                flex-direction: column;
-                text-align: center;
-            }
-        
-            .new-release-card img {
-                width: 180px;
-            }
-        
-            .new-release-details {
-                align-items: center;
-            }
-        }
                 <!-- ====================================
              LEVEL 0 BOOKSHELF
         ==================================== -->
