@@ -80,7 +80,10 @@
         }
 
         .youtube-button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
             margin-top: 20px;
             padding: 11px 23px;
             background-color: #e88eae;
@@ -94,6 +97,38 @@
 
         .youtube-button:hover {
             background-color: #c75f86;
+        }
+
+        /* CSS-drawn external link arrow */
+
+        .external-link-icon {
+            position: relative;
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .external-link-icon::before {
+            content: "";
+            position: absolute;
+            top: 1px;
+            right: 1px;
+            width: 7px;
+            height: 7px;
+            border-top: 2px solid white;
+            border-right: 2px solid white;
+        }
+
+        .external-link-icon::after {
+            content: "";
+            position: absolute;
+            width: 9px;
+            height: 2px;
+            background-color: white;
+            top: 5px;
+            left: 0;
+            transform: rotate(-45deg);
         }
 
 
@@ -282,22 +317,47 @@
             display: block;
         }
 
+
+        /* ========================================
+           CUSTOM PLAY BUTTON
+        ======================================== */
+
         .play-button {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 48px;
-            height: 48px;
-            background-color: rgba(255, 255, 255, 0.92);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.95);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #c75f86;
-            font-size: 20px;
-            padding-left: 3px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
+
+        /* Draw the play triangle */
+
+        .play-button::before {
+            content: "";
+            width: 0;
+            height: 0;
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            border-left: 14px solid #c75f86;
+            margin-left: 4px;
+        }
+
+        .video-card:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.1);
+            background-color: white;
+        }
+
+
+        /* ========================================
+           VIDEO INFORMATION
+        ======================================== */
 
         .video-info {
             padding: 16px;
@@ -635,7 +695,11 @@
             class="youtube-button"
             target="_blank"
             rel="noopener noreferrer">
-            Visit Our YouTube Channel ↗
+
+            Visit Our YouTube Channel
+
+            <span class="external-link-icon" aria-hidden="true"></span>
+
         </a>
 
     </section>
@@ -720,7 +784,7 @@
 
                         <img src="https://img.youtube.com/vi/J0AfrZfGDyM/hqdefault.jpg" alt="Level 0 Book 1 video thumbnail">
 
-                        <div class="play-button">&#9654;</div>
+                        <div class="play-button" aria-hidden="true"></div>
 
                     </div>
 
@@ -753,7 +817,7 @@
 
                         <span class="new-badge">NEW</span>
 
-                        <div class="play-button">&#9654;</div>
+                        <div class="play-button" aria-hidden="true"></div>
 
                     </div>
 
@@ -893,7 +957,7 @@
 
 
         // ========================================
-        // SORT VIDEOS BY MOST RECENT
+        // SORT VIDEOS BY SERIES ORDER
         // ========================================
 
         function sortVideos() {
@@ -904,7 +968,8 @@
 
                 cards.sort(function(a, b) {
 
-                return Number(a.dataset.added || 0) - Number(b.dataset.added || 0);
+                    return Number(a.dataset.added || 0) - Number(b.dataset.added || 0);
+
                 });
 
                 cards.forEach(function(card) {
