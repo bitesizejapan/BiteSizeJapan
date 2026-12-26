@@ -705,15 +705,36 @@
                 document.getElementById("popupTitle").textContent = title;
                 document.getElementById("popupBookNumber").textContent = bookNumber;
                 document.getElementById("popupDescription").textContent = description;
-                document.getElementById("popupDifficulty").textContent = "Difficulty: N6–N5";
-                document.getElementById("popupPages").textContent = "Number of pages: Coming soon";
-                document.getElementById("popupTopics").textContent = "Topics: Coming soon";
-                document.getElementById("popupReadButton").href = readLink;
-        
-                document.getElementById("bookPopup").style.display = "flex";
-            });
-        
-        });
+                // Get book-specific information
+                const bookInfo = {
+                    "First Meeting": {
+                        difficulty: "N6–N5",
+                        pages: 28,
+                        topics: "Introductions"
+                    },
+                
+                    "Greetings": {
+                        difficulty: "N6–N5",
+                        pages: 22,
+                        topics: "Greetings"
+                    }
+                };
+                
+                // Display book information
+                document.getElementById("popupDifficulty").textContent =
+                    "Difficulty: " + bookInfo[title].difficulty;
+                
+                document.getElementById("popupPages").textContent =
+                    "Number of pages: " + bookInfo[title].pages;
+                
+                document.getElementById("popupTopics").textContent =
+                    "Topics: " + bookInfo[title].topics;
+                                document.getElementById("popupReadButton").href = readLink;
+                        
+                                document.getElementById("bookPopup").style.display = "flex";
+                            });
+                        
+                        });
         
         
         // Close Book Info Popup
