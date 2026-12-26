@@ -451,17 +451,26 @@
     .new-release-card {
         display: flex;
         align-items: center;
-        gap: 25px;
-        background-color: white;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        gap: 35px;
+        background: linear-gradient(135deg, #fff 60%, #fce5ed);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border: 1px solid #f5d5e0;
+    }
+    
+    .new-release-cover {
+        background: white;
+        padding: 8px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
     
     .new-release-card img {
-        width: 160px;
+        display: block;
+        width: 180px;
         height: auto;
-        border-radius: 8px;
+        border-radius: 5px;
     }
     
     .new-release-details {
@@ -471,15 +480,21 @@
     }
     
     .new-release-label {
-        color: #e88eae;
+        color: #d87598;
         font-size: 12px;
         font-weight: bold;
-        letter-spacing: 1px;
+        letter-spacing: 1.5px;
     }
     
     .new-release-details h3 {
-        margin: 8px 0;
-        font-size: 24px;
+        margin: 10px 0 5px;
+        font-size: 30px;
+        color: #333;
+    }
+    
+    .new-release-number {
+        color: #c75f86;
+        font-weight: bold;
     }
     
     .new-release-details p {
@@ -487,15 +502,27 @@
         color: #666;
     }
     
-    .new-release-details .read-button {
-        margin-top: 12px;
+    .difficulty-badge {
+        display: inline-block;
+        background-color: #fce5ed;
+        color: #c75f86;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 10px;
     }
-
+    
+    .new-release-details .read-button {
+        margin-top: 18px;
+    }
+    
     /* Mobile New Releases Layout */
     @media (max-width: 600px) {
         .new-release-card {
             flex-direction: column;
             text-align: center;
+            gap: 20px;
         }
     
         .new-release-card img {
