@@ -435,6 +435,62 @@
         }
     }
 
+    /* New Releases Section */
+    .new-releases {
+        width: 90%;
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+    
+    .new-releases h2 {
+        font-size: 26px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    
+    .new-release-card {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    
+    .new-release-card img {
+        width: 160px;
+        height: auto;
+        border-radius: 8px;
+    }
+    
+    .new-release-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .new-release-label {
+        color: #e88eae;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    
+    .new-release-details h3 {
+        margin: 8px 0;
+        font-size: 24px;
+    }
+    
+    .new-release-details p {
+        margin: 5px 0;
+        color: #666;
+    }
+    
+    .new-release-details .read-button {
+        margin-top: 12px;
+    }
+
     </style>
 
 </head>
@@ -515,6 +571,28 @@
 
         </div>
 
+
+        <!-- New Releases Section -->
+        <section class="new-releases">
+            <h2>New Releases</h2>
+        
+            <div class="new-release-card">
+                <img
+                    src="images/book-covers/Level 0 - Book 2 Cover.png"
+                    alt="Level 0 Book 2 - Greetings"
+                >
+        
+                <div class="new-release-details">
+                    <span class="new-release-label">NEW RELEASE</span>
+                    <h3>Greetings</h3>
+                    <p>Level 0 • Book 2</p>
+                    <p>An introduction to Japanese greetings.</p>
+                    <a href="reader-book-0.2.html" class="read-button">
+                        Read Book
+                    </a>
+                </div>
+            </div>
+        </section>
 
         <!-- ====================================
              LEVEL 0 BOOKSHELF
