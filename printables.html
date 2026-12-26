@@ -15,7 +15,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -138,11 +137,18 @@
             margin-bottom: 15px;
         }
 
+        .preview-heading {
+            font-size: 10px;
+            font-weight: 800;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
         .preview-japanese {
             font-size: 13px;
             font-weight: 800;
             color: #c75f86;
-            margin: 8px 0 3px;
+            white-space: nowrap;
         }
 
         .preview-label {
@@ -349,7 +355,6 @@
         /* MOBILE */
 
         @media (max-width: 600px) {
-
             header {
                 flex-direction: column;
                 gap: 15px;
@@ -387,7 +392,6 @@
             .preview-modal-content {
                 height: 85vh;
             }
-
         }
 
     </style>
@@ -438,22 +442,22 @@
                             Level 0 - Book 1
                         </div>
 
-                        <div class="preview-japanese">
-                            A wa B desu
+                        <div class="preview-heading">
+                            Grammar
                         </div>
 
-                        <div class="preview-label">
-                            Grammar
+                        <div class="preview-japanese">
+                            A は B です
                         </div>
 
                         <div class="preview-divider"></div>
 
-                        <div class="preview-japanese">
-                            Greetings
+                        <div class="preview-heading">
+                            Vocabulary
                         </div>
 
-                        <div class="preview-label">
-                            Vocabulary
+                        <div class="preview-japanese">
+                            Greetings
                         </div>
 
                     </div>
