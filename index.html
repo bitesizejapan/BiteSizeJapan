@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    
+    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
-    
+
     <style>
         body {
             margin: 0;
@@ -22,6 +22,8 @@
             background-color: #f8f7fb;
             color: #333;
         }
+
+        /* HEADER */
 
         header {
             background-color: white;
@@ -43,6 +45,8 @@
             color: #555;
             margin-left: 25px;
         }
+
+        /* HERO */
 
         .hero {
             text-align: center;
@@ -69,23 +73,92 @@
             font-size: 16px;
             cursor: pointer;
             margin-top: 20px;
+            font-family: 'Nunito', sans-serif;
         }
+
+        /* WELCOME SECTION */
 
         .section {
             padding: 60px 8%;
             text-align: center;
         }
 
-        footer {
+        /* FOOTER */
+
+        .site-footer {
             background-color: white;
+            margin-top: 60px;
+            border-top: 1px solid #f1dce4;
+        }
+
+        .footer-content {
             text-align: center;
-            padding: 25px;
+            padding: 35px 20px 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e88eae;
+        }
+
+        .footer-content p {
             color: #888;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #c75f86;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #e88eae;
+        }
+
+        .footer-bottom {
+            background-color: #fdf5f8;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <!-- HEADER -->
 
     <header>
         <div class="logo">Bite Size Japan</div>
@@ -93,9 +166,13 @@
         <nav>
             <a href="index.html">Home</a>
             <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
             <a href="about.html">About</a>
         </nav>
     </header>
+
+    <!-- HERO -->
 
     <section class="hero">
         <h1>日本語を学ぼう！</h1>
@@ -109,6 +186,8 @@
         </button>
     </section>
 
+    <!-- WELCOME SECTION -->
+
     <section class="section">
         <h2>Welcome to Bite Size Japan!</h2>
 
@@ -118,8 +197,26 @@
         </p>
     </section>
 
-    <footer>
-        © 2026 Bite Size Japan
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">Bite Size Japan</div>
+
+            <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="library.html">Library</a>
+                <a href="videos.html">Videos</a>
+                <a href="printables.html">Printables</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+        </div>
     </footer>
 
 </body>
