@@ -904,8 +904,7 @@
 
                 cards.sort(function(a, b) {
 
-                    return Number(b.dataset.added || 0) - Number(a.dataset.added || 0);
-
+                return Number(a.dataset.added || 0) - Number(b.dataset.added || 0);
                 });
 
                 cards.forEach(function(card) {
