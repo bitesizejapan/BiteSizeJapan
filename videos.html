@@ -87,7 +87,76 @@
         font-size: 16px;
         margin: 0;
     }
+
+        <!-- VIDEO GALLERY -->
     
+    <section class="video-section">
+    
+        <div class="video-grid">
+    
+            <!-- Videos will go here -->
+    
+        </div>
+    
+    </section>
+
+        
+    /* ========================================
+       VIDEO GALLERY
+    ======================================== */
+    
+    .video-section {
+        max-width: 1200px;
+        margin: 20px auto 60px;
+        padding: 0 25px;
+    }
+    
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+    
+    .video-card {
+        background-color: white;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+    
+    .video-card iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+        display: block;
+    }
+    
+    .video-info {
+        padding: 18px;
+    }
+    
+    .video-info h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+    }
+    
+    .video-info p {
+        color: #888;
+        font-size: 14px;
+        margin: 0;
+    }
+    
+    .video-level {
+        display: inline-block;
+        background-color: #fdf0f5;
+        color: #c75f86;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
     </style>
 
 </head>
