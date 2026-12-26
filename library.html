@@ -60,10 +60,11 @@
     margin-top: 50px;
 }
 
-/*Individual Book Card/
+/* Book Cards */
 .book-card {
     background-color: white;
-    width: 260px;
+    width: 170px;
+    flex: 0 0 170px;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -74,6 +75,38 @@
     transform: translateY(-5px);
 }
 
+
+/* Level Heading */
+.level-heading {
+    text-align: left;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* Horizontal Book Carousel */
+.book-carousel {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+    scroll-behavior: smooth;
+}
+
+/* Carousel Scrollbar */
+.book-carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
+.book-carousel::-webkit-scrollbar-thumb {
+    background-color: #e88eae;
+    border-radius: 10px;
+}
+
+.book-carousel::-webkit-scrollbar-track {
+    background-color: #fce5ed;
+    border-radius: 10px;
+}
+    
 /* Book Cover */
     .book-cover {
         width: 100%;
@@ -169,37 +202,45 @@
     <p>Explore stories and reading materials for your Japanese learning journey!</p>
 
     <section class="book-library">
-
-        <div class="book-card">
-            <div class="book-cover">
-            <img src="images/book-covers/Level 0 - Book 1 Cover.png"
-            alt="Level 0 - Book 1 Cover">
-        </div>
-        
-            <div class="book-info">
-                <h3>My First Japanese Story</h3>
-                <p>A simple story for beginner Japanese learners.</p>
-                <span class="level">Level 0 • Book 1</span>
-                <br>
-                <a href="reader-book-0.1.html" class="read-button">Read Book</a>
+    
+        <h2 class="level-heading">Level 0 – Beginner Readers</h2>
+    
+        <div class="book-carousel">
+    
+            <!-- Book 1 -->
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="images/book-covers/Level 0 - Book 1 Cover.png"
+                         alt="Level 0 - Book 1 Cover">
+                </div>
+    
+                <div class="book-info">
+                    <h3>My First Japanese Story</h3>
+                    <p>A simple story for beginner Japanese learners.</p>
+                    <span class="level">Level 0 • Book 1</span>
+                    <br>
+                    <a href="reader-book-0.1.html" class="read-button">Read Book</a>
+                </div>
             </div>
+    
+            <!-- Book 2 -->
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="images/book-covers/Level 0 - Book 2 Cover.png"
+                         alt="Level 0 - Book 2 Cover">
+                </div>
+    
+                <div class="book-info">
+                    <h3>Greetings</h3>
+                    <p>A simple introduction to Japanese greetings.</p>
+                    <span class="level">Level 0 • Book 2</span>
+                    <br>
+                    <a href="reader-book-0.2.html" class="read-button">Read Book</a>
+                </div>
+            </div>
+    
         </div>
-
-        <div class="book-card">
-    <div class="book-cover">
-        <img src="images/book-covers/Level 0 - Book 2 Cover.png"
-             alt="Level 0 - Book 2 Cover">
-    </div>
-
-    <div class="book-info">
-        <h3>Greetings</h3>
-        <p>A simple introduction to Japanese greetings.</p>
-        <span class="level">Level 0 • Book 2</span>
-        <br>
-        <a href="reader-book-0.2.html" class="read-button">Read Book</a>
-    </div>
-</div>
-
+    
     </section>
 </main>
 </main>
