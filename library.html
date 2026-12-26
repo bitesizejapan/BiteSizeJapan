@@ -1,13 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
+\<!DOCTYPE html>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<html lang="en">
 
-    <title>Library | Bite Size Japan</title>
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Library | Bite Size Japan</title>
 
 <style>
+
+    /* ========================================
+       GENERAL PAGE STYLING
+    ======================================== */
 
     body {
         margin: 0;
@@ -16,7 +20,11 @@
         color: #333;
     }
 
-    /* Header */
+
+    /* ========================================
+       HEADER & NAVIGATION
+    ======================================== */
+
     header {
         background-color: white;
         padding: 20px 8%;
@@ -38,7 +46,11 @@
         margin-left: 25px;
     }
 
-    /* Main Content */
+
+    /* ========================================
+       MAIN CONTENT
+    ======================================== */
+
     main {
         padding: 60px 8%;
         text-align: center;
@@ -53,34 +65,46 @@
         font-size: 18px;
     }
 
-    /* Book Library Layout */
+
+    /* ========================================
+       BOOK LIBRARY & LEVEL HEADINGS
+    ======================================== */
+
     .book-library {
         display: block;
         width: 90%;
         margin: 40px auto;
     }
 
-    /* Level Heading */
     .level-heading {
         text-align: left;
         margin-bottom: 20px;
         color: #444;
     }
 
-    /* Horizontal Book Carousel */
+
+    /* ========================================
+       HORIZONTAL BOOK CAROUSEL
+    ======================================== */
+
     .book-carousel {
         display: flex;
         flex-wrap: nowrap;
         align-items: stretch;
         gap: 25px;
+
         overflow-x: auto;
+
         width: 100%;
         box-sizing: border-box;
+
         padding: 10px 5px 20px;
+
         scroll-behavior: smooth;
     }
 
     /* Carousel Scrollbar */
+
     .book-carousel::-webkit-scrollbar {
         height: 8px;
     }
@@ -95,14 +119,22 @@
         border-radius: 10px;
     }
 
-    /* Book Cards */
+
+    /* ========================================
+       BOOK CARDS
+    ======================================== */
+
     .book-card {
         background-color: white;
+
         width: 170px;
         flex: 0 0 170px;
+
         border-radius: 12px;
         overflow: hidden;
+
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
         transition: transform 0.2s;
 
         display: flex;
@@ -113,7 +145,9 @@
         transform: translateY(-5px);
     }
 
-    /* Book Cover */
+
+    /* Book Covers */
+
     .book-cover {
         width: 100%;
         background: white;
@@ -125,26 +159,14 @@
         display: block;
     }
 
-    .book-cover span {
-        color: #e88eae;
-        font-weight: bold;
-        letter-spacing: 2px;
-    }
 
-    .book-cover h2 {
-        font-size: 25px;
-        text-align: center;
-    }
+    /* ========================================
+       BOOK INFORMATION
+    ======================================== */
 
-    .book-cover p {
-        font-size: 13px;
-        font-weight: bold;
-        letter-spacing: 2px;
-    }
-
-    /* Book Information */
     .book-info {
         padding: 15px;
+
         display: flex;
         flex-direction: column;
         flex-grow: 1;
@@ -159,26 +181,40 @@
         color: #777;
     }
 
+
     /* Level Badge */
+
     .level {
         display: inline-block;
+
         background-color: #fce5ed;
         color: #c75f86;
+
         padding: 6px 10px;
         border-radius: 15px;
+
         font-size: 12px;
         margin-top: 10px;
     }
 
-    /* Read Button */
+
+    /* ========================================
+       READ BOOK BUTTON
+    ======================================== */
+
     .read-button {
         display: inline-block;
+
         background-color: #e88eae;
         color: white;
+
         text-decoration: none;
+
         padding: 10px 20px;
         border-radius: 20px;
+
         margin-top: auto;
+
         text-align: center;
     }
 
@@ -187,12 +223,19 @@
     }
 
 </style>
+```
 
-</head>
+\</head>
 
-<body>
+\<body>
+
+```
+<!-- ========================================
+     WEBSITE HEADER
+======================================== -->
 
 <header>
+
     <div class="logo">Bite Size Japan</div>
 
     <nav>
@@ -200,8 +243,124 @@
         <a href="library.html">Library</a>
         <a href="about.html">About</a>
     </nav>
+
 </header>
+
+
+<!-- ========================================
+     LIBRARY CONTENT
+======================================== -->
 
 <main>
 
-    <h
+    <h1>Japanese Reading Library</h1>
+
+    <p>
+        Explore stories and reading materials for your Japanese learning journey!
+    </p>
+
+
+    <!-- ====================================
+         LEVEL 0 BOOKSHELF
+    ==================================== -->
+
+    <section class="book-library">
+
+        <h2 class="level-heading">
+            Level 0 – Beginner Readers
+        </h2>
+
+
+        <div class="book-carousel">
+
+
+            <!-- BOOK 0.1 -->
+
+            <div class="book-card">
+
+                <div class="book-cover">
+
+                    <img
+                        src="images/book-covers/Level 0 - Book 1 Cover.png"
+                        alt="Level 0 - Book 1 Cover"
+                    >
+
+                </div>
+
+
+                <div class="book-info">
+
+                    <h3>First Meeting</h3>
+
+                    <p>
+                        Two strangers meet for the first time and learn how to greet eachother warmly in this introductory story on introductions.
+                    </p>
+
+                    <span class="level">
+                        Level 0 • Book 1
+                    </span>
+
+                    <br>
+
+                    <a
+                        href="reader-book-0.1.html"
+                        class="read-button"
+                    >
+                        Read Book
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 0.2 -->
+
+            <div class="book-card">
+
+                <div class="book-cover">
+
+                    <img
+                        src="images/book-covers/Level 0 - Book 2 Cover.png"
+                        alt="Level 0 - Book 2 Cover"
+                    >
+
+                </div>
+
+
+                <div class="book-info">
+
+                    <h3>Greetings</h3>
+
+                    <p>
+                        An introduction to Japanese greetings.
+                    </p>
+
+                    <span class="level">
+                        Level 0 • Book 2
+                    </span>
+
+                    <br>
+
+                    <a
+                        href="reader-book-0.2.html"
+                        class="read-button"
+                    >
+                        Read Book
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</main>
+```
+
+\</body>
+
+\</html>
