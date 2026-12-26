@@ -1,646 +1,658 @@
-<!DOCTYPE html>
-<html lang="en">
+\<!DOCTYPE html>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<html lang="en">
 
-    <title>Book 1 Flashcards | Bite Size Japan</title>
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
+```
+<title>Book 1 Flashcards | Bite Size Japan</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            margin: 0;
-            font-family: 'Nunito', sans-serif;
-            background: #f8f7fb;
-            color: #444;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
+    body {
+        margin: 0;
+        font-family: 'Nunito', sans-serif;
+        background: #f8f7fb;
+        color: #444;
+    }
+
+    header {
+        background: white;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: 800;
+        color: #e88eae;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #555;
+        margin-left: 20px;
+    }
+
+    nav a:hover,
+    nav a.active {
+        color: #c75f86;
+    }
+
+    .container {
+        max-width: 850px;
+        margin: 45px auto;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #c75f86;
+        text-decoration: none;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        color: #444;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        color: #888;
+        margin-bottom: 30px;
+    }
+
+    .settings {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .settings label {
+        font-weight: 700;
+        color: #666;
+    }
+
+    select {
+        padding: 10px 14px;
+        border: 1px solid #e8cbd6;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        background: white;
+        color: #555;
+        cursor: pointer;
+    }
+
+    .flashcard {
+        width: 100%;
+        max-width: 550px;
+        height: 300px;
+        margin: 0 auto;
+        perspective: 1000px;
+        cursor: pointer;
+    }
+
+    .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.55s;
+        transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 22px;
+        background: white;
+        border: 2px solid #f1dce4;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+    }
+
+    .card-back {
+        transform: rotateY(180deg);
+        background: #fff7fa;
+    }
+
+    .card-label {
+        color: #c75f86;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 18px;
+    }
+
+    .card-text {
+        font-size: 38px;
+        font-weight: 800;
+        color: #444;
+        overflow-wrap: anywhere;
+    }
+
+    .card-hint {
+        color: #aaa;
+        font-size: 13px;
+        margin-top: 20px;
+    }
+
+    /* Completely hide the front content during flip-back */
+
+    .card-front.blank {
+        visibility: hidden;
+    }
+
+    .progress {
+        margin: 22px 0;
+        color: #888;
+        font-weight: 700;
+    }
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    button {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+        outline: 3px solid #c75f86;
+        outline-offset: 3px;
+    }
+
+    .primary {
+        background: #e88eae;
+        color: white;
+    }
+
+    .secondary {
+        background: #fceaf1;
+        color: #c75f86;
+    }
+
+    .tip {
+        background: #edf5fc;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 35px auto 0;
+        max-width: 550px;
+        color: #627b91;
+        font-size: 14px;
+    }
+
+    .site-footer {
+        background: white;
+        margin-top: 60px;
+        border-top: 1px solid #f1dce4;
+    }
+
+    .footer-content {
+        text-align: center;
+        padding: 35px 20px 25px;
+    }
+
+    .footer-logo {
+        font-size: 24px;
+        font-weight: 800;
+        color: #e88eae;
+    }
+
+    .footer-content p {
+        color: #888;
+        font-size: 14px;
+        margin: 12px 0 20px;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .footer-links a {
+        color: #c75f86;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .footer-links a:hover {
+        color: #e88eae;
+    }
+
+    .footer-bottom {
+        background: #fdf5f8;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .footer-bottom p {
+        color: #999;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
         header {
-            background: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        .logo {
-            font-size: 26px;
-            font-weight: 800;
-            color: #e88eae;
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         nav a {
-            text-decoration: none;
-            color: #555;
-            margin-left: 20px;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #c75f86;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 45px auto;
-            padding: 0 20px;
-            text-align: center;
-        }
-
-        .back-link {
-            display: inline-block;
-            color: #c75f86;
-            text-decoration: none;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: #444;
-            margin-bottom: 5px;
-        }
-
-        .subtitle {
-            color: #888;
-            margin-bottom: 30px;
-        }
-
-        .settings {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
-        .settings label {
-            font-weight: 700;
-            color: #666;
-        }
-
-        select {
-            padding: 10px 14px;
-            border: 1px solid #e8cbd6;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 14px;
-            background: white;
-            color: #555;
-            cursor: pointer;
+            margin: 0;
+            font-size: 13px;
         }
 
         .flashcard {
-            width: 100%;
-            max-width: 550px;
-            height: 300px;
-            margin: 0 auto;
-            perspective: 1000px;
-            cursor: pointer;
-        }
-
-        .card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.55s;
-            transform-style: preserve-3d;
-        }
-
-        .flashcard.flipped .card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: 22px;
-            background: white;
-            border: 2px solid #f1dce4;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 25px;
-        }
-
-        .card-back {
-            transform: rotateY(180deg);
-            background: #fff7fa;
-        }
-
-        .card-label {
-            color: #c75f86;
-            font-size: 13px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 18px;
+            height: 260px;
         }
 
         .card-text {
-            font-size: 38px;
-            font-weight: 800;
-            color: #444;
-            overflow-wrap: anywhere;
+            font-size: 30px;
         }
+    }
+</style>
+```
 
-        .card-hint {
-            color: #aaa;
-            font-size: 13px;
-            margin-top: 20px;
-        }
+\</head>
 
-        .progress {
-            margin: 22px 0;
-            color: #888;
-            font-weight: 700;
-        }
+\<body>
 
-        .controls {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
+```
+<header>
+    <div class="logo">Bite Size Japan</div>
 
-        button {
-            border: none;
-            border-radius: 12px;
-            padding: 12px 22px;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Library</a>
+        <a href="videos.html">Videos</a>
+        <a href="printables.html">Printables</a>
+        <a href="flashcard.html" class="active">Flashcards</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
 
-        button:hover {
-            transform: translateY(-2px);
-        }
+<main class="container">
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
+    <a href="flashcard.html" class="back-link">← Back to Flashcards</a>
 
-        button:focus-visible,
-        select:focus-visible,
-        a:focus-visible {
-            outline: 3px solid #c75f86;
-            outline-offset: 3px;
-        }
+    <h1>Level 0 · Book 1</h1>
+    <p class="subtitle">First Meeting — Vocabulary Flashcards</p>
 
-        .primary {
-            background: #e88eae;
-            color: white;
-        }
+    <div class="settings">
 
-        .secondary {
-            background: #fceaf1;
-            color: #c75f86;
-        }
+        <label for="frontSelect">Front:</label>
 
-        .tip {
-            background: #edf5fc;
-            border-radius: 14px;
-            padding: 16px;
-            margin: 35px auto 0;
-            max-width: 550px;
-            color: #627b91;
-            font-size: 14px;
-        }
+        <select id="frontSelect">
+            <option value="english">English</option>
+            <option value="japanese">Japanese</option>
+            <option value="romaji">Romaji</option>
+        </select>
 
-        .site-footer {
-            background: white;
-            margin-top: 60px;
-            border-top: 1px solid #f1dce4;
-        }
+        <label for="backSelect">Back:</label>
 
-        .footer-content {
-            text-align: center;
-            padding: 35px 20px 25px;
-        }
+        <select id="backSelect">
+            <option value="japanese">Japanese</option>
+            <option value="english">English</option>
+            <option value="romaji">Romaji</option>
+        </select>
 
-        .footer-logo {
-            font-size: 24px;
-            font-weight: 800;
-            color: #e88eae;
-        }
+    </div>
 
-        .footer-content p {
-            color: #888;
-            font-size: 14px;
-            margin: 12px 0 20px;
-        }
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
+        <div class="card-inner">
 
-        .footer-links a {
-            color: #c75f86;
-            text-decoration: none;
-            font-size: 14px;
-        }
+            <div class="card-face card-front" id="cardFront">
+                <div class="card-label" id="frontLabel">English</div>
+                <div class="card-text" id="frontText">This</div>
+                <div class="card-hint">Click to reveal answer</div>
+            </div>
 
-        .footer-links a:hover {
-            color: #e88eae;
-        }
+            <div class="card-face card-back">
+                <div class="card-label" id="backLabel">Japanese</div>
+                <div class="card-text" id="backText">これ</div>
+                <div class="card-hint">Click to return</div>
+            </div>
 
-        .footer-bottom {
-            background: #fdf5f8;
-            text-align: center;
-            padding: 15px;
-        }
+        </div>
 
-        .footer-bottom p {
-            color: #999;
-            font-size: 12px;
-            margin: 0;
-        }
+    </div>
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+    <div class="progress" id="progress">Card 1 of 7</div>
 
-            nav {
-                display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
+    <div class="controls">
+        <button class="secondary" id="previousButton" onclick="previousCard()">← Previous</button>
+        <button class="primary" id="nextButton" onclick="nextCard()">Next →</button>
+    </div>
 
-            nav a {
-                margin: 0;
-                font-size: 13px;
-            }
+    <div class="controls">
+        <button class="secondary" onclick="shuffleCards()">Shuffle</button>
+        <button class="secondary" onclick="restartCards()">Restart</button>
+    </div>
 
-            .flashcard {
-                height: 260px;
-            }
+    <div class="tip">
+        💡 Study tip: Try reading the card before flipping it to check your answer!
+    </div>
 
-            .card-text {
-                font-size: 30px;
-            }
-        }
-    </style>
-</head>
+</main>
 
-<body>
+<footer class="site-footer">
 
-    <header>
-        <div class="logo">Bite Size Japan</div>
+    <div class="footer-content">
+        <div class="footer-logo">Bite Size Japan</div>
 
-        <nav>
+        <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+        <div class="footer-links">
             <a href="index.html">Home</a>
             <a href="library.html">Library</a>
             <a href="videos.html">Videos</a>
             <a href="printables.html">Printables</a>
-            <a href="flashcard.html" class="active">Flashcards</a>
+            <a href="flashcard.html">Flashcards</a>
             <a href="about.html">About</a>
-        </nav>
-    </header>
-
-    <main class="container">
-
-        <a href="flashcard.html" class="back-link">← Back to Flashcards</a>
-
-        <h1>Level 0 · Book 1</h1>
-        <p class="subtitle">First Meeting — Vocabulary Flashcards</p>
-
-        <div class="settings">
-
-            <label for="frontSelect">Front:</label>
-
-            <select id="frontSelect">
-                <option value="english">English</option>
-                <option value="japanese">Japanese</option>
-                <option value="romaji">Romaji</option>
-            </select>
-
-            <label for="backSelect">Back:</label>
-
-            <select id="backSelect">
-                <option value="japanese">Japanese</option>
-                <option value="english">English</option>
-                <option value="romaji">Romaji</option>
-            </select>
-
         </div>
+    </div>
 
-        <div class="flashcard" id="flashcard" onclick="flipCard()">
+    <div class="footer-bottom">
+        <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+    </div>
 
-            <div class="card-inner">
+</footer>
 
-                <div class="card-face card-front">
-                    <div class="card-label" id="frontLabel">English</div>
-                    <div class="card-text" id="frontText">This</div>
-                    <div class="card-hint">Click to reveal answer</div>
-                </div>
+<script>
 
-                <div class="card-face card-back">
-                    <div class="card-label" id="backLabel">Japanese</div>
-                    <div class="card-text" id="backText">これ</div>
-                    <div class="card-hint">Click to return</div>
-                </div>
+    // Vocabulary for Book 1
 
-            </div>
-
-        </div>
-
-        <div class="progress" id="progress">Card 1 of 7</div>
-
-        <div class="controls">
-            <button class="secondary" id="previousButton" onclick="previousCard()">← Previous</button>
-            <button class="primary" id="nextButton" onclick="nextCard()">Next →</button>
-        </div>
-
-        <div class="controls">
-            <button class="secondary" onclick="shuffleCards()">Shuffle</button>
-            <button class="secondary" onclick="restartCards()">Restart</button>
-        </div>
-
-        <div class="tip">
-            💡 Study tip: Try reading the card before flipping it to check your answer!
-        </div>
-
-    </main>
-
-    <footer class="site-footer">
-
-        <div class="footer-content">
-            <div class="footer-logo">Bite Size Japan</div>
-
-            <p>Making Japanese reading a little easier, one bite at a time.</p>
-
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="library.html">Library</a>
-                <a href="videos.html">Videos</a>
-                <a href="printables.html">Printables</a>
-                <a href="flashcard.html">Flashcards</a>
-                <a href="about.html">About</a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-        </div>
-
-    </footer>
-
-    <script>
-
-        // Vocabulary for Book 1
-
-        const vocabulary = [
-            {
-                english: "This",
-                japanese: "これ",
-                romaji: "kore"
-            },
-            {
-                english: "American",
-                japanese: "アメリカ人",
-                romaji: "amerika-jin"
-            },
-            {
-                english: "Japanese person",
-                japanese: "日本人",
-                romaji: "ni-hon-jin"
-            },
-            {
-                english: "I / Me",
-                japanese: "私",
-                romaji: "watashi"
-            },
-            {
-                english: "Hello",
-                japanese: "こんにちは",
-                romaji: "konnichiwa"
-            },
-            {
-                english: "Nice to meet you",
-                japanese: "はじめまして",
-                romaji: "hajimemashite"
-            },
-            {
-                english: "Pleased to meet you",
-                japanese: "よろしくお願いします",
-                romaji: "yoroshiku onegaishimasu"
-            }
-        ];
-
-        // Flashcard settings
-
-        let cards = [...vocabulary];
-        let currentCard = 0;
-        let isChangingCard = false;
-
-        const flashcard = document.getElementById("flashcard");
-        const frontSelect = document.getElementById("frontSelect");
-        const backSelect = document.getElementById("backSelect");
-
-        const frontText = document.getElementById("frontText");
-        const backText = document.getElementById("backText");
-        const progress = document.getElementById("progress");
-
-        const previousButton = document.getElementById("previousButton");
-        const nextButton = document.getElementById("nextButton");
-
-        // Update the displayed flashcard
-
-        function updateCard() {
-
-            const front = frontSelect.value;
-            const back = backSelect.value;
-            const card = cards[currentCard];
-
-            frontText.textContent = card[front];
-            backText.textContent = card[back];
-
-            document.getElementById("frontLabel").textContent =
-                front.charAt(0).toUpperCase() + front.slice(1);
-
-            document.getElementById("backLabel").textContent =
-                back.charAt(0).toUpperCase() + back.slice(1);
-
-            progress.textContent =
-                `Card ${currentCard + 1} of ${cards.length}`;
+    const vocabulary = [
+        {
+            english: "This",
+            japanese: "これ",
+            romaji: "kore"
+        },
+        {
+            english: "American",
+            japanese: "アメリカ人",
+            romaji: "amerika-jin"
+        },
+        {
+            english: "Japanese person",
+            japanese: "日本人",
+            romaji: "ni-hon-jin"
+        },
+        {
+            english: "I / Me",
+            japanese: "私",
+            romaji: "watashi"
+        },
+        {
+            english: "Hello",
+            japanese: "こんにちは",
+            romaji: "konnichiwa"
+        },
+        {
+            english: "Nice to meet you",
+            japanese: "はじめまして",
+            romaji: "hajimemashite"
+        },
+        {
+            english: "Pleased to meet you",
+            japanese: "よろしくお願いします",
+            romaji: "yoroshiku onegaishimasu"
         }
+    ];
 
-        // Flip the flashcard
+    // Flashcard settings
 
-        function flipCard() {
+    let cards = [...vocabulary];
+    let currentCard = 0;
+    let isChangingCard = false;
 
-            if (isChangingCard) return;
+    const flashcard = document.getElementById("flashcard");
+    const cardFront = document.getElementById("cardFront");
 
-            flashcard.classList.toggle("flipped");
-        }
+    const frontSelect = document.getElementById("frontSelect");
+    const backSelect = document.getElementById("backSelect");
 
-        // Move to another card
+    const frontText = document.getElementById("frontText");
+    const backText = document.getElementById("backText");
 
-        function changeCard(direction) {
+    const progress = document.getElementById("progress");
 
-            if (isChangingCard) return;
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
 
-            // If the answer is showing, flip back before changing words
+    // Update the displayed flashcard
 
-            if (flashcard.classList.contains("flipped")) {
+    function updateCard() {
 
-                isChangingCard = true;
+        const front = frontSelect.value;
+        const back = backSelect.value;
+        const card = cards[currentCard];
 
-                previousButton.disabled = true;
-                nextButton.disabled = true;
+        frontText.textContent = card[front];
+        backText.textContent = card[back];
 
-                // Blank the front so the old word cannot appear
-                // while the card is turning back around
+        document.getElementById("frontLabel").textContent =
+            front.charAt(0).toUpperCase() + front.slice(1);
 
-                frontText.textContent = "";
+        document.getElementById("backLabel").textContent =
+            back.charAt(0).toUpperCase() + back.slice(1);
 
-                // Start the flip-back animation
+        progress.textContent =
+            `Card ${currentCard + 1} of ${cards.length}`;
+    }
 
-                flashcard.classList.remove("flipped");
+    // Flip the flashcard
 
-                // Wait until the animation finishes
+    function flipCard() {
 
-                setTimeout(function() {
+        if (isChangingCard) return;
 
-                    currentCard =
-                        (currentCard + direction + cards.length) % cards.length;
+        flashcard.classList.toggle("flipped");
+    }
 
-                    // Display the new word
+    // Move to another card
 
-                    updateCard();
+    function changeCard(direction) {
 
-                    // Allow navigation again
+        if (isChangingCard) return;
 
-                    isChangingCard = false;
+        if (flashcard.classList.contains("flipped")) {
 
-                    previousButton.disabled = false;
-                    nextButton.disabled = false;
+            isChangingCard = true;
 
-                }, 550);
+            previousButton.disabled = true;
+            nextButton.disabled = true;
 
-            } else {
+            // Completely hide the front face
 
-                // If already facing forward, change immediately
+            cardFront.classList.add("blank");
+
+            // Start the flip-back animation
+
+            flashcard.classList.remove("flipped");
+
+            // Wait for the animation to finish
+
+            setTimeout(function() {
 
                 currentCard =
                     (currentCard + direction + cards.length) % cards.length;
 
+                // Update the new card while the front is still hidden
+
                 updateCard();
-            }
-        }
 
-        // Next card
+                // Reveal the new front face
 
-        function nextCard() {
-            changeCard(1);
-        }
+                cardFront.classList.remove("blank");
 
-        // Previous card
+                isChangingCard = false;
 
-        function previousCard() {
-            changeCard(-1);
-        }
+                previousButton.disabled = false;
+                nextButton.disabled = false;
 
-        // Shuffle the flashcards
+            }, 550);
 
-        function shuffleCards() {
+        } else {
 
-            if (isChangingCard) return;
-
-            for (let i = cards.length - 1; i > 0; i--) {
-
-                const j = Math.floor(Math.random() * (i + 1));
-
-                [cards[i], cards[j]] = [cards[j], cards[i]];
-            }
-
-            currentCard = 0;
-
-            flashcard.classList.remove("flipped");
+            currentCard =
+                (currentCard + direction + cards.length) % cards.length;
 
             updateCard();
         }
+    }
 
-        // Restore the original card order
+    // Next card
 
-        function restartCards() {
+    function nextCard() {
+        changeCard(1);
+    }
 
-            if (isChangingCard) return;
+    // Previous card
 
-            cards = [...vocabulary];
+    function previousCard() {
+        changeCard(-1);
+    }
 
-            currentCard = 0;
+    // Shuffle the flashcards
 
-            flashcard.classList.remove("flipped");
+    function shuffleCards() {
 
-            updateCard();
+        if (isChangingCard) return;
+
+        for (let i = cards.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [cards[i], cards[j]] = [cards[j], cards[i]];
         }
 
-        // Prevent the front and back from showing the same language
+        currentCard = 0;
 
-        function preventSameSelection(changedSelect) {
-
-            if (isChangingCard) return;
-
-            if (frontSelect.value === backSelect.value) {
-
-                if (changedSelect === frontSelect) {
-
-                    backSelect.value =
-                        frontSelect.value === "english" ? "japanese" : "english";
-
-                } else {
-
-                    frontSelect.value =
-                        backSelect.value === "english" ? "japanese" : "english";
-                }
-            }
-
-            updateCard();
-        }
-
-        // Listen for dropdown changes
-
-        frontSelect.addEventListener("change", function() {
-            preventSameSelection(frontSelect);
-        });
-
-        backSelect.addEventListener("change", function() {
-            preventSameSelection(backSelect);
-        });
-
-        // Display the first card when the page loads
+        flashcard.classList.remove("flipped");
+        cardFront.classList.remove("blank");
 
         updateCard();
+    }
 
-    </script>
+    // Restore the original card order
 
-</body>
-</html>
+    function restartCards() {
+
+        if (isChangingCard) return;
+
+        cards = [...vocabulary];
+
+        currentCard = 0;
+
+        flashcard.classList.remove("flipped");
+        cardFront.classList.remove("blank");
+
+        updateCard();
+    }
+
+    // Prevent the front and back from showing the same language
+
+    function preventSameSelection(changedSelect) {
+
+        if (isChangingCard) return;
+
+        if (frontSelect.value === backSelect.value) {
+
+            if (changedSelect === frontSelect) {
+
+                backSelect.value =
+                    frontSelect.value === "english" ? "japanese" : "english";
+
+            } else {
+
+                frontSelect.value =
+                    backSelect.value === "english" ? "japanese" : "english";
+            }
+        }
+
+        updateCard();
+    }
+
+    // Listen for dropdown changes
+
+    frontSelect.addEventListener("change", function() {
+        preventSameSelection(frontSelect);
+    });
+
+    backSelect.addEventListener("change", function() {
+        preventSameSelection(backSelect);
+    });
+
+    // Display the first card when the page loads
+
+    updateCard();
+
+</script>
+```
+
+\</body>
+\</html>
