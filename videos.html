@@ -98,51 +98,6 @@
 
 
         /* ========================================
-           SEARCH BAR
-        ======================================== */
-
-        .library-search {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 90%;
-            max-width: 600px;
-            margin: 35px auto 30px;
-            gap: 10px;
-        }
-
-        .library-search input {
-            flex: 1;
-            padding: 13px 20px;
-            border: 1px solid #eee;
-            border-radius: 25px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .library-search input:focus {
-            border-color: #e88eae;
-        }
-
-        .library-search button {
-            padding: 13px 24px;
-            border: none;
-            border-radius: 25px;
-            background-color: #e88eae;
-            color: white;
-            font-family: 'Nunito', sans-serif;
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .library-search button:hover {
-            background-color: #d87598;
-        }
-
-
-        /* ========================================
            LEVEL NAVIGATION
         ======================================== */
 
@@ -151,7 +106,7 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin: 25px auto 50px;
+            margin: 25px auto 30px;
             padding: 0 15px;
         }
 
@@ -187,6 +142,51 @@
             background-color: #f5f5f5;
             border-color: #eee;
             cursor: not-allowed;
+        }
+
+
+        /* ========================================
+           SEARCH BAR
+        ======================================== */
+
+        .library-search {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            gap: 10px;
+        }
+
+        .library-search input {
+            flex: 1;
+            padding: 13px 20px;
+            border: 1px solid #eee;
+            border-radius: 25px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .library-search input:focus {
+            border-color: #e88eae;
+        }
+
+        .library-search button {
+            padding: 13px 24px;
+            border: none;
+            border-radius: 25px;
+            background-color: #e88eae;
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .library-search button:hover {
+            background-color: #d87598;
         }
 
 
@@ -316,7 +316,10 @@
             margin-bottom: 9px;
         }
 
-        /* NEW BADGE */
+
+        /* ========================================
+           NEW VIDEO BADGE
+        ======================================== */
 
         .new-badge {
             position: absolute;
@@ -395,7 +398,6 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            overflow-y: auto;
         }
 
         .video-modal.active {
@@ -403,14 +405,13 @@
         }
 
         .modal-content {
-        position: relative;
-        width: 100%;
-        max-width: 850px;
-        background-color: #c75f86;
-        border-radius: 14px;
-        padding: 15px;
-        margin: auto;
-    }
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            background-color: white;
+            border-radius: 14px;
+            padding: 15px;
+        }
 
         .modal-content iframe {
             width: 100%;
@@ -429,35 +430,6 @@
             color: white;
             font-size: 32px;
             cursor: pointer;
-        }
-
-        .modal-video-info {
-            padding: 18px 5px 5px;
-        }
-
-        .modal-video-info h2 {
-            margin: 0 0 8px;
-            font-size: 21px;
-            font-weight: 800;
-            color: #333;
-        }
-
-        .modal-video-info p {
-            margin: 0;
-            color: #888;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .modal-video-level {
-            display: inline-block;
-            background-color: #fdf0f5;
-            color: #c75f86;
-            padding: 4px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 800;
-            margin-bottom: 9px;
         }
 
 
@@ -566,10 +538,6 @@
                 padding: 10px;
             }
 
-            .modal-video-info h2 {
-                font-size: 18px;
-            }
-
         }
 
     </style>
@@ -617,6 +585,7 @@
 
     </section>
 
+
     <!-- ========================================
          LEVEL NAVIGATION
     ======================================== -->
@@ -641,23 +610,24 @@
 
     </div>
 
-    <!-- ========================================
-             SEARCH BAR
-        ======================================== -->
-    
-        <div class="library-search">
-    
-            <input
-                type="text"
-                id="videoSearch"
-                placeholder="Search videos by title, topic, or book number..."
-                onkeydown="if(event.key === 'Enter') searchVideos()">
-    
-            <button onclick="searchVideos()">Search</button>
-    
-        </div>
 
-    
+    <!-- ========================================
+         SEARCH BAR
+    ======================================== -->
+
+    <div class="library-search">
+
+        <input
+            type="text"
+            id="videoSearch"
+            placeholder="Search videos by title, topic, or book number..."
+            onkeydown="if(event.key === 'Enter') searchVideos()">
+
+        <button onclick="searchVideos()">Search</button>
+
+    </div>
+
+
     <!-- ========================================
          LEVEL 0 VIDEO CAROUSEL
     ======================================== -->
@@ -800,16 +770,6 @@
                 allowfullscreen>
             </iframe>
 
-            <div class="modal-video-info">
-
-                <span class="modal-video-level" id="modalVideoLevel"></span>
-
-                <h2 id="modalVideoTitle"></h2>
-
-                <p id="modalVideoDescription"></p>
-
-            </div>
-
         </div>
 
     </div>
@@ -850,25 +810,6 @@
 
     <script>
 
-        // Video information
-
-        const videoDetails = {
-
-            "J0AfrZfGDyM": {
-                title: "Book 1 【N5】 Japanese Reading Practice",
-                level: "Level 0",
-                description: "Practice reading Japanese with beginner-friendly stories from Level 0, Book 1. This video is designed for learners who are just getting started with Japanese reading."
-            },
-
-            "Xm7Cadl196U": {
-                title: "Book 2 【N5】 Japanese Reading Practice",
-                level: "Level 0",
-                description: "Continue your Japanese reading journey with Level 0, Book 2. Build on your beginner reading practice with another story designed for Japanese learners."
-            }
-
-        };
-
-
         // Carousel navigation
 
         function scrollCarousel(id, direction) {
@@ -890,17 +831,7 @@
             const modal = document.getElementById("videoModal");
             const player = document.getElementById("modalVideo");
 
-            const video = videoDetails[videoID];
-
-            if (!video) return;
-
             player.src = "https://www.youtube.com/embed/" + videoID + "?autoplay=1";
-
-            document.getElementById("modalVideoTitle").textContent = video.title;
-
-            document.getElementById("modalVideoLevel").textContent = video.level;
-
-            document.getElementById("modalVideoDescription").textContent = video.description;
 
             modal.classList.add("active");
 
