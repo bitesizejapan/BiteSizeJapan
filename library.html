@@ -65,7 +65,56 @@
         font-size: 18px;
     }
 
+/* ========================================
+   LIBRARY SEARCH BAR
+======================================== */
 
+.library-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 90%;
+    max-width: 600px;
+
+    margin: 35px auto 50px;
+}
+
+.library-search input {
+    flex: 1;
+
+    padding: 14px 18px;
+
+    border: 1px solid #e5dce1;
+    border-radius: 25px;
+
+    font-size: 15px;
+    outline: none;
+}
+
+.library-search input:focus {
+    border-color: #e88eae;
+    box-shadow: 0 0 5px rgba(232, 142, 174, 0.3);
+}
+
+.library-search button {
+    padding: 14px 24px;
+
+    background-color: #e88eae;
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.library-search button:hover {
+    background-color: #d87598;
+}
+    
     /* ========================================
        BOOK LIBRARY & LEVEL HEADINGS
     ======================================== */
@@ -309,6 +358,21 @@
         Explore stories and reading materials for your Japanese learning journey!
     </p>
 
+    <!-- LIBRARY SEARCH -->
+    
+    <div class="library-search">
+    
+        <input
+            type="text"
+            id="bookSearch"
+            placeholder="Search books by title, topic, or number..."
+        >
+    
+        <button type="button" onclick="searchBooks()">
+            Search
+        </button>
+    
+    </div>
 
     <!-- ====================================
          LEVEL 0 BOOKSHELF
