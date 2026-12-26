@@ -2,10 +2,9 @@
 
 \<html lang="en">
 
-\<head>
-&#x20;   \<meta charset="UTF-8">
-&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+```
 <title>Book 1 Flashcards | Bite Size Japan</title>
 
 <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
@@ -99,6 +98,7 @@
         font-size: 14px;
         background: white;
         color: #555;
+        cursor: pointer;
     }
 
     .flashcard {
@@ -131,7 +131,7 @@
         border-radius: 22px;
         background: white;
         border: 2px solid #f1dce4;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -195,6 +195,13 @@
         transform: translateY(-2px);
     }
 
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+        outline: 3px solid #c75f86;
+        outline-offset: 3px;
+    }
+
     .primary {
         background: #e88eae;
         color: white;
@@ -251,6 +258,10 @@
         font-size: 14px;
     }
 
+    .footer-links a:hover {
+        color: #e88eae;
+    }
+
     .footer-bottom {
         background: #fdf5f8;
         text-align: center;
@@ -290,117 +301,275 @@
         }
     }
 </style>
+```
 
 \</head>
 
 \<body>
 
-\<header>
-&#x20;   \<div class="logo">Bite Size Japan\</div>
-
 ```
-<nav>
-    <a href="index.html">Home</a>
-    <a href="library.html">Library</a>
-    <a href="videos.html">Videos</a>
-    <a href="printables.html">Printables</a>
-    <a href="flashcard.html" class="active">Flashcards</a>
-    <a href="about.html">About</a>
-</nav>
-```
+<header>
+    <div class="logo">Bite Size Japan</div>
 
-\</header>
-
-\<main class="container">
-
-```
-<a href="flashcard.html" class="back-link">← Back to Flashcards</a>
-
-<h1>Level 0 · Book 1</h1>
-<p class="subtitle">First Meeting — Vocabulary Flashcards</p>
-
-<div class="settings">
-
-    <label for="frontSelect">Front:</label>
-    <select id="frontSelect">
-        <option value="english">English</option>
-        <option value="japanese">Japanese</option>
-        <option value="romaji">Romaji</option>
-    </select>
-
-    <label for="backSelect">Back:</label>
-    <select id="backSelect">
-        <option value="japanese">Japanese</option>
-        <option value="english">English</option>
-        <option value="romaji">Romaji</option>
-    </select>
-
-</div>
-
-<div class="flashcard" id="flashcard" onclick="flipCard()">
-
-    <div class="card-inner">
-
-        <div class="card-face card-front">
-            <div class="card-label" id="frontLabel">English</div>
-            <div class="card-text" id="frontText">This</div>
-            <div class="card-hint">Click to reveal answer</div>
-        </div>
-
-        <div class="card-face card-back">
-            <div class="card-label" id="backLabel">Japanese</div>
-            <div class="card-text" id="backText">これ</div>
-            <div class="card-hint">Click to return</div>
-        </div>
-
-    </div>
-
-</div>
-
-<div class="progress" id="progress">Card 1 of 7</div>
-
-<div class="controls">
-    <button class="secondary" onclick="previousCard()">← Previous</button>
-    <button class="primary" onclick="nextCard()">Next →</button>
-</div>
-
-<div class="controls">
-    <button class="secondary" onclick="shuffleCards()">Shuffle</button>
-    <button class="secondary" onclick="restartCards()">Restart</button>
-</div>
-
-<div class="tip">
-    💡 Study tip: Try reading the card before flipping it to check your answer!
-</div>
-```
-
-\</main>
-
-\<footer class="site-footer">
-
-```
-<div class="footer-content">
-    <div class="footer-logo">Bite Size Japan</div>
-
-    <p>Making Japanese reading a little easier, one bite at a time.</p>
-
-    <div class="footer-links">
+    <nav>
         <a href="index.html">Home</a>
         <a href="library.html">Library</a>
         <a href="videos.html">Videos</a>
         <a href="printables.html">Printables</a>
-        <a href="flashcard.html">Flashcards</a>
+        <a href="flashcard.html" class="active">Flashcards</a>
         <a href="about.html">About</a>
-    </div>
-</div>
+    </nav>
+</header>
 
-<div class="footer-bottom">
-    <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-</div>
+<main class="container">
+
+    <a href="flashcard.html" class="back-link">← Back to Flashcards</a>
+
+    <h1>Level 0 · Book 1</h1>
+    <p class="subtitle">First Meeting — Vocabulary Flashcards</p>
+
+    <div class="settings">
+
+        <label for="frontSelect">Front:</label>
+
+        <select id="frontSelect">
+            <option value="english">English</option>
+            <option value="japanese">Japanese</option>
+            <option value="romaji">Romaji</option>
+        </select>
+
+        <label for="backSelect">Back:</label>
+
+        <select id="backSelect">
+            <option value="japanese">Japanese</option>
+            <option value="english">English</option>
+            <option value="romaji">Romaji</option>
+        </select>
+
+    </div>
+
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+
+        <div class="card-inner">
+
+            <div class="card-face card-front">
+                <div class="card-label" id="frontLabel">English</div>
+                <div class="card-text" id="frontText">This</div>
+                <div class="card-hint">Click to reveal answer</div>
+            </div>
+
+            <div class="card-face card-back">
+                <div class="card-label" id="backLabel">Japanese</div>
+                <div class="card-text" id="backText">これ</div>
+                <div class="card-hint">Click to return</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="progress" id="progress">Card 1 of 7</div>
+
+    <div class="controls">
+        <button class="secondary" onclick="previousCard()">← Previous</button>
+        <button class="primary" onclick="nextCard()">Next →</button>
+    </div>
+
+    <div class="controls">
+        <button class="secondary" onclick="shuffleCards()">Shuffle</button>
+        <button class="secondary" onclick="restartCards()">Restart</button>
+    </div>
+
+    <div class="tip">
+        💡 Study tip: Try reading the card before flipping it to check your answer!
+    </div>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+        <div class="footer-logo">Bite Size Japan</div>
+
+        <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
+            <a href="flashcard.html">Flashcards</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+    </div>
+
+</footer>
+
+<script>
+    // Vocabulary for Book 1
+
+    const vocabulary = [
+        {
+            english: "This",
+            japanese: "これ",
+            romaji: "kore"
+        },
+        {
+            english: "American",
+            japanese: "アメリカ人",
+            romaji: "amerika-jin"
+        },
+        {
+            english: "Japanese person",
+            japanese: "日本人",
+            romaji: "ni-hon-jin"
+        },
+        {
+            english: "I / Me",
+            japanese: "私",
+            romaji: "watashi"
+        },
+        {
+            english: "Hello",
+            japanese: "こんにちは",
+            romaji: "konnichiwa"
+        },
+        {
+            english: "Nice to meet you",
+            japanese: "はじめまして",
+            romaji: "hajimemashite"
+        },
+        {
+            english: "Pleased to meet you",
+            japanese: "よろしくお願いします",
+            romaji: "yoroshiku onegaishimasu"
+        }
+    ];
+
+    // Flashcard settings
+
+    let cards = [...vocabulary];
+    let currentCard = 0;
+
+    const flashcard = document.getElementById("flashcard");
+    const frontSelect = document.getElementById("frontSelect");
+    const backSelect = document.getElementById("backSelect");
+
+    // Update the displayed flashcard
+
+    function updateCard() {
+
+        const front = frontSelect.value;
+        const back = backSelect.value;
+        const card = cards[currentCard];
+
+        flashcard.classList.remove("flipped");
+
+        document.getElementById("frontLabel").textContent =
+            front.charAt(0).toUpperCase() + front.slice(1);
+
+        document.getElementById("backLabel").textContent =
+            back.charAt(0).toUpperCase() + back.slice(1);
+
+        document.getElementById("frontText").textContent = card[front];
+        document.getElementById("backText").textContent = card[back];
+
+        document.getElementById("progress").textContent =
+            `Card ${currentCard + 1} of ${cards.length}`;
+    }
+
+    // Flip the flashcard
+
+    function flipCard() {
+        flashcard.classList.toggle("flipped");
+    }
+
+    // Move to the next card
+
+    function nextCard() {
+
+        currentCard = (currentCard + 1) % cards.length;
+
+        updateCard();
+    }
+
+    // Move to the previous card
+
+    function previousCard() {
+
+        currentCard = (currentCard - 1 + cards.length) % cards.length;
+
+        updateCard();
+    }
+
+    // Shuffle the flashcards
+
+    function shuffleCards() {
+
+        for (let i = cards.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+
+        currentCard = 0;
+
+        updateCard();
+    }
+
+    // Restore the original card order
+
+    function restartCards() {
+
+        cards = [...vocabulary];
+
+        currentCard = 0;
+
+        updateCard();
+    }
+
+    // Prevent the front and back from showing the same language
+
+    function preventSameSelection(changedSelect) {
+
+        if (frontSelect.value === backSelect.value) {
+
+            if (changedSelect === frontSelect) {
+
+                backSelect.value =
+                    frontSelect.value === "english" ? "japanese" : "english";
+
+            } else {
+
+                frontSelect.value =
+                    backSelect.value === "english" ? "japanese" : "english";
+            }
+        }
+
+        updateCard();
+    }
+
+    // Listen for dropdown changes
+
+    frontSelect.addEventListener("change", function() {
+        preventSameSelection(frontSelect);
+    });
+
+    backSelect.addEventListener("change", function() {
+        preventSameSelection(backSelect);
+    });
+
+    // Display the first card when the page loads
+
+    updateCard();
+
+</script>
 ```
 
-\</footer>
-
-\<script>     const vocabulary = [         {             english: "This",             japanese: "これ",             romaji: "kore"         },         {             english: "American",             japanese: "アメリカ人",             romaji: "amerika-jin"         },         {             english: "Japanese person",             japanese: "日本人",             romaji: "ni-hon-jin"         },         {             english: "I / Me",             japanese: "私",             romaji: "watashi"         },         {             english: "Hello",             japanese: "こんにちは",             romaji: "konnichiwa"         },         {             english: "Nice to meet you",             japanese: "はじめまして",             romaji: "hajimemashite"         },         {             english: "Pleased to meet you",             japanese: "よろしくお願いします",             romaji: "yoroshiku onegaishimasu"         }     ];      let cards = [...vocabulary];     let currentCard = 0;      const flashcard = document.getElementById("flashcard");     const frontSelect = document.getElementById("frontSelect");     const backSelect = document.getElementById("backSelect");      function updateCard() {         const front = frontSelect.value;         const back = backSelect.value;         const card = cards[currentCard];          flashcard.classList.remove("flipped");          document.getElementById("frontLabel").textContent =             front.charAt(0).toUpperCase() + front.slice(1);          document.getElementById("backLabel").textContent =             back.charAt(0).toUpperCase() + back.slice(1);          document.getElementById("frontText").textContent = card[front];         document.getElementById("backText").textContent = card[back];          document.getElementById("progress").textContent =             \`Card ${currentCard + 1} of ${cards.length}\`;     }      function flipCard() {         flashcard.classList.toggle("flipped");     }      function nextCard() {         currentCard = (currentCard + 1) % cards.length;         updateCard();     }      function previousCard() {         currentCard = (currentCard - 1 + cards.length) % cards.length;         updateCard();     }      function shuffleCards() {         for (let i = cards.length - 1; i > 0; i--) {             const j = Math.floor(Math.random() \* (i + 1));              [cards[i], cards[j]] = [cards[j], cards[i]];         }          currentCard = 0;         updateCard();     }      function restartCards() {         cards = [...vocabulary];         currentCard = 0;         updateCard();     }      function preventSameSelection(changedSelect) {         if (frontSelect.value === backSelect.value) {             if (changedSelect === frontSelect) {                 backSelect.value =                     frontSelect.value === "english" ? "japanese" : "english";             } else {                 frontSelect.value =                     backSelect.value === "english" ? "japanese" : "english";             }         }          updateCard();     }      frontSelect.addEventListener("change", function() {         preventSameSelection(frontSelect);     });      backSelect.addEventListener("change", function() {         preventSameSelection(backSelect);     });      updateCard(); \</script>
-
-\</body> \</html>
+\</body>
+\</html>
