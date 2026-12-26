@@ -1,287 +1,590 @@
-
 <!DOCTYPE html>
-
 <html lang="en">
 
-<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Reading | Bite Size Japan</title>
+    <title>Reading | Bite Size Japan</title>
 
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
-<style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background-color: #f8f7fb;
-        text-align: center;
-    }
+    <!-- Nunito Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    #flipbook {
-        margin: 40px auto;
-        width: 90%;
-        max-width: 1100px;
-        height: 560px;
-    }
+    <!-- PageFlip -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 
-    .page {
-        background-color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+    <style>
 
-    .page canvas {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
 
-    #reader-controls {
-        width: 90%;
-        max-width: 1100px;
-        margin: 20px auto 0;
-        text-align: right;
-    }
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f7fb;
+            color: #333;
+            text-align: center;
+        }
 
-    #fullscreen-button {
-        background-color: #f3a6c8;
-        color: white;
-        border: none;
-        padding: 10px 18px;
-        border-radius: 8px;
-        font-size: 15px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-    }
 
-    #fullscreen-button:hover {
-        background-color: #e58bb5;
-    }
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
 
-    #page-controls {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        margin: 25px auto;
-        position: relative;
-        z-index: 1000;
-    }
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
 
-    #page-controls button {
-        background-color: #f3a6c8;
-        color: white;
-        border: none;
-        padding: 12px 24px;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        position: relative;
-        z-index: 1001;
-    }
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e88eae;
+        }
 
-    #page-controls button:hover {
-        background-color: #e58bb5;
-    }
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
+        }
 
-    #page-counter {
-        font-size: 16px;
-        font-weight: bold;
-        color: #555;
-        align-self: center;
-        min-width: 110px;
-    }
 
-</style>
+        /* ========================================
+           READER AREA
+        ======================================== */
+
+        #reader-stage {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 25px 20px 10px;
+            box-sizing: border-box;
+        }
+
+        #reader-stage h1 {
+            margin: 10px 0;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        #loading-message {
+            color: #777;
+            margin: 10px 0 25px;
+        }
+
+
+        /* ========================================
+           FULLSCREEN BUTTON
+        ======================================== */
+
+        #reader-controls {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: right;
+        }
+
+        #fullscreen-button {
+            background-color: #f3a6c8;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #fullscreen-button:hover {
+            background-color: #e58bb5;
+        }
+
+
+        /* ========================================
+           FLIPBOOK
+        ======================================== */
+
+        #flipbook {
+            margin: 20px auto 25px;
+            width: 90%;
+            max-width: 1100px;
+            height: 560px;
+
+            /* Subtle book shadow */
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
+        }
+
+        .page {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+
+        /* ========================================
+           PAGE NAVIGATION
+        ======================================== */
+
+        #page-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 25px auto 35px;
+            position: relative;
+            z-index: 1000;
+        }
+
+        #page-controls button {
+            background-color: #f3a6c8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            position: relative;
+            z-index: 1001;
+        }
+
+        #page-controls button:hover {
+            background-color: #e58bb5;
+        }
+
+        #page-counter {
+            font-size: 16px;
+            font-weight: 800;
+            color: #555;
+            min-width: 110px;
+        }
+
+
+        /* ========================================
+           WEBSITE FOOTER
+        ======================================== */
+
+        .site-footer {
+            background-color: white;
+            margin-top: 60px;
+            border-top: 1px solid #f1dce4;
+        }
+
+        .footer-content {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e88eae;
+        }
+
+        .footer-content p {
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #c75f86;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #e88eae;
+        }
+
+        .footer-bottom {
+            background-color: #fdf5f8;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            #reader-stage {
+                padding: 20px 5px 10px;
+            }
+
+            #reader-stage h1 {
+                font-size: 24px;
+            }
+
+            #reader-controls {
+                width: 95%;
+            }
+
+            #flipbook {
+                width: 95%;
+                margin: 15px auto 20px;
+            }
+
+            #page-controls {
+                gap: 10px;
+                margin: 20px auto 30px;
+            }
+
+            #page-controls button {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+
+            #page-counter {
+                font-size: 14px;
+                min-width: 85px;
+            }
+
+            /* Hide fullscreen on mobile */
+            #fullscreen-button {
+                display: none;
+            }
+        }
+
+
+        /* ========================================
+           FULLSCREEN BOOK DIVIDER
+        ======================================== */
+
+        #flipbook:fullscreen {
+            background-color: #f8f7fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #flipbook:fullscreen .stf__item {
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Subtle shadow along the center fold */
+        #flipbook:fullscreen .stf__wrapper {
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.12));
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<h1>Bite Size Japan Reader</h1>
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
 
-<p id="loading-message">Loading your book...</p>
+    <header>
 
-<!-- Fullscreen Button -->
-<div id="reader-controls">
-    <button id="fullscreen-button">⛶ Fullscreen</button>
-</div>
+        <div class="logo">Bite Size Japan</div>
 
-<!-- Flipbook -->
-<div id="flipbook"></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="about.html">About</a>
+        </nav>
 
-<!-- Page Navigation -->
-<div id="page-controls">
+    </header>
 
-    <button id="previous-button">← Previous</button>
 
-    <span id="page-counter">Page 1 of 28</span>
+    <!-- ========================================
+         READER AREA
+    ======================================== -->
 
-    <button id="next-button">Next →</button>
+    <main id="reader-stage">
 
-</div>
+        <h1>Bite Size Japan Reader</h1>
 
-<!-- PDF.js Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+        <p id="loading-message">Loading your book...</p>
 
-<script>
+        <!-- Fullscreen Button -->
 
-    // Location of our PDF
-    const pdfUrl = "books/level-0/Level%200%20-%20Book%202.pdf";
-    
-    // Set up PDF.js
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        <div id="reader-controls">
+            <button id="fullscreen-button">⛶ Fullscreen</button>
+        </div>
 
-    // Load the PDF
-    pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
+        <!-- Flipbook -->
 
-        console.log("PDF loaded successfully!");
-        console.log("Total pages:", pdf.numPages);
+        <div id="flipbook"></div>
 
-        // Find our flipbook container
-        const flipbookContainer = document.getElementById("flipbook");
+        <!-- Page Navigation -->
 
-        // Store all our individual book pages
-        const bookPages = [];
+        <div id="page-controls">
 
-        // Go through every page in the PDF
-        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+            <button id="previous-button">← Previous</button>
 
-            // Get the current PDF page
-            const page = await pdf.getPage(pageNumber);
+            <span id="page-counter">Page 1 of 22</span>
 
-            // Create a book page
-            const pageElement = document.createElement("div");
-            pageElement.className = "page";
+            <button id="next-button">Next →</button>
 
-            // Create a canvas for the PDF page
-            const canvas = document.createElement("canvas");
-            const context = canvas.getContext("2d");
+        </div>
 
-            // Calculate page dimensions
-            const originalViewport = page.getViewport({ scale: 1 });
+    </main>
 
-            const scale = Math.min(
-                800 / originalViewport.width,
-                1120 / originalViewport.height
-            );
 
-            const viewport = page.getViewport({ scale: scale });
+    <!-- ========================================
+         WEBSITE FOOTER
+    ======================================== -->
 
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
+    <footer class="site-footer">
 
-            // Render the PDF page onto the canvas
-            await page.render({
-                canvasContext: context,
-                viewport: viewport
-            }).promise;
+        <div class="footer-content">
 
-            // Add canvas to our book page
-            pageElement.appendChild(canvas);
+            <div class="footer-logo">Bite Size Japan</div>
 
-            // Add book page to our collection
-            bookPages.push(pageElement);
-        }
+            <p>Making Japanese reading a little easier, one bite at a time.</p>
 
-        // Create the flipbook
-        const pageFlip = new St.PageFlip(flipbookContainer, {
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="library.html">Library</a>
+                <a href="about.html">About</a>
+            </div>
 
-            width: 400,
-            height: 560,
+        </div>
 
-            size: "stretch",
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+        </div>
 
-            minWidth: 300,
-            maxWidth: 800,
+    </footer>
 
-            minHeight: 420,
-            maxHeight: 1120,
 
-            showCover: false,
-            mobileScrollSupport: false
+    <!-- ========================================
+         PDF.JS LIBRARY
+    ======================================== -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script>
+
+        // Location of our PDF
+        const pdfUrl = "books/level-0/Level%200%20-%20Book%202.pdf";
+
+        // Set up PDF.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+
+        // ========================================
+        // LOAD THE PDF
+        // ========================================
+
+        pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
+
+            console.log("PDF loaded successfully!");
+            console.log("Total pages:", pdf.numPages);
+
+            // Find our flipbook container
+            const flipbookContainer = document.getElementById("flipbook");
+
+            // Store all our individual book pages
+            const bookPages = [];
+
+            // Go through every page in the PDF
+            for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+
+                // Get the current PDF page
+                const page = await pdf.getPage(pageNumber);
+
+                // Create a book page
+                const pageElement = document.createElement("div");
+                pageElement.className = "page";
+
+                // Create a canvas for the PDF page
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+
+                // Calculate page dimensions
+                const originalViewport = page.getViewport({ scale: 1 });
+
+                // Render at a higher resolution
+                const scale = 2;
+
+                const viewport = page.getViewport({ scale: scale });
+
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+
+                // Render the PDF page onto the canvas
+                await page.render({
+                    canvasContext: context,
+                    viewport: viewport
+                }).promise;
+
+                // Add canvas to our book page
+                pageElement.appendChild(canvas);
+
+                // Add page to our collection
+                bookPages.push(pageElement);
+            }
+
+
+            // ========================================
+            // CREATE THE FLIPBOOK
+            // ========================================
+
+            const pageFlip = new St.PageFlip(flipbookContainer, {
+
+                width: 400,
+                height: 518,
+
+                size: "stretch",
+
+                minWidth: 300,
+                maxWidth: 800,
+
+                minHeight: 388,
+                maxHeight: 1036,
+
+                showCover: false,
+                mobileScrollSupport: false
+
+            });
+
+            // Load all PDF pages into StPageFlip
+            pageFlip.loadFromHTML(bookPages);
+
+
+            // ========================================
+            // PAGE COUNTER
+            // ========================================
+
+            const pageCounter = document.getElementById("page-counter");
+
+            // Set the initial page number
+            pageCounter.textContent = "Page 1 of " + pdf.numPages;
+
+            // Update the counter whenever a page turns
+            pageFlip.on("flip", function(event) {
+
+                const currentPage = event.data + 1;
+
+                pageCounter.textContent =
+                    "Page " + currentPage + " of " + pdf.numPages;
+
+            });
+
+
+            // ========================================
+            // PAGE NAVIGATION BUTTONS
+            // ========================================
+
+            // Previous page button
+            document.getElementById("previous-button").onclick = function() {
+                pageFlip.flipPrev();
+            };
+
+            // Next page button
+            document.getElementById("next-button").onclick = function() {
+                pageFlip.flipNext();
+            };
+
+
+            // ========================================
+            // LOADING MESSAGE
+            // ========================================
+
+            document.getElementById("loading-message").textContent =
+                "Your book is ready!";
+
+            console.log("Flipbook created successfully!");
+
+
+        }).catch(function(error) {
+
+            console.error("PDF loading failed:", error);
+
+            document.getElementById("loading-message").textContent =
+                "Sorry, we couldn't load your book.";
 
         });
 
-        // Load all PDF pages into StPageFlip
-        pageFlip.loadFromHTML(bookPages);
 
-        // Page counter
-        const pageCounter = document.getElementById("page-counter");
+        // ========================================
+        // FULLSCREEN BUTTON
+        // ========================================
 
-        // Set the initial page number
-        pageCounter.textContent = "Page 1 of " + pdf.numPages;
+        const fullscreenButton = document.getElementById("fullscreen-button");
 
-        // Update the counter whenever a page turns
-        pageFlip.on("flip", function(event) {
+        fullscreenButton.addEventListener("click", function() {
 
-            const currentPage = event.data + 1;
+            const flipbook = document.getElementById("flipbook");
 
-            pageCounter.textContent =
-                "Page " + currentPage + " of " + pdf.numPages;
+            if (!document.fullscreenElement) {
+
+                flipbook.requestFullscreen();
+
+            } else {
+
+                document.exitFullscreen();
+
+            }
 
         });
 
-        // Previous page button
-        document.getElementById("previous-button").onclick = function() {
-            pageFlip.flipPrev();
-        };
 
-        // Next page button
-        document.getElementById("next-button").onclick = function() {
-            pageFlip.flipNext();
-        };
+        // Update button text when fullscreen changes
+        document.addEventListener("fullscreenchange", function() {
 
-        // Update loading message
-        document.getElementById("loading-message").textContent =
-            "Your book is ready!";
+            if (document.fullscreenElement) {
 
-        console.log("Flipbook created successfully!");
+                fullscreenButton.textContent = "✕ Exit Fullscreen";
 
-    }).catch(function(error) {
+            } else {
 
-        console.error("PDF loading failed:", error);
+                fullscreenButton.textContent = "⛶ Fullscreen";
 
-        document.getElementById("loading-message").textContent =
-            "Sorry, we couldn't load your book.";
+            }
 
-    });
+        });
 
-    // Fullscreen button
-    const fullscreenButton = document.getElementById("fullscreen-button");
-
-    fullscreenButton.addEventListener("click", function() {
-
-        if (!document.fullscreenElement) {
-
-            document.getElementById("flipbook").requestFullscreen();
-
-        } else {
-
-            document.exitFullscreen();
-
-        }
-
-    });
-
-    // Update button text when fullscreen changes
-    document.addEventListener("fullscreenchange", function() {
-
-        if (document.fullscreenElement) {
-
-            fullscreenButton.textContent = "✕ Exit Fullscreen";
-
-        } else {
-
-            fullscreenButton.textContent = "⛶ Fullscreen";
-
-        }
-
-    });
-
-</script>
+    </script>
 
 </body>
 
