@@ -160,43 +160,93 @@
     }
 
 
+    ```css
+/* ========================================
+   BOOK INFORMATION
+======================================== */
+
+.book-info {
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Book Title */
+
+.book-info h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+
+    height: 2.6em;
+    line-height: 1.3em;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
     /* ========================================
        BOOK INFORMATION
     ======================================== */
-
+    
     .book-info {
         padding: 15px;
-
+    
         display: flex;
         flex-direction: column;
         flex-grow: 1;
     }
-
+    
+    /* Book Title */
+    
     .book-info h3 {
         margin-top: 0;
+        margin-bottom: 12px;
+    
+        height: 2.6em;
+        line-height: 1.3em;
+    
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
     }
-
+    
+    /* Book Description */
+    
     .book-info p {
         font-size: 14px;
         color: #777;
+    
+        height: 4.5em;
+        line-height: 1.5em;
+    
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+    
+        margin: 0;
     }
 
+/* Level Badge */
 
-    /* Level Badge */
+.level {
+    display: inline-block;
+    align-self: flex-start;
 
-    .level {
-        display: inline-block;
+    background-color: #fce5ed;
+    color: #c75f86;
 
-        background-color: #fce5ed;
-        color: #c75f86;
+    padding: 6px 10px;
+    border-radius: 15px;
 
-        padding: 6px 10px;
-        border-radius: 15px;
-
-        font-size: 12px;
-        margin-top: 10px;
-    }
-
+    font-size: 12px;
+    margin-top: 12px;
+}
 
     /* ========================================
        READ BOOK BUTTON
@@ -289,26 +339,24 @@
 
 
                 <div class="book-info">
-
+                
                     <h3>First Meeting</h3>
-
+                
                     <p>
-                        Two strangers meet for the first time and learn how to greet eachother warmly in this introductory story on introductions.
+                        Two strangers meet for the first time. and blah blah blah blah blah blah blah.
                     </p>
-
+                
                     <span class="level">
                         Level 0 • Book 1
                     </span>
-
-                    <br>
-
+                
                     <a
                         href="reader-book-0.1.html"
                         class="read-button"
                     >
                         Read Book
                     </a>
-
+                
                 </div>
 
             </div>
