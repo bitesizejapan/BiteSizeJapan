@@ -20,6 +20,10 @@
            GENERAL PAGE STYLING
         ======================================== */
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: 'Nunito', sans-serif;
@@ -77,243 +81,40 @@
 
 
         /* ========================================
-           VIDEO GALLERY
+           VIDEO SECTIONS
         ======================================== */
 
         .video-section {
             max-width: 1200px;
-            margin: 20px auto 60px;
+            margin: 35px auto 55px;
             padding: 0 25px;
         }
 
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .video-card {
-            background-color: white;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .video-card iframe {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: none;
-            display: block;
-        }
-
-        .video-info {
-            padding: 18px;
-        }
-
-        .video-info h3 {
-            margin: 0 0 8px;
-            font-size: 19px;
-        }
-
-        .video-info p {
-            color: #888;
-            font-size: 14px;
-            margin: 0;
-        }
-
-        .video-level {
-            display: inline-block;
-            background-color: #fdf0f5;
-            color: #c75f86;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-
-        /* ========================================
-           MOBILE LAYOUT
-        ======================================== */
-
-        @media (max-width: 600px) {
-
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav a {
-                margin: 0 8px;
-            }
-
-            .page-intro h1 {
-                font-size: 26px;
-            }
-
-            .video-section {
-                padding: 0 15px;
-            }
-
-        }
-
-        /* ========================================
-           WEBSITE FOOTER
-        ======================================== */
-        
-        .site-footer {
-            background-color: white;
-            margin-top: 60px;
-            border-top: 1px solid #f1dce4;
-        }
-        
-        .footer-content {
-            text-align: center;
-            padding: 35px 20px 25px;
-        }
-        
-        .footer-logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-        
-        .footer-content p {
-            color: #888;
-            font-size: 14px;
-            margin: 12px 0 20px;
-        }
-        
-        .footer-links {
+        .section-heading {
             display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
         }
-        
-        .footer-links a {
-            color: #c75f86;
-            text-decoration: none;
-            font-size: 14px;
-        }
-        
-        .footer-links a:hover {
-            color: #e88eae;
-        }
-        
-        .footer-bottom {
-            background-color: #fdf5f8;
-            text-align: center;
-            padding: 15px;
-        }
-        
-        .footer-bottom p {
-            color: #999;
-            font-size: 12px;
+
+        .section-heading h2 {
+            font-size: 23px;
             margin: 0;
+            font-weight: 800;
         }
-    </style>
-
-</head>
-
-<body>
-
-    <!-- ========================================
-         WEBSITE HEADER
-    ======================================== -->
-
-    <header>
-
-        <div class="logo">Bite Size Japan</div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="about.html">About</a>
-        </nav>
-
-    </header>
 
 
-    <!-- ========================================
-         PAGE INTRODUCTION
-    ======================================== -->
+        /* ========================================
+           CAROUSEL
+        ======================================== */
 
-    <section class="page-intro">
+        .carousel-wrapper {
+            position: relative;
+        }
 
-        <h1>Japanese Learning Videos</h1>
-
-        <p>Learn Japanese one bite at a time with our video lessons!</p>
-
-    </section>
-
-
-    <!-- ========================================
-         VIDEO GALLERY
-    ======================================== -->
-
-    <section class="video-section">
-
-        <div class="video-grid">
-
-            <!-- VIDEO 1 -->
-
-            <div class="video-card">
-
-                <iframe
-                    src="https://www.youtube.com/embed/J0AfrZfGDyM"
-                    title="Bite Size Japan Video"
-                    allowfullscreen>
-                </iframe>
-
-                <div class="video-info">
-
-                    <span class="video-level">Level 0</span>
-
-                    <h3>Level 0 - Book 1 【N5】 Japanese Reading Practice</h3>
-
-                    <p>Practice reading Japanese with beginner-friendly stories designed for N5 learners.</p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-<!-- ========================================
-     WEBSITE FOOTER
-======================================== -->
-
-<footer class="site-footer">
-
-    <div class="footer-content">
-
-        <div class="footer-logo">Bite Size Japan</div>
-
-        <p>Making Japanese reading a little easier, one bite at a time.</p>
-
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="about.html">About</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-    </div>
-
-</footer>
-    
-</body>
-
-</html>
+        .video-carousel {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width
