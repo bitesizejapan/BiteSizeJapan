@@ -1,530 +1,576 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
-<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    
-<title>Library | Bite Size Japan</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+    <title>Library | Bite Size Japan</title>
 
-    /* ========================================
-       GENERAL PAGE STYLING
-    ======================================== */
+    <style>
 
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background-color: #f8f7fb;
-        color: #333;
-    }
-
-
-    /* ========================================
-       HEADER & NAVIGATION
-    ======================================== */
-
-    header {
-        background-color: white;
-        padding: 20px 8%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #eee;
-    }
-
-    .logo {
-        font-size: 26px;
-        font-weight: bold;
-        color: #e88eae;
-    }
-
-    nav a {
-        text-decoration: none;
-        color: #555;
-        margin-left: 25px;
-    }
-
-
-    /* ========================================
-       MAIN CONTENT
-    ======================================== */
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
 
-    main {
-        padding: 60px 8%;
-        text-align: center;
-    }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8f7fb;
+            color: #333;
+        }
 
-    main h1 {
-        font-size: 36px;
-    }
 
-    main p {
-        color: #666;
-        font-size: 18px;
-    }
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
 
-/* ========================================
-   LIBRARY SEARCH BAR
-======================================== */
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
 
-.library-search {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e88eae;
+        }
 
-    width: 90%;
-    max-width: 600px;
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
+        }
 
-    margin: 35px auto 50px;
-}
 
-.library-search input {
-    flex: 1;
+        /* ========================================
+           MAIN CONTENT
+        ======================================== */
 
-    padding: 14px 18px;
+        main {
+            padding: 60px 8%;
+            text-align: center;
+        }
 
-    border: 1px solid #e5dce1;
-    border-radius: 25px;
+        main h1 {
+            font-size: 36px;
+        }
 
-    font-size: 15px;
-    outline: none;
-}
+        main p {
+            color: #666;
+            font-size: 18px;
+        }
 
-.library-search input:focus {
-    border-color: #e88eae;
-    box-shadow: 0 0 5px rgba(232, 142, 174, 0.3);
-}
 
-.library-search button {
-    padding: 14px 24px;
+        /* ========================================
+           LIBRARY SEARCH BAR
+        ======================================== */
 
-    background-color: #e88eae;
-    color: white;
+        .library-search {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
 
-    border: none;
-    border-radius: 25px;
+            width: 90%;
+            max-width: 600px;
 
-    font-size: 15px;
-    cursor: pointer;
-}
+            margin: 35px auto 30px;
+        }
 
-.library-search button:hover {
-    background-color: #d87598;
-}
-    
-    /* ========================================
-       BOOK LIBRARY & LEVEL HEADINGS
-    ======================================== */
+        .library-search input {
+            flex: 1;
+            min-width: 0;
 
-    .book-library {
-        display: block;
-        width: 90%;
-        margin: 40px auto;
-    }
+            padding: 14px 18px;
 
-    .level-heading {
-        text-align: left;
-        margin-bottom: 20px;
-        color: #444;
-    }
+            border: 1px solid #e5dce1;
+            border-radius: 25px;
 
+            font-size: 15px;
+            outline: none;
+        }
 
-    /* ========================================
-       HORIZONTAL BOOK CAROUSEL
-    ======================================== */
+        .library-search input:focus {
+            border-color: #e88eae;
+            box-shadow: 0 0 5px rgba(232, 142, 174, 0.3);
+        }
 
-    .book-carousel {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: stretch;
-        gap: 25px;
+        .library-search button {
+            padding: 14px 24px;
 
-        overflow-x: auto;
+            background-color: #e88eae;
+            color: white;
 
-        width: 100%;
-        box-sizing: border-box;
+            border: none;
+            border-radius: 25px;
 
-        padding: 10px 5px 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
 
-        scroll-behavior: smooth;
-    }
-
-    /* Carousel Scrollbar */
-
-    .book-carousel::-webkit-scrollbar {
-        height: 8px;
-    }
-
-    .book-carousel::-webkit-scrollbar-thumb {
-        background-color: #e88eae;
-        border-radius: 10px;
-    }
-
-    .book-carousel::-webkit-scrollbar-track {
-        background-color: #fce5ed;
-        border-radius: 10px;
-    }
-
-
-    /* ========================================
-       BOOK CARDS
-    ======================================== */
-
-    .book-card {
-        background-color: white;
-
-        width: 170px;
-        flex: 0 0 170px;
-
-        border-radius: 12px;
-        overflow: hidden;
-
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-        transition: transform 0.2s;
-
-        display: flex;
-        flex-direction: column;
-    }
-
-    .book-card:hover {
-        transform: translateY(-5px);
-    }
-
-
-    /* Book Covers */
-
-    .book-cover {
-        width: 100%;
-        background: white;
-    }
-
-    .book-cover img {
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-
-/* ========================================
-   BOOK INFORMATION
-======================================== */
-
-.book-info {
-    padding: 15px;
-
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-/* Book Title */
-
-.book-info h3 {
-    margin-top: 0;
-    margin-bottom: 12px;
-
-    height: 2.6em;
-    line-height: 1.3em;
-
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-}
-
-    /* ========================================
-       BOOK INFORMATION
-    ======================================== */
-    
-    .book-info {
-        padding: 15px;
-    
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-    }
-    
-    /* Book Title */
-    
-    .book-info h3 {
-        margin-top: 0;
-        margin-bottom: 12px;
-    
-        height: 2.6em;
-        line-height: 1.3em;
-    
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
-    }
-    
-    /* Book Description */
-    
-    .book-info p {
-        font-size: 14px;
-        color: #777;
-    
-        height: 4.5em;
-        line-height: 1.5em;
-    
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        overflow: hidden;
-    
-        margin: 0;
-    }
-
-/* Level Badge */
-
-.level {
-    display: inline-block;
-    align-self: center;
-
-    background-color: #fce5ed;
-    color: #c75f86;
-
-    padding: 6px 10px;
-    border-radius: 15px;
+        .library-search button:hover {
+            background-color: #d87598;
+        }
 
-    font-size: 12px;
-    margin-top: 12px;
-}
 
-    /* ========================================
-       READ BOOK BUTTON
-    ======================================== */
+        /* ========================================
+           LEVEL NAVIGATION
+        ======================================== */
 
-    .read-button {
-        display: inline-block;
+        .level-navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
 
-        background-color: #e88eae;
-        color: white;
+            margin: 25px auto 50px;
+        }
 
-        text-decoration: none;
+        .level-link {
+            display: inline-block;
 
-        padding: 10px 20px;
-        border-radius: 20px;
-
-        margin-top: auto;
-
-        text-align: center;
-    }
-
-    .read-button:hover {
-        background-color: #d87598;
-    }
-
-</style>
-    
-\</head>
-
-\<body>
-
-<!-- ========================================
-     WEBSITE HEADER
-======================================== -->
+            padding: 10px 22px;
 
-<header>
+            background-color: white;
+            color: #c75f86;
 
-    <div class="logo">Bite Size Japan</div>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="library.html">Library</a>
-        <a href="about.html">About</a>
-    </nav>
+            text-decoration: none;
 
-</header>
+            border: 1px solid #f1c5d5;
+            border-radius: 25px;
 
+            font-size: 14px;
+            transition: 0.2s;
+        }
 
-<!-- ========================================
-     LIBRARY CONTENT
-======================================== -->
+        .level-link:hover {
+            background-color: #fce5ed;
+        }
 
-<main>
+        .level-link.active {
+            background-color: #e88eae;
+            color: white;
+            border-color: #e88eae;
+        }
 
-    <h1>Japanese Reading Library</h1>
+        .level-link.disabled {
+            background-color: #f1f0f2;
+            color: #aaa;
+            border-color: #e5e3e6;
+            cursor: default;
+        }
 
-    <p>
-        Explore stories and reading materials for your Japanese learning journey!
-    </p>
 
-    <!-- LIBRARY SEARCH -->
-    
-    <div class="library-search">
-    
-        <input
-            type="text"
-            id="bookSearch"
-            placeholder="Search books by title, topic, or number..."
-        >
-    
-        <button type="button" onclick="searchBooks()">
-            Search
-        </button>
-    
-    </div>
+        /* ========================================
+           BOOK LIBRARY & LEVEL HEADINGS
+        ======================================== */
 
-    <!-- ====================================
-         LEVEL 0 BOOKSHELF
-    ==================================== -->
+        .book-library {
+            display: block;
+            width: 90%;
+            margin: 40px auto;
+        }
 
-    <section class="book-library">
+        .level-heading {
+            text-align: left;
+            margin-bottom: 20px;
+            color: #444;
+        }
 
-        <h2 class="level-heading">
-            Level 0 – Beginner Readers
-        </h2>
 
+        /* ========================================
+           HORIZONTAL BOOK CAROUSEL
+        ======================================== */
 
-        <div class="book-carousel">
+        .book-carousel {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            gap: 25px;
 
+            overflow-x: auto;
 
-            <!-- BOOK 0.1 -->
+            width: 100%;
+            box-sizing: border-box;
 
-            <div class="book-card">
+            padding: 10px 5px 20px;
 
-                <div class="book-cover">
+            scroll-behavior: smooth;
+        }
 
-                    <img
-                        src="images/book-covers/Level 0 - Book 1 Cover.png"
-                        alt="Level 0 - Book 1 Cover"
-                    >
+        /* Carousel Scrollbar */
 
-                </div>
+        .book-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
 
+        .book-carousel::-webkit-scrollbar-thumb {
+            background-color: #e88eae;
+            border-radius: 10px;
+        }
 
-                <div class="book-info">
-                
-                    <h3>First Meeting</h3>
-                
-                    <p>
-                        Two strangers meet for the first time.
-                    </p>
-                
-                    <span class="level">
-                        Level 0 • Book 1
-                    </span>
-                
-                    <a
-                        href="reader-book-0.1.html"
-                        class="read-button"
-                    >
-                        Read Book
-                    </a>
-                
-                </div>
+        .book-carousel::-webkit-scrollbar-track {
+            background-color: #fce5ed;
+            border-radius: 10px;
+        }
 
-            </div>
 
+        /* ========================================
+           BOOK CARDS
+        ======================================== */
 
-            <!-- BOOK 0.2 -->
+        .book-card {
+            background-color: white;
 
-            <div class="book-card">
+            width: 170px;
+            flex: 0 0 170px;
 
-                <div class="book-cover">
+            border-radius: 12px;
+            overflow: hidden;
 
-                    <img
-                        src="images/book-covers/Level 0 - Book 2 Cover.png"
-                        alt="Level 0 - Book 2 Cover"
-                    >
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 
-                </div>
+            transition: transform 0.2s;
 
+            display: flex;
+            flex-direction: column;
+        }
 
-                <div class="book-info">
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
 
-                    <h3>Greetings</h3>
 
-                    <p>
-                        An introduction to Japanese greetings.
-                    </p>
+        /* Book Covers */
 
-                    <span class="level">
-                        Level 0 • Book 2
-                    </span>
+        .book-cover {
+            width: 100%;
+            background: white;
+        }
 
-                    <br>
+        .book-cover img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
 
-                    <a
-                        href="reader-book-0.2.html"
-                        class="read-button"
-                    >
-                        Read Book
-                    </a>
 
-                </div>
+        /* ========================================
+           BOOK INFORMATION
+        ======================================== */
 
-            </div>
-            
+        .book-info {
+            padding: 15px;
+
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        /* Book Title */
+
+        .book-info h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+
+            height: 2.6em;
+            line-height: 1.3em;
+
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
+
+        /* Book Description */
+
+        .book-info p {
+            font-size: 14px;
+            color: #777;
+
+            height: 4.5em;
+            line-height: 1.5em;
+
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+
+            margin: 0;
+        }
+
+
+        /* Level Badge */
+
+        .level {
+            display: inline-block;
+            align-self: center;
+
+            background-color: #fce5ed;
+            color: #c75f86;
+
+            padding: 6px 10px;
+            border-radius: 15px;
+
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+
+        /* ========================================
+           READ BOOK BUTTON
+        ======================================== */
+
+        .read-button {
+            display: inline-block;
+
+            background-color: #e88eae;
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 20px;
+            border-radius: 20px;
+
+            margin-top: auto;
+
+            text-align: center;
+        }
+
+        .read-button:hover {
+            background-color: #d87598;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
+
+    <header>
+
+        <div class="logo">Bite Size Japan</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ========================================
+         LIBRARY CONTENT
+    ======================================== -->
+
+    <main>
+
+        <h1>Japanese Reading Library</h1>
+
+        <p>
+            Explore stories and reading materials for your Japanese learning journey!
+        </p>
+
+
+        <!-- ====================================
+             LIBRARY SEARCH
+        ==================================== -->
+
+        <div class="library-search">
+
+            <input
+                type="text"
+                id="bookSearch"
+                placeholder="Search books by title, topic, or number..."
+            >
+
+            <button type="button" onclick="searchBooks()">
+                Search
+            </button>
+
         </div>
 
-    </section>
 
-</main>
+        <!-- ====================================
+             LEVEL NAVIGATION
+        ==================================== -->
+
+        <div class="level-navigation">
+
+            <a href="#level-0" class="level-link active">
+                Level 0
+            </a>
+
+            <span class="level-link disabled">
+                Level 1
+            </span>
+
+            <span class="level-link disabled">
+                Level 2
+            </span>
+
+            <span class="level-link disabled">
+                Level 3
+            </span>
+
+        </div>
+
+
+        <!-- ====================================
+             LEVEL 0 BOOKSHELF
+        ==================================== -->
+
+        <section class="book-library" id="level-0">
+
+            <h2 class="level-heading">
+                Level 0 – Beginner Readers
+            </h2>
+
+
+            <div class="book-carousel">
+
+
+                <!-- BOOK 0.1 -->
+
+                <div class="book-card">
+
+                    <div class="book-cover">
+
+                        <img
+                            src="images/book-covers/Level 0 - Book 1 Cover.png"
+                            alt="Level 0 - Book 1 Cover"
+                        >
+
+                    </div>
+
+                    <div class="book-info">
+
+                        <h3>First Meeting</h3>
+
+                        <p>
+                            Two strangers meet for the first time.
+                        </p>
+
+                        <span class="level">
+                            Level 0 • Book 1
+                        </span>
+
+                        <a
+                            href="reader-book-0.1.html"
+                            class="read-button"
+                        >
+                            Read Book
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOOK 0.2 -->
+
+                <div class="book-card">
+
+                    <div class="book-cover">
+
+                        <img
+                            src="images/book-covers/Level 0 - Book 2 Cover.png"
+                            alt="Level 0 - Book 2 Cover"
+                        >
+
+                    </div>
+
+                    <div class="book-info">
+
+                        <h3>Greetings</h3>
+
+                        <p>
+                            An introduction to Japanese greetings.
+                        </p>
+
+                        <span class="level">
+                            Level 0 • Book 2
+                        </span>
+
+                        <a
+                            href="reader-book-0.2.html"
+                            class="read-button"
+                        >
+                            Read Book
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         LIBRARY SEARCH JAVASCRIPT
+    ======================================== -->
 
     <script>
 
-    /* ========================================
-       LIBRARY BOOK SEARCH
-    ======================================== */
-    
-    function searchBooks() {
-    
-        // Get the search text
-        const searchInput = document
+        function searchBooks() {
+
+            // Get the search text
+            const searchInput = document
+                .getElementById("bookSearch")
+                .value
+                .toLowerCase()
+                .trim();
+
+            // Get all book cards
+            const books = document.querySelectorAll(".book-card");
+
+            // Check each book
+            books.forEach(function(book) {
+
+                const bookText = book.textContent.toLowerCase();
+
+                // Show matching books and hide others
+                if (bookText.includes(searchInput)) {
+                    book.style.display = "flex";
+                } else {
+                    book.style.display = "none";
+                }
+
+            });
+
+        }
+
+
+        // Allow visitors to search by pressing Enter
+
+        document
             .getElementById("bookSearch")
-            .value
-            .toLowerCase()
-            .trim();
-    
-        // Get all book cards
-        const books = document.querySelectorAll(".book-card");
-    
-        // Check each book
-        books.forEach(function(book) {
-    
-            const bookText = book.textContent.toLowerCase();
-    
-            // Show matching books and hide others
-            if (bookText.includes(searchInput)) {
-                book.style.display = "flex";
-            } else {
-                book.style.display = "none";
-            }
-    
-        });
-    
-    }
+            .addEventListener("keydown", function(event) {
 
- <!-- LEVEL NAVIGATION -->
+                if (event.key === "Enter") {
+                    searchBooks();
+                }
 
-<div class="level-navigation">
+            });
 
-    <a href="#level-0" class="level-link active">
-        Level 0
-    </a>
-
-    <a href="#level-1" class="level-link">
-        Level 1
-    </a>
-
-    <a href="#level-2" class="level-link">
-        Level 2
-    </a>
-
-    <a href="#level-3" class="level-link">
-        Level 3
-    </a>
-
-</div>
-        
     </script>
-
 
 </body>
 
