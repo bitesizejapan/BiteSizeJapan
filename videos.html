@@ -213,6 +213,18 @@
             font-weight: 800;
         }
 
+        .video-count {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background-color: #fdf0f5;
+            color: #c75f86;
+            font-size: 12px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
 
         /* ========================================
            CAROUSEL
@@ -434,6 +446,42 @@
 
 
         /* ========================================
+           BACK TO TOP BUTTON
+        ======================================== */
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background-color: #e88eae;
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background-color: #c75f86;
+        }
+
+
+        /* ========================================
            WEBSITE FOOTER
         ======================================== */
 
@@ -538,6 +586,13 @@
                 padding: 10px;
             }
 
+            .back-to-top {
+                bottom: 18px;
+                right: 18px;
+                width: 44px;
+                height: 44px;
+            }
+
         }
 
     </style>
@@ -635,7 +690,12 @@
     <section class="video-section" data-level="0" id="level0Section">
 
         <div class="section-heading">
-            <h2>Level 0</h2>
+
+            <h2>
+                Level 0
+                <span class="video-count" id="level0Count">2 videos</span>
+            </h2>
+
         </div>
 
         <div class="carousel-wrapper">
@@ -650,14 +710,18 @@
 
                 <div
                     class="video-card"
+                    data-added="1"
                     onclick="openVideo('J0AfrZfGDyM')"
                     role="button"
                     tabindex="0"
                     onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVideo('J0AfrZfGDyM'); }">
 
                     <div class="video-thumbnail">
+
                         <img src="https://img.youtube.com/vi/J0AfrZfGDyM/hqdefault.jpg" alt="Level 0 Book 1 video thumbnail">
+
                         <div class="play-button">&#9654;</div>
+
                     </div>
 
                     <div class="video-info">
@@ -677,6 +741,7 @@
 
                 <div
                     class="video-card"
+                    data-added="2"
                     onclick="openVideo('Xm7Cadl196U')"
                     role="button"
                     tabindex="0"
@@ -776,6 +841,22 @@
 
 
     <!-- ========================================
+         BACK TO TOP BUTTON
+    ======================================== -->
+
+    <button
+        class="back-to-top"
+        id="backToTop"
+        onclick="scrollToTop()"
+        aria-label="Back to top"
+        title="Back to top">
+
+        ↑
+
+    </button>
+
+
+    <!-- ========================================
          WEBSITE FOOTER
     ======================================== -->
 
@@ -810,7 +891,60 @@
 
     <script>
 
-        // Carousel navigation
+
+        // ========================================
+        // SORT VIDEOS BY MOST RECENT
+        // ========================================
+
+        function sortVideos() {
+
+            document.querySelectorAll(".video-carousel").forEach(function(carousel) {
+
+                const cards = Array.from(carousel.querySelectorAll(".video-card"));
+
+                cards.sort(function(a, b) {
+
+                    return Number(b.dataset.added || 0) - Number(a.dataset.added || 0);
+
+                });
+
+                cards.forEach(function(card) {
+
+                    carousel.appendChild(card);
+
+                });
+
+            });
+
+        }
+
+
+        // ========================================
+        // UPDATE VIDEO COUNTS
+        // ========================================
+
+        function updateVideoCounts() {
+
+            document.querySelectorAll(".video-section[data-level]").forEach(function(section) {
+
+                const cards = section.querySelectorAll(".video-card");
+                const count = cards.length;
+                const countLabel = section.querySelector(".video-count");
+
+                if (countLabel) {
+
+                    countLabel.textContent = count + (count === 1 ? " video" : " videos");
+
+                }
+
+            });
+
+        }
+
+
+        // ========================================
+        // CAROUSEL NAVIGATION
+        // ========================================
 
         function scrollCarousel(id, direction) {
 
@@ -824,7 +958,9 @@
         }
 
 
-        // Open video popup
+        // ========================================
+        // OPEN VIDEO POPUP
+        // ========================================
 
         function openVideo(videoID) {
 
@@ -838,7 +974,9 @@
         }
 
 
-        // Close video popup
+        // ========================================
+        // CLOSE VIDEO POPUP
+        // ========================================
 
         function closeVideo(event) {
 
@@ -855,7 +993,9 @@
         }
 
 
-        // Close popup with Escape key
+        // ========================================
+        // CLOSE POPUP WITH ESCAPE KEY
+        // ========================================
 
         document.addEventListener("keydown", function(event) {
 
@@ -868,7 +1008,9 @@
         });
 
 
-        // Search videos
+        // ========================================
+        // SEARCH VIDEOS
+        // ========================================
 
         function searchVideos() {
 
@@ -905,7 +1047,9 @@
                     section.style.display = matchingVideos > 0 ? "block" : "none";
 
                     if (message) {
+
                         message.style.display = matchingVideos === 0 ? "block" : "none";
+
                     }
 
                 }
@@ -915,7 +1059,9 @@
         }
 
 
-        // Select a video level
+        // ========================================
+        // SELECT VIDEO LEVEL
+        // ========================================
 
         function selectLevel(level, button) {
 
@@ -948,6 +1094,49 @@
             });
 
         }
+
+
+        // ========================================
+        // BACK TO TOP BUTTON
+        // ========================================
+
+        const backToTopButton = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function() {
+
+            if (window.scrollY > 300) {
+
+                backToTopButton.classList.add("visible");
+
+            } else {
+
+                backToTopButton.classList.remove("visible");
+
+            }
+
+        });
+
+
+        function scrollToTop() {
+
+            window.scrollTo({
+
+                top: 0,
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+        // ========================================
+        // INITIAL PAGE SETUP
+        // ========================================
+
+        sortVideos();
+
+        updateVideoCounts();
+
 
     </script>
 
