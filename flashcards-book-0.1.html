@@ -102,49 +102,21 @@
             color: #555;
         }
 
-        /* CAROUSEL */
+        /* FLASHCARD */
 
-        .carousel-area {
+        .card-area {
             width: 100%;
-            max-width: 1050px;
-            height: 370px;
-            margin: 0 auto 15px;
-            position: relative;
-            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
+            margin: 0 auto 25px;
         }
 
-        .carousel-card {
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            width: 310px;
-            height: 310px;
-            transform: translateX(-50%);
-            transition:
-                transform 0.45s ease,
-                opacity 0.45s ease,
-                filter 0.45s ease;
-            perspective: 1000px;
-        }
-
-        .carousel-card.previous {
-            transform: translateX(calc(-50% - 350px)) scale(0.78);
-            opacity: 0.55;
-            filter: blur(1px);
+        .flashcard {
+            width: 390px;
+            height: 350px;
             cursor: pointer;
-        }
-
-        .carousel-card.next {
-            transform: translateX(calc(-50% + 350px)) scale(0.78);
-            opacity: 0.55;
-            filter: blur(1px);
-            cursor: pointer;
-        }
-
-        .carousel-card.hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: translateX(-50%) scale(0.6);
+            perspective: 1200px;
         }
 
         .card-inner {
@@ -155,7 +127,7 @@
             transition: transform 0.6s ease;
         }
 
-        .carousel-card.flipped .card-inner {
+        .flashcard.flipped .card-inner {
             transform: rotateY(180deg);
         }
 
@@ -166,7 +138,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 25px;
+            padding: 30px;
             border-radius: 22px;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
@@ -186,11 +158,11 @@
 
         .card-label {
             color: #c75f86;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .card-back .card-label {
@@ -198,7 +170,7 @@
         }
 
         .card-word {
-            font-size: 38px;
+            font-size: 42px;
             font-weight: 800;
             color: #444;
             overflow-wrap: anywhere;
@@ -209,24 +181,9 @@
         }
 
         .card-hint {
-            font-size: 13px;
+            font-size: 14px;
             color: #aaa;
-            margin-top: 20px;
-        }
-
-        .carousel-card.previous .card-face,
-        .carousel-card.next .card-face {
-            cursor: pointer;
-        }
-
-        .carousel-card.previous .card-word,
-        .carousel-card.next .card-word {
-            font-size: 25px;
-        }
-
-        .carousel-card.previous .card-hint,
-        .carousel-card.next .card-hint {
-            display: none;
+            margin-top: 25px;
         }
 
         /* CONTROLS */
@@ -259,12 +216,6 @@
         .nav-button:hover {
             background: #c75f86;
             transform: translateY(-2px);
-        }
-
-        .nav-button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            transform: none;
         }
 
         .progress {
@@ -384,26 +335,13 @@
                 margin-top: 30px;
             }
 
-            .carousel-area {
-                height: 340px;
-            }
-
-            .carousel-card {
-                width: 260px;
-                height: 280px;
-                top: 15px;
-            }
-
-            .carousel-card.previous {
-                transform: translateX(calc(-50% - 235px)) scale(0.7);
-            }
-
-            .carousel-card.next {
-                transform: translateX(calc(-50% + 235px)) scale(0.7);
+            .flashcard {
+                width: min(390px, 90vw);
+                height: 320px;
             }
 
             .card-word {
-                font-size: 30px;
+                font-size: 34px;
             }
 
             .navigation {
@@ -413,20 +351,6 @@
             .nav-button {
                 min-width: 95px;
                 padding: 11px 15px;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .carousel-card {
-                width: 230px;
-            }
-
-            .carousel-card.previous {
-                transform: translateX(calc(-50% - 210px)) scale(0.65);
-            }
-
-            .carousel-card.next {
-                transform: translateX(calc(-50% + 210px)) scale(0.65);
             }
         }
     </style>
@@ -474,13 +398,27 @@
 
     </div>
 
-    <div class="carousel-area" id="carousel">
+    <div class="card-area">
 
-        <div class="carousel-card previous" id="previousCard"></div>
+        <div class="flashcard" id="flashcard">
 
-        <div class="carousel-card current" id="currentCard"></div>
+            <div class="card-inner">
 
-        <div class="carousel-card next" id="nextCard"></div>
+                <div class="card-face card-front">
+                    <div class="card-label" id="frontLabel">English</div>
+                    <div class="card-word" id="frontWord">This</div>
+                    <div class="card-hint">Click to reveal answer</div>
+                </div>
+
+                <div class="card-face card-back">
+                    <div class="card-label" id="backLabel">Japanese</div>
+                    <div class="card-word" id="backWord">これ</div>
+                    <div class="card-hint">Click to return</div>
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
@@ -511,7 +449,7 @@
     </div>
 
     <div class="tip">
-        💡 Click the center card to reveal the answer!
+        💡 Click the card to reveal the answer!
     </div>
 
 </main>
@@ -584,188 +522,65 @@
     let cards = [...originalCards];
     let currentIndex = 0;
     let isFlipped = false;
-    let isAnimating = false;
 
-    const previousCardElement = document.getElementById("previousCard");
-    const currentCardElement = document.getElementById("currentCard");
-    const nextCardElement = document.getElementById("nextCard");
+    const flashcard = document.getElementById("flashcard");
+
+    const frontWord = document.getElementById("frontWord");
+    const backWord = document.getElementById("backWord");
+
+    const frontLabel = document.getElementById("frontLabel");
+    const backLabel = document.getElementById("backLabel");
 
     const frontLanguage = document.getElementById("frontLanguage");
     const backLanguage = document.getElementById("backLanguage");
 
     const progress = document.getElementById("progress");
-    const previousButton = document.getElementById("previousButton");
-    const nextButton = document.getElementById("nextButton");
 
-    function getCardContent(card, language) {
-        return card[language];
-    }
+    function updateCard() {
 
-    function createCardHTML(card, flipped = false) {
+        const card = cards[currentIndex];
 
-        const frontText = getCardContent(card, frontLanguage.value);
-        const backText = getCardContent(card, backLanguage.value);
+        frontWord.textContent = card[frontLanguage.value];
+        backWord.textContent = card[backLanguage.value];
 
-        return `
-            <div class="card-inner">
+        frontLabel.textContent =
+            frontLanguage.options[frontLanguage.selectedIndex].text;
 
-                <div class="card-face card-front">
-                    <div class="card-label">
-                        ${frontLanguage.options[frontLanguage.selectedIndex].text}
-                    </div>
-
-                    <div class="card-word">${frontText}</div>
-
-                    <div class="card-hint">Click to reveal answer</div>
-                </div>
-
-                <div class="card-face card-back">
-                    <div class="card-label">
-                        ${backLanguage.options[backLanguage.selectedIndex].text}
-                    </div>
-
-                    <div class="card-word">${backText}</div>
-
-                    <div class="card-hint">Click to return</div>
-                </div>
-
-            </div>
-        `;
-    }
-
-    function getCardAt(index) {
-        return cards[(index + cards.length) % cards.length];
-    }
-
-    function renderCarousel() {
-
-        const previousIndex = (currentIndex - 1 + cards.length) % cards.length;
-        const nextIndex = (currentIndex + 1) % cards.length;
-
-        previousCardElement.innerHTML = createCardHTML(getCardAt(previousIndex));
-        currentCardElement.innerHTML = createCardHTML(getCardAt(currentIndex));
-        nextCardElement.innerHTML = createCardHTML(getCardAt(nextIndex));
-
-        currentCardElement.classList.toggle("flipped", isFlipped);
-
-        previousCardElement.classList.remove("flipped");
-        nextCardElement.classList.remove("flipped");
+        backLabel.textContent =
+            backLanguage.options[backLanguage.selectedIndex].text;
 
         progress.textContent = `${currentIndex + 1} / ${cards.length}`;
-
-        previousButton.disabled = isAnimating;
-        nextButton.disabled = isAnimating;
     }
 
-    function flipCurrentCard() {
+    // FLIP CARD
 
-        if (isAnimating) return;
+    function flipCard() {
 
         isFlipped = !isFlipped;
 
-        currentCardElement.classList.toggle("flipped", isFlipped);
+        flashcard.classList.toggle("flipped", isFlipped);
     }
 
-    function moveCarousel(direction) {
+    // CHANGE CARD
 
-        if (isAnimating) return;
+    function changeCard(direction) {
 
-        isAnimating = true;
+        // Always return the current card to its front first.
+        if (isFlipped) {
 
-        // The next card always starts on its front.
-        isFlipped = false;
+            flashcard.classList.remove("flipped");
+            isFlipped = false;
 
-        const outgoingCard = currentCardElement;
+            setTimeout(() => {
 
-        outgoingCard.classList.add(
-            direction === 1 ? "slide-left" : "slide-right"
-        );
+                currentIndex =
+                    (currentIndex + direction + cards.length) % cards.length;
 
-        currentIndex = (currentIndex + direction + cards.length) % cards.length;
+                updateCard();
 
-        // Briefly animate the outgoing card before showing the new card.
-        setTimeout(() => {
+            }, 600);
 
-            outgoingCard.classList.remove("slide-left", "slide-right");
+        } else {
 
-            renderCarousel();
-
-            isAnimating = false;
-
-            previousButton.disabled = false;
-            nextButton.disabled = false;
-
-        }, 220);
-    }
-
-    function shuffleCards() {
-
-        if (isAnimating) return;
-
-        for (let i = cards.length - 1; i > 0; i--) {
-
-            const j = Math.floor(Math.random() * (i + 1));
-
-            [cards[i], cards[j]] = [cards[j], cards[i]];
-        }
-
-        currentIndex = 0;
-        isFlipped = false;
-
-        renderCarousel();
-    }
-
-    function restartCards() {
-
-        if (isAnimating) return;
-
-        cards = [...originalCards];
-        currentIndex = 0;
-        isFlipped = false;
-
-        renderCarousel();
-    }
-
-    function updateLanguages() {
-
-        // Changing the dropdowns returns the active card to its front.
-        isFlipped = false;
-
-        renderCarousel();
-    }
-
-    // BUTTON EVENTS
-
-    currentCardElement.addEventListener("click", flipCurrentCard);
-
-    previousCardElement.addEventListener("click", () => {
-        moveCarousel(-1);
-    });
-
-    nextCardElement.addEventListener("click", () => {
-        moveCarousel(1);
-    });
-
-    previousButton.addEventListener("click", () => {
-        moveCarousel(-1);
-    });
-
-    nextButton.addEventListener("click", () => {
-        moveCarousel(1);
-    });
-
-    document.getElementById("shuffleButton").addEventListener("click", shuffleCards);
-
-    document.getElementById("restartButton").addEventListener("click", restartCards);
-
-    frontLanguage.addEventListener("change", updateLanguages);
-    backLanguage.addEventListener("change", updateLanguages);
-
-    // INITIALIZE
-
-    renderCarousel();
-
-</script>
-
-</body>
-</html>
+            currentIndex =
+                (currentIndex + direction + cards.length) % cards.length;
