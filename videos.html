@@ -79,6 +79,23 @@
             margin: 0;
         }
 
+        .youtube-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 23px;
+            background-color: #e88eae;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: background-color 0.2s ease;
+        }
+
+        .youtube-button:hover {
+            background-color: #c75f86;
+        }
+
 
         /* ========================================
            SEARCH BAR
@@ -299,6 +316,22 @@
             margin-bottom: 9px;
         }
 
+        /* NEW BADGE */
+
+        .new-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: #e88eae;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
 
         /* ========================================
            SEARCH MESSAGE
@@ -362,6 +395,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            overflow-y: auto;
         }
 
         .video-modal.active {
@@ -375,6 +409,7 @@
             background-color: white;
             border-radius: 14px;
             padding: 15px;
+            margin: auto;
         }
 
         .modal-content iframe {
@@ -394,6 +429,35 @@
             color: white;
             font-size: 32px;
             cursor: pointer;
+        }
+
+        .modal-video-info {
+            padding: 18px 5px 5px;
+        }
+
+        .modal-video-info h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .modal-video-info p {
+            margin: 0;
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .modal-video-level {
+            display: inline-block;
+            background-color: #fdf0f5;
+            color: #c75f86;
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 9px;
         }
 
 
@@ -498,6 +562,14 @@
                 width: 100%;
             }
 
+            .modal-content {
+                padding: 10px;
+            }
+
+            .modal-video-info h2 {
+                font-size: 18px;
+            }
+
         }
 
     </style>
@@ -534,6 +606,14 @@
         <h1>Japanese Learning Videos</h1>
 
         <p>Learn Japanese one bite at a time with our video lessons!</p>
+
+        <a
+            href="https://www.youtube.com/@BiteSizeJapan00"
+            class="youtube-button"
+            target="_blank"
+            rel="noopener noreferrer">
+            Visit Our YouTube Channel ↗
+        </a>
 
     </section>
 
@@ -600,7 +680,12 @@
 
                 <!-- BOOK 1 VIDEO -->
 
-                <div class="video-card" onclick="openVideo('J0AfrZfGDyM')">
+                <div
+                    class="video-card"
+                    onclick="openVideo('J0AfrZfGDyM')"
+                    role="button"
+                    tabindex="0"
+                    onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVideo('J0AfrZfGDyM'); }">
 
                     <div class="video-thumbnail">
                         <img src="https://img.youtube.com/vi/J0AfrZfGDyM/hqdefault.jpg" alt="Level 0 Book 1 video thumbnail">
@@ -622,11 +707,21 @@
 
                 <!-- BOOK 2 VIDEO -->
 
-                <div class="video-card" onclick="openVideo('Xm7Cadl196U')">
+                <div
+                    class="video-card"
+                    onclick="openVideo('Xm7Cadl196U')"
+                    role="button"
+                    tabindex="0"
+                    onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVideo('Xm7Cadl196U'); }">
 
                     <div class="video-thumbnail">
+
                         <img src="https://img.youtube.com/vi/Xm7Cadl196U/hqdefault.jpg" alt="Level 0 Book 2 video thumbnail">
+
+                        <span class="new-badge">NEW</span>
+
                         <div class="play-button">&#9654;</div>
+
                     </div>
 
                     <div class="video-info">
@@ -693,7 +788,7 @@
 
     <div class="video-modal" id="videoModal" onclick="closeVideo(event)">
 
-        <div class="modal-content">
+        <div class="modal-content" onclick="event.stopPropagation()">
 
             <button class="modal-close" onclick="closeVideo()" aria-label="Close video">
                 &times;
@@ -706,6 +801,16 @@
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
             </iframe>
+
+            <div class="modal-video-info">
+
+                <span class="modal-video-level" id="modalVideoLevel"></span>
+
+                <h2 id="modalVideoTitle"></h2>
+
+                <p id="modalVideoDescription"></p>
+
+            </div>
 
         </div>
 
@@ -747,6 +852,25 @@
 
     <script>
 
+        // Video information
+
+        const videoDetails = {
+
+            "J0AfrZfGDyM": {
+                title: "Book 1 【N5】 Japanese Reading Practice",
+                level: "Level 0",
+                description: "Practice reading Japanese with beginner-friendly stories from Level 0, Book 1. This video is designed for learners who are just getting started with Japanese reading."
+            },
+
+            "Xm7Cadl196U": {
+                title: "Book 2 【N5】 Japanese Reading Practice",
+                level: "Level 0",
+                description: "Continue your Japanese reading journey with Level 0, Book 2. Build on your beginner reading practice with another story designed for Japanese learners."
+            }
+
+        };
+
+
         // Carousel navigation
 
         function scrollCarousel(id, direction) {
@@ -768,7 +892,17 @@
             const modal = document.getElementById("videoModal");
             const player = document.getElementById("modalVideo");
 
+            const video = videoDetails[videoID];
+
+            if (!video) return;
+
             player.src = "https://www.youtube.com/embed/" + videoID + "?autoplay=1";
+
+            document.getElementById("modalVideoTitle").textContent = video.title;
+
+            document.getElementById("modalVideoLevel").textContent = video.level;
+
+            document.getElementById("modalVideoDescription").textContent = video.description;
 
             modal.classList.add("active");
 
@@ -875,6 +1009,12 @@
             document.querySelectorAll(".video-card").forEach(function(card) {
 
                 card.style.display = "block";
+
+            });
+
+            document.querySelectorAll(".no-results").forEach(function(message) {
+
+                message.style.display = "none";
 
             });
 
