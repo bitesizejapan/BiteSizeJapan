@@ -16,6 +16,10 @@
 
     <style>
 
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
+
         body {
             margin: 0;
             font-family: 'Nunito', sans-serif;
@@ -24,157 +28,135 @@
         }
 
 
-      /* ========================================
-     HEADER & NAVIGATION
-    ======================================== */
-    
-    header {
-        background-color: white;
-        padding: 20px 8%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #eee;
-    }
-    
-    .logo {
-        font-size: 26px;
-        font-weight: bold;
-        color: #e88eae;
-    }
-    
-    nav a {
-        text-decoration: none;
-        color: #555;
-        margin-left: 25px;
-    }
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
 
-
-    /* ========================================
-       MOBILE LAYOUT
-    ======================================== */
-    
-    @media (max-width: 600px) {
-    
         header {
-            flex-direction: column;
-            gap: 15px;
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
         }
-    
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e88eae;
+        }
+
         nav a {
-            margin: 0 8px;
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
         }
-    
-    }
 
-    /* ========================================
-       PAGE INTRODUCTION
-    ======================================== */
-    
-    .page-intro {
-        text-align: center;
-        padding: 45px 20px 25px;
-    }
-    
-    .page-intro h1 {
-        font-size: 32px;
-        font-weight: 800;
-        margin-bottom: 10px;
-    }
-    
-    .page-intro p {
-        color: #888;
-        font-size: 16px;
-        margin: 0;
-    }
 
-        <!-- VIDEO GALLERY -->
-    
-    <section class="video-section">
-    
-        <div class="video-grid">
-    
-        <!-- VIDEO 1 -->
-        
-        <div class="video-card">
-        
-            <iframe
-                src="https://www.youtube.com/embed/J0AfrZfGDyM"
-                title="Bite Size Japan Video"
-                allowfullscreen>
-            </iframe>
-        
-            <div class="video-info">
-        
-                <span class="video-level">Level 0</span>
-        
-                <h3>Video Title</h3>
-        
-                <p>Japanese learning video from Bite Size Japan.</p>
-        
-            </div>
-        
-        </div>    
-        </div>
-    
-    </section>
+        /* ========================================
+           PAGE INTRODUCTION
+        ======================================== */
 
-        
-    /* ========================================
-       VIDEO GALLERY
-    ======================================== */
-    
-    .video-section {
-        max-width: 1200px;
-        margin: 20px auto 60px;
-        padding: 0 25px;
-    }
-    
-    .video-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-    }
-    
-    .video-card {
-        background-color: white;
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    }
-    
-    .video-card iframe {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border: none;
-        display: block;
-    }
-    
-    .video-info {
-        padding: 18px;
-    }
-    
-    .video-info h3 {
-        margin: 0 0 8px;
-        font-size: 19px;
-    }
-    
-    .video-info p {
-        color: #888;
-        font-size: 14px;
-        margin: 0;
-    }
-    
-    .video-level {
-        display: inline-block;
-        background-color: #fdf0f5;
-        color: #c75f86;
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 800;
-        margin-bottom: 10px;
-    }
+        .page-intro {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .page-intro h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-intro p {
+            color: #888;
+            font-size: 16px;
+            margin: 0;
+        }
+
+
+        /* ========================================
+           VIDEO GALLERY
+        ======================================== */
+
+        .video-section {
+            max-width: 1200px;
+            margin: 20px auto 60px;
+            padding: 0 25px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background-color: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+        }
+
+        .video-info {
+            padding: 18px;
+        }
+
+        .video-info h3 {
+            margin: 0 0 8px;
+            font-size: 19px;
+        }
+
+        .video-info p {
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .video-level {
+            display: inline-block;
+            background-color: #fdf0f5;
+            color: #c75f86;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .page-intro h1 {
+                font-size: 26px;
+            }
+
+            .video-section {
+                padding: 0 15px;
+            }
+
+        }
 
     </style>
 
@@ -182,7 +164,9 @@
 
 <body>
 
-    <!-- WEBSITE HEADER -->
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
 
     <header>
 
@@ -198,14 +182,52 @@
 
     </header>
 
-    <!-- PAGE INTRODUCTION -->
-    
+
+    <!-- ========================================
+         PAGE INTRODUCTION
+    ======================================== -->
+
     <section class="page-intro">
-    
+
         <h1>Japanese Learning Videos</h1>
-    
+
         <p>Learn Japanese one bite at a time with our video lessons!</p>
-    
+
+    </section>
+
+
+    <!-- ========================================
+         VIDEO GALLERY
+    ======================================== -->
+
+    <section class="video-section">
+
+        <div class="video-grid">
+
+            <!-- VIDEO 1 -->
+
+            <div class="video-card">
+
+                <iframe
+                    src="https://www.youtube.com/embed/J0AfrZfGDyM"
+                    title="Bite Size Japan Video"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="video-info">
+
+                    <span class="video-level">Level 0</span>
+
+                    <h3>Video Title</h3>
+
+                    <p>Japanese learning video from Bite Size Japan.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </section>
 
 </body>
