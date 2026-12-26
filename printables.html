@@ -1,1 +1,629 @@
+\<!DOCTYPE html>
 
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Printables | Bite Size Japan</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
+
+<!-- Nunito Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Nunito', sans-serif;
+        background-color: #f8f7fb;
+        color: #333;
+    }
+
+    /* HEADER */
+
+    header {
+        background-color: white;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: bold;
+        color: #e88eae;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #555;
+        margin-left: 25px;
+    }
+
+    nav a:hover {
+        color: #e88eae;
+    }
+
+    /* PAGE INTRO */
+
+    .page-intro {
+        text-align: center;
+        padding: 55px 20px 35px;
+    }
+
+    .page-intro h1 {
+        color: #c75f86;
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .page-intro p {
+        color: #777;
+        font-size: 16px;
+        margin: 0;
+    }
+
+    /* PRINTABLE SECTION */
+
+    .printables-section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px 25px 50px;
+    }
+
+    .section-heading {
+        font-size: 23px;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    .printables-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 280px));
+        gap: 25px;
+    }
+
+    /* PRINTABLE CARD */
+
+    .printable-card {
+        background-color: white;
+        border: 1px solid #f0dce5;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .printable-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .printable-preview {
+        height: 190px;
+        background-color: #fff9fb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .preview-sheet {
+        width: 115px;
+        height: 150px;
+        background-color: white;
+        border: 1px solid #e8dce1;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+        padding: 12px 9px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .preview-title {
+        font-size: 10px;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 12px;
+    }
+
+    .preview-line {
+        width: 85%;
+        height: 3px;
+        background-color: #e8e8e8;
+        margin: 4px 0;
+        border-radius: 5px;
+    }
+
+    .preview-japanese {
+        font-size: 14px;
+        font-weight: 800;
+        color: #c75f86;
+        margin: 9px 0;
+    }
+
+    .preview-label {
+        font-size: 8px;
+        color: #888;
+    }
+
+    .preview-divider {
+        width: 90%;
+        height: 1px;
+        background-color: #ddd;
+        margin: 8px 0;
+    }
+
+    .printable-info {
+        padding: 18px;
+    }
+
+    .level-label {
+        display: inline-block;
+        background-color: #fce8ef;
+        color: #c75f86;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 5px 11px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+    }
+
+    .printable-info h3 {
+        margin: 0 0 7px;
+        font-size: 19px;
+        color: #444;
+    }
+
+    .printable-info p {
+        color: #888;
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0 0 15px;
+    }
+
+    .printable-meta {
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 15px;
+    }
+
+    /* BUTTONS */
+
+    .button-row {
+        display: flex;
+        gap: 9px;
+    }
+
+    .button {
+        flex: 1;
+        border: none;
+        border-radius: 7px;
+        padding: 10px 8px;
+        font-family: 'Nunito', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+    }
+
+    .preview-button {
+        background-color: #fce8ef;
+        color: #c75f86;
+    }
+
+    .preview-button:hover {
+        background-color: #f7d5e1;
+    }
+
+    .print-button {
+        background-color: #e88eae;
+        color: white;
+    }
+
+    .print-button:hover {
+        background-color: #d9789b;
+    }
+
+    /* PREVIEW POPUP */
+
+    .preview-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.75);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .preview-modal.active {
+        display: flex;
+    }
+
+    .preview-modal-content {
+        position: relative;
+        width: 100%;
+        max-width: 950px;
+        height: 90vh;
+        background-color: white;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .preview-modal-header {
+        height: 55px;
+        background-color: white;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 18px;
+    }
+
+    .preview-modal-header h2 {
+        font-size: 16px;
+        color: #555;
+        margin: 0;
+    }
+
+    .close-modal {
+        background: none;
+        border: none;
+        color: #888;
+        font-size: 28px;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    .close-modal:hover {
+        color: #c75f86;
+    }
+
+    .preview-frame {
+        width: 100%;
+        height: calc(100% - 55px);
+        border: none;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+        background-color: white;
+        margin-top: 60px;
+        border-top: 1px solid #f1dce4;
+    }
+
+    .footer-content {
+        text-align: center;
+        padding: 35px 20px 25px;
+    }
+
+    .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #e88eae;
+    }
+
+    .footer-content p {
+        color: #888;
+        font-size: 14px;
+        margin: 12px 0 20px;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .footer-links a {
+        color: #c75f86;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .footer-links a:hover {
+        color: #e88eae;
+    }
+
+    .footer-bottom {
+        background-color: #fdf5f8;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .footer-bottom p {
+        color: #999;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+        header {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            margin: 0;
+        }
+
+        .page-intro {
+            padding-top: 40px;
+        }
+
+        .page-intro h1 {
+            font-size: 29px;
+        }
+
+        .printables-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .printable-card {
+            max-width: 360px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .preview-modal-content {
+            height: 85vh;
+        }
+
+    }
+
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<!-- HEADER -->
+
+<header>
+    <div class="logo">Bite Size Japan</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Library</a>
+        <a href="videos.html">Videos</a>
+        <a href="printables.html">Printables</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+
+<!-- PAGE INTRO -->
+
+<section class="page-intro">
+    <h1>Japanese Printables</h1>
+    <p>Extra practice materials to help you learn Japanese, one bite at a time.</p>
+</section>
+
+
+<!-- PRINTABLES -->
+
+<section class="printables-section">
+
+    <h2 class="section-heading">Level 0 Printables</h2>
+
+    <div class="printables-grid">
+
+        <!-- BOOK 1 PRINTABLE -->
+
+        <div class="printable-card">
+
+            <div class="printable-preview">
+
+                <div class="preview-sheet">
+
+                    <div class="preview-title">
+                        Level 0 - Book 1
+                    </div>
+
+                    <div class="preview-line"></div>
+
+                    <div class="preview-japanese">
+                        A は B です。
+                    </div>
+
+                    <div class="preview-label">
+                        Grammar
+                    </div>
+
+                    <div class="preview-divider"></div>
+
+                    <div class="preview-japanese">
+                        こんにちは
+                    </div>
+
+                    <div class="preview-label">
+                        Vocabulary
+                    </div>
+
+                    <div class="preview-line"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-line"></div>
+
+                </div>
+
+            </div>
+
+            <div class="printable-info">
+
+                <span class="level-label">Level 0</span>
+
+                <h3>Book 1 Grammar & Vocabulary</h3>
+
+                <p>
+                    Review the grammar and vocabulary from Level 0, Book 1.
+                    Includes Japanese words, romaji, English meanings, and illustrations.
+                </p>
+
+                <div class="printable-meta">
+                    2 Pages &nbsp; • &nbsp; PDF
+                </div>
+
+                <div class="button-row">
+
+                    <button class="button preview-button" onclick="openPreview()">
+                        Preview
+                    </button>
+
+                    <a
+                        class="button print-button"
+                        href="./printables/Level%200%20-%20Book%201%20Printout.pdf"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Open PDF
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PDF PREVIEW POPUP -->
+
+<div class="preview-modal" id="previewModal">
+
+    <div class="preview-modal-content">
+
+        <div class="preview-modal-header">
+
+            <h2>Book 1 Grammar & Vocabulary</h2>
+
+            <button class="close-modal" onclick="closePreview()" aria-label="Close preview">
+                &times;
+            </button>
+
+        </div>
+
+        <iframe
+            class="preview-frame"
+            id="previewFrame"
+            title="Printable PDF Preview"
+            src=""
+        ></iframe>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">Bite Size Japan</div>
+
+        <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
+            <a href="about.html">About</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const printablePDF = "./printables/Level%200%20-%20Book%201%20Printout.pdf";
+
+    function openPreview() {
+
+        const modal = document.getElementById("previewModal");
+        const frame = document.getElementById("previewFrame");
+
+        frame.src = printablePDF + "#toolbar=1";
+
+        modal.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    function closePreview() {
+
+        const modal = document.getElementById("previewModal");
+        const frame = document.getElementById("previewFrame");
+
+        modal.classList.remove("active");
+
+        frame.src = "";
+
+        document.body.style.overflow = "";
+
+    }
+
+    // Close popup when clicking outside the PDF
+
+    document.getElementById("previewModal").addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closePreview();
+        }
+
+    });
+
+    // Close popup with Escape key
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closePreview();
+        }
+
+    });
+
+</script>
+
+\</body>
+\</html>
