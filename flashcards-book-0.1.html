@@ -1,692 +1,673 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-\<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book 1 Flashcards | Bite Size Japan</title>
 
-```
-<title>Book 1 Flashcards | Bite Size Japan</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
-<link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        font-family: 'Nunito', sans-serif;
-        background: #f8f7fb;
-        color: #444;
-    }
-
-    header {
-        background: white;
-        padding: 20px 8%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #eee;
-    }
-
-    .logo {
-        font-size: 26px;
-        font-weight: 800;
-        color: #e88eae;
-    }
-
-    nav a {
-        text-decoration: none;
-        color: #555;
-        margin-left: 25px;
-        font-weight: 600;
-    }
-
-    nav a:hover,
-    nav a.active {
-        color: #c75f86;
-    }
-
-    .page-container {
-        max-width: 1150px;
-        margin: 45px auto;
-        padding: 0 20px;
-        text-align: center;
-    }
-
-    h1 {
-        color: #c75f86;
-        margin-bottom: 5px;
-    }
-
-    .subtitle {
-        color: #888;
-        margin-top: 0;
-        margin-bottom: 30px;
-    }
-
-    .settings {
-        display: flex;
-        justify-content: center;
-        gap: 25px;
-        flex-wrap: wrap;
-        margin-bottom: 35px;
-    }
-
-    .setting-group {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        text-align: left;
-    }
-
-    .setting-group label {
-        font-weight: 800;
-        color: #c75f86;
-        font-size: 14px;
-    }
-
-    select {
-        padding: 11px 15px;
-        border: 1px solid #e8cbd7;
-        border-radius: 10px;
-        background: white;
-        font-family: inherit;
-        font-size: 15px;
-        min-width: 165px;
-        color: #555;
-    }
-
-    /* FLASHCARD */
-
-    .card-area {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        perspective: 1200px;
-        margin: 0 auto 25px;
-    }
-
-    .flashcard {
-        width: 390px;
-        height: 420px;
-        cursor: pointer;
-        perspective: 1200px;
-    }
-
-    .card-inner {
-        width: 100%;
-        height: 100%;
-        position: relative;
-        transform-style: preserve-3d;
-        transition: transform 0.6s ease;
-    }
-
-    .flashcard.flipped .card-inner {
-        transform: rotateY(180deg);
-    }
-
-    /* Used when changing cards to avoid a flip-back animation */
-
-    .flashcard.no-transition .card-inner {
-        transition: none;
-    }
-
-    .card-face {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 30px;
-        border-radius: 22px;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        box-shadow: 0 8px 25px rgba(190, 125, 155, 0.15);
-    }
-
-    .card-front {
-        background: white;
-        border: 3px solid #f1cbd9;
-    }
-
-    .card-back {
-        background: #edf5fc;
-        border: 3px solid #c9dff2;
-        transform: rotateY(180deg);
-    }
-
-    .card-label {
-        color: #c75f86;
-        font-size: 14px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 20px;
-    }
-
-    .card-back .card-label {
-        color: #6995bd;
-    }
-
-    .card-word {
-        font-size: 42px;
-        font-weight: 800;
-        color: #444;
-        overflow-wrap: anywhere;
-    }
-
-    .card-back .card-word {
-        color: #527da5;
-    }
-
-    .card-hint {
-        font-size: 14px;
-        color: #aaa;
-        margin-top: 25px;
-    }
-
-    /* CONTROLS */
-
-    .navigation {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-        margin: 15px 0 25px;
-    }
-
-    button {
-        font-family: inherit;
-        cursor: pointer;
-        border: none;
-        transition: 0.2s ease;
-    }
-
-    .nav-button {
-        background: #e88eae;
-        color: white;
-        padding: 12px 25px;
-        border-radius: 25px;
-        font-size: 15px;
-        font-weight: 800;
-        min-width: 115px;
-    }
-
-    .nav-button:hover {
-        background: #c75f86;
-        transform: translateY(-2px);
-    }
-
-    .progress {
-        color: #888;
-        font-weight: 800;
-        min-width: 75px;
-    }
-
-    .action-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-bottom: 25px;
-    }
-
-    .action-button {
-        background: white;
-        border: 1px solid #e8cbd7;
-        color: #c75f86;
-        padding: 10px 22px;
-        border-radius: 20px;
-        font-size: 14px;
-        font-weight: 800;
-    }
-
-    .action-button:hover {
-        background: #fceaf1;
-    }
-
-    .tip {
-        display: inline-block;
-        background: #edf5fc;
-        color: #6689a9;
-        padding: 12px 20px;
-        border-radius: 12px;
-        font-size: 14px;
-        margin-top: 5px;
-    }
-
-    /* FOOTER */
-
-    .site-footer {
-        background: white;
-        margin-top: 60px;
-        border-top: 1px solid #f1dce4;
-    }
-
-    .footer-content {
-        text-align: center;
-        padding: 35px 20px 25px;
-    }
-
-    .footer-logo {
-        font-size: 24px;
-        font-weight: bold;
-        color: #e88eae;
-    }
-
-    .footer-content p {
-        color: #888;
-        font-size: 14px;
-        margin: 12px 0 20px;
-    }
-
-    .footer-links {
-        display: flex;
-        justify-content: center;
-        gap: 25px;
-        flex-wrap: wrap;
-    }
-
-    .footer-links a {
-        color: #c75f86;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    .footer-links a:hover {
-        color: #e88eae;
-    }
-
-    .footer-bottom {
-        background: #fdf5f8;
-        text-align: center;
-        padding: 15px;
-    }
-
-    .footer-bottom p {
-        color: #999;
-        font-size: 12px;
-        margin: 0;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-
-        header {
-            flex-direction: column;
-            gap: 15px;
-            padding: 20px 10px;
+    <style>
+        * {
+            box-sizing: border-box;
         }
 
-        nav {
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background: #f8f7fb;
+            color: #444;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #e88eae;
         }
 
         nav a {
-            margin: 0 5px;
-            font-size: 13px;
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
+            font-weight: 600;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #c75f86;
         }
 
         .page-container {
-            margin-top: 30px;
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c75f86;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* LANGUAGE SETTINGS */
+
+        .settings {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            text-align: left;
+        }
+
+        .setting-group label {
+            font-weight: 800;
+            color: #c75f86;
+            font-size: 14px;
+        }
+
+        select {
+            padding: 11px 15px;
+            border: 1px solid #e8cbd7;
+            border-radius: 10px;
+            background: white;
+            font-family: inherit;
+            font-size: 15px;
+            min-width: 165px;
+            color: #555;
+        }
+
+        /* FLASHCARD */
+
+        .card-area {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
+            margin: 0 auto 25px;
         }
 
         .flashcard {
-            width: min(390px, 90vw);
-            height: 380px;
+            width: min(600px, 90vw);
+            height: 360px;
+            cursor: pointer;
+            perspective: 1200px;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .flashcard.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Instantly resets the card when navigating */
+
+        .flashcard.no-transition .card-inner {
+            transition: none;
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-radius: 22px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 8px 25px rgba(190, 125, 155, 0.15);
+        }
+
+        .card-front {
+            background: white;
+            border: 3px solid #f1cbd9;
+        }
+
+        .card-back {
+            background: #edf5fc;
+            border: 3px solid #c9dff2;
+            transform: rotateY(180deg);
+        }
+
+        .card-label {
+            color: #c75f86;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .card-back .card-label {
+            color: #6995bd;
         }
 
         .card-word {
-            font-size: 34px;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 800;
+            color: #444;
+            overflow-wrap: anywhere;
+            text-align: center;
         }
 
+        .card-back .card-word {
+            color: #527da5;
+        }
+
+        .card-hint {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 25px;
+        }
+
+        /* NAVIGATION BUTTONS */
+
         .navigation {
-            gap: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 15px 0 25px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s ease;
         }
 
         .nav-button {
-            min-width: 95px;
-            padding: 11px 15px;
+            background: #e88eae;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 800;
+            min-width: 115px;
         }
-    }
-</style>
 
-\</head>
+        .nav-button:hover {
+            background: #c75f86;
+            transform: translateY(-2px);
+        }
 
-\<body>
+        .progress {
+            color: #888;
+            font-weight: 800;
+            min-width: 75px;
+        }
 
-\<header>
-&#x20;   \<div class="logo">Bite Size Japan\</div>
+        /* SHUFFLE AND RESTART */
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="library.html">Library</a>
-    <a href="videos.html">Videos</a>
-    <a href="printables.html">Printables</a>
-    <a href="flashcard.html" class="active">Flashcards</a>
-    <a href="about.html">About</a>
-</nav>
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
 
+        .action-button {
+            background: white;
+            border: 1px solid #e8cbd7;
+            color: #c75f86;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+        }
 
-\</header>
+        .action-button:hover {
+            background: #fceaf1;
+        }
 
-\<main class="page-container">
+        .tip {
+            display: inline-block;
+            background: #edf5fc;
+            color: #6689a9;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 5px;
+        }
 
-<h1>Book 1 Flashcards</h1>
-<p class="subtitle">Practice your Japanese vocabulary!</p>
+        /* FOOTER */
 
-<div class="settings">
+        .site-footer {
+            background: white;
+            margin-top: 60px;
+            border-top: 1px solid #f1dce4;
+        }
 
-    <div class="setting-group">
-        <label for="frontLanguage">Front of Card</label>
-        <select id="frontLanguage">
-            <option value="english">English</option>
-            <option value="japanese">Japanese</option>
-            <option value="romaji">Romaji</option>
-        </select>
-    </div>
+        .footer-content {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
 
-    <div class="setting-group">
-        <label for="backLanguage">Back of Card</label>
-        <select id="backLanguage">
-            <option value="japanese">Japanese</option>
-            <option value="english">English</option>
-            <option value="romaji">Romaji</option>
-        </select>
-    </div>
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e88eae;
+        }
 
-</div>
+        .footer-content p {
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
 
-<div class="card-area">
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
 
-    <div class="flashcard" id="flashcard">
+        .footer-links a {
+            color: #c75f86;
+            text-decoration: none;
+            font-size: 14px;
+        }
 
-        <div class="card-inner">
+        .footer-links a:hover {
+            color: #e88eae;
+        }
 
-            <div class="card-face card-front">
-                <div class="card-label" id="frontLabel">English</div>
-                <div class="card-word" id="frontWord">This</div>
-                <div class="card-hint">Click to reveal answer</div>
+        .footer-bottom {
+            background: #fdf5f8;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 10px;
+            }
+
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+
+            .page-container {
+                margin-top: 30px;
+            }
+
+            .flashcard {
+                width: 90vw;
+                height: 320px;
+            }
+
+            .card-face {
+                padding: 20px;
+            }
+
+            .card-word {
+                font-size: clamp(26px, 7vw, 36px);
+            }
+
+            .navigation {
+                gap: 8px;
+            }
+
+            .nav-button {
+                min-width: 95px;
+                padding: 11px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Bite Size Japan</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
+            <a href="flashcard.html" class="active">Flashcards</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <h1>Book 1 Flashcards</h1>
+        <p class="subtitle">Practice your Japanese vocabulary!</p>
+
+        <div class="settings">
+
+            <div class="setting-group">
+                <label for="frontLanguage">Front of Card</label>
+                <select id="frontLanguage">
+                    <option value="english">English</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="romaji">Romaji</option>
+                </select>
             </div>
 
-            <div class="card-face card-back">
-                <div class="card-label" id="backLabel">Japanese</div>
-                <div class="card-word" id="backWord">これ</div>
-                <div class="card-hint">Click to return</div>
+            <div class="setting-group">
+                <label for="backLanguage">Back of Card</label>
+                <select id="backLanguage">
+                    <option value="japanese">Japanese</option>
+                    <option value="english">English</option>
+                    <option value="romaji">Romaji</option>
+                </select>
             </div>
 
         </div>
 
-    </div>
-
-</div>
-
-<div class="navigation">
-
-    <button class="nav-button" id="previousButton">
-        ← Previous
-    </button>
-
-    <span class="progress" id="progress">1 / 7</span>
-
-    <button class="nav-button" id="nextButton">
-        Next →
-    </button>
-
-</div>
-
-<div class="action-buttons">
+        <div class="card-area">
 
-    <button class="action-button" id="shuffleButton">
-        🔀 Shuffle
-    </button>
+            <div class="flashcard" id="flashcard">
 
-    <button class="action-button" id="restartButton">
-        ↻ Restart
-    </button>
+                <div class="card-inner">
 
-</div>
+                    <div class="card-face card-front">
+                        <div class="card-label" id="frontLabel">English</div>
+                        <div class="card-word" id="frontWord">This</div>
+                        <div class="card-hint">Click to reveal answer</div>
+                    </div>
+
+                    <div class="card-face card-back">
+                        <div class="card-label" id="backLabel">Japanese</div>
+                        <div class="card-word" id="backWord">これ</div>
+                        <div class="card-hint">Click to return</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="navigation">
+
+            <button type="button" class="nav-button" id="previousButton">
+                ← Previous
+            </button>
+
+            <span class="progress" id="progress">1 / 7</span>
+
+            <button type="button" class="nav-button" id="nextButton">
+                Next →
+            </button>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button type="button" class="action-button" id="shuffleButton">
+                🔀 Shuffle
+            </button>
 
-<div class="tip">
-    💡 Click the card to reveal the answer!
-</div>
+            <button type="button" class="action-button" id="restartButton">
+                ↻ Restart
+            </button>
 
+        </div>
 
-\</main>
+        <div class="tip">
+            💡 Click the card to reveal the answer!
+        </div>
 
-\<footer class="site-footer">
+    </main>
 
+    <footer class="site-footer">
 
-<div class="footer-content">
-    <div class="footer-logo">Bite Size Japan</div>
+        <div class="footer-content">
+            <div class="footer-logo">Bite Size Japan</div>
 
-    <p>Making Japanese reading a little easier, one bite at a time.</p>
+            <p>Making Japanese reading a little easier, one bite at a time.</p>
 
-    <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="library.html">Library</a>
-        <a href="videos.html">Videos</a>
-        <a href="printables.html">Printables</a>
-        <a href="flashcard.html">Flashcards</a>
-        <a href="about.html">About</a>
-    </div>
-</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="library.html">Library</a>
+                <a href="videos.html">Videos</a>
+                <a href="printables.html">Printables</a>
+                <a href="flashcard.html">Flashcards</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
 
-<div class="footer-bottom">
-    <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-</div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+        </div>
 
+    </footer>
 
-\</footer>
+    <script>
 
-\<script>
+        // FLASHCARD VOCABULARY
 
-&#x20;   // FLASHCARD VOCABULARY
+        const originalCards = [
+            {
+                english: "This",
+                japanese: "これ",
+                romaji: "kore"
+            },
+            {
+                english: "American",
+                japanese: "アメリカ人",
+                romaji: "amerika-jin"
+            },
+            {
+                english: "Japanese Person",
+                japanese: "日本人",
+                romaji: "ni-hon-jin"
+            },
+            {
+                english: "I / Me",
+                japanese: "私",
+                romaji: "watashi"
+            },
+            {
+                english: "Hello",
+                japanese: "こんにちは",
+                romaji: "konnichiwa"
+            },
+            {
+                english: "Nice to Meet You",
+                japanese: "はじめまして",
+                romaji: "hajimemashite"
+            },
+            {
+                english: "Pleased to Meet You",
+                japanese: "よろしくお願いします",
+                romaji: "yoroshiku onegaishimasu"
+            }
+        ];
 
-&#x20;   const originalCards = [
-&#x20;       {
-&#x20;           english: "This",
-&#x20;           japanese: "これ",
-&#x20;           romaji: "kore"
-&#x20;       },
-&#x20;       {
-&#x20;           english: "American",
-&#x20;           japanese: "アメリカ人",
-&#x20;           romaji: "amerika-jin"
-&#x20;       },
-&#x20;       {
-&#x20;           english: "Japanese Person",
-&#x20;           japanese: "日本人",
-&#x20;           romaji: "ni-hon-jin"
-&#x20;       },
-&#x20;       {
-&#x20;           english: "I / Me",
-&#x20;           japanese: "私",
-&#x20;           romaji: "watashi"
-&#x20;       },
-&#x20;       {
-&#x20;           english: "Hello",
-&#x20;           japanese: "こんにちは",
-&#x20;           romaji: "konnichiwa"
-&#x20;       },
-&#x20;       {
-&#x20;           english: "Nice to Meet You",
-&#x20;           japanese: "はじめまして",
-&#x20;           romaji: "hajimemashite"
-&#x20;       },
-&#x20;       {
-&#x20;           english: "Pleased to Meet You",
-&#x20;           japanese: "よろしくお願いします",
-&#x20;           romaji: "yoroshiku onegaishimasu"
-&#x20;       }
-&#x20;   ];
+        let cards = [...originalCards];
+        let currentIndex = 0;
+        let isFlipped = false;
 
-&#x20;   let cards = [...originalCards];
-&#x20;   let currentIndex = 0;
-&#x20;   let isFlipped = false;
+        // PAGE ELEMENTS
 
-&#x20;   const flashcard = document.getElementById("flashcard");
+        const flashcard = document.getElementById("flashcard");
 
-&#x20;   const frontWord = document.getElementById("frontWord");
-&#x20;   const backWord = document.getElementById("backWord");
+        const frontWord = document.getElementById("frontWord");
+        const backWord = document.getElementById("backWord");
 
-&#x20;   const frontLabel = document.getElementById("frontLabel");
-&#x20;   const backLabel = document.getElementById("backLabel");
+        const frontLabel = document.getElementById("frontLabel");
+        const backLabel = document.getElementById("backLabel");
 
-&#x20;   const frontLanguage = document.getElementById("frontLanguage");
-&#x20;   const backLanguage = document.getElementById("backLanguage");
+        const frontLanguage = document.getElementById("frontLanguage");
+        const backLanguage = document.getElementById("backLanguage");
 
-&#x20;   const progress = document.getElementById("progress");
+        const progress = document.getElementById("progress");
 
-&#x20;   function updateCard() {
+        // DISPLAY CURRENT CARD
 
-&#x20;       const card = cards[currentIndex];
+        function updateCard() {
 
-&#x20;       frontWord.textContent = card[frontLanguage.value];
-&#x20;       backWord.textContent = card[backLanguage.value];
+            const card = cards[currentIndex];
 
-&#x20;       frontLabel.textContent =
-&#x20;           frontLanguage.options[frontLanguage.selectedIndex].text;
+            frontWord.textContent = card[frontLanguage.value];
+            backWord.textContent = card[backLanguage.value];
 
-&#x20;       backLabel.textContent =
-&#x20;           backLanguage.options[backLanguage.selectedIndex].text;
+            frontLabel.textContent =
+                frontLanguage.options[frontLanguage.selectedIndex].text;
 
-&#x20;       progress.textContent = \`${currentIndex + 1} / ${cards.length}\`;
-&#x20;   }
+            backLabel.textContent =
+                backLanguage.options[backLanguage.selectedIndex].text;
 
-&#x20;   // FLIP CARD
+            progress.textContent =
+                `${currentIndex + 1} / ${cards.length}`;
+        }
 
-&#x20;   function flipCard() {
+        // RESET CARD TO FRONT WITHOUT ANIMATION
 
-&#x20;       isFlipped = !isFlipped;
+        function resetCardToFront() {
 
-&#x20;       flashcard.classList.toggle("flipped", isFlipped);
-&#x20;   }
+            flashcard.classList.add("no-transition");
+            flashcard.classList.remove("flipped");
 
-&#x20;   // CHANGE CARD
-&#x20;   // A new card appears on its front without a flip-back animation.
+            isFlipped = false;
 
-&#x20;   function changeCard(direction) {
+            // Force the browser to apply the reset before restoring animation.
+            void flashcard.offsetWidth;
 
-&#x20;       flashcard.classList.add("no-transition");
+            flashcard.classList.remove("no-transition");
+        }
 
-&#x20;       flashcard.classList.remove("flipped");
+        // FLIP CARD
 
-&#x20;       isFlipped = false;
+        function flipCard() {
 
-&#x20;       currentIndex =
-&#x20;           (currentIndex + direction + cards.length) % cards.length;
+            isFlipped = !isFlipped;
 
-&#x20;       updateCard();
+            flashcard.classList.toggle("flipped", isFlipped);
+        }
 
-&#x20;       // Restore the normal flip animation for the next click.
-&#x20;       requestAnimationFrame(() => {
-&#x20;           requestAnimationFrame(() => {
-&#x20;               flashcard.classList.remove("no-transition");
-&#x20;           });
-&#x20;       });
-&#x20;   }
+        // NEXT AND PREVIOUS
 
-&#x20;   // SHUFFLE
+        function changeCard(direction) {
 
-&#x20;   function shuffleCards() {
+            currentIndex =
+                (currentIndex + direction + cards.length) % cards.length;
 
-&#x20;       for (let i = cards.length - 1; i > 0; i--) {
+            resetCardToFront();
+            updateCard();
+        }
 
-&#x20;           const j = Math.floor(Math.random() \* (i + 1));
+        // SHUFFLE
 
-&#x20;           [cards[i], cards[j]] = [cards[j], cards[i]];
-&#x20;       }
+        function shuffleCards() {
 
-&#x20;       currentIndex = 0;
-&#x20;       isFlipped = false;
+            for (let i = cards.length - 1; i > 0; i--) {
 
-&#x20;       flashcard.classList.add("no-transition");
-&#x20;       flashcard.classList.remove("flipped");
+                const j = Math.floor(Math.random() * (i + 1));
 
-&#x20;       updateCard();
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
 
-&#x20;       requestAnimationFrame(() => {
-&#x20;           requestAnimationFrame(() => {
-&#x20;               flashcard.classList.remove("no-transition");
-&#x20;           });
-&#x20;       });
-&#x20;   }
+            currentIndex = 0;
 
-&#x20;   // RESTART
+            resetCardToFront();
+            updateCard();
+        }
 
-&#x20;   function restartCards() {
+        // RESTART
 
-&#x20;       cards = [...originalCards];
+        function restartCards() {
 
-&#x20;       currentIndex = 0;
-&#x20;       isFlipped = false;
+            cards = [...originalCards];
+            currentIndex = 0;
 
-&#x20;       flashcard.classList.add("no-transition");
-&#x20;       flashcard.classList.remove("flipped");
+            resetCardToFront();
+            updateCard();
+        }
 
-&#x20;       updateCard();
+        // UPDATE LANGUAGE DROPDOWNS
 
-&#x20;       requestAnimationFrame(() => {
-&#x20;           requestAnimationFrame(() => {
-&#x20;               flashcard.classList.remove("no-transition");
-&#x20;           });
-&#x20;       });
-&#x20;   }
+        function updateLanguages() {
 
-&#x20;   // UPDATE LANGUAGE DROPDOWNS
+            resetCardToFront();
+            updateCard();
+        }
 
-&#x20;   function updateLanguages() {
+        // CONNECT BUTTONS AND DROPDOWNS
 
-&#x20;       isFlipped = false;
+        flashcard.addEventListener("click", flipCard);
 
-&#x20;       flashcard.classList.add("no-transition");
-&#x20;       flashcard.classList.remove("flipped");
+        document.getElementById("previousButton")
+            .addEventListener("click", () => changeCard(-1));
 
-&#x20;       updateCard();
+        document.getElementById("nextButton")
+            .addEventListener("click", () => changeCard(1));
 
-&#x20;       requestAnimationFrame(() => {
-&#x20;           requestAnimationFrame(() => {
-&#x20;               flashcard.classList.remove("no-transition");
-&#x20;           });
-&#x20;       });
-&#x20;   }
+        document.getElementById("shuffleButton")
+            .addEventListener("click", shuffleCards);
 
-&#x20;   // EVENT LISTENERS
+        document.getElementById("restartButton")
+            .addEventListener("click", restartCards);
 
-&#x20;   flashcard.addEventListener("click", flipCard);
+        frontLanguage.addEventListener("change", updateLanguages);
+        backLanguage.addEventListener("change", updateLanguages);
 
-&#x20;   document.getElementById("previousButton").addEventListener("click", () => {
-&#x20;       changeCard(-1);
-&#x20;   });
+        // INITIALIZE PAGE
 
-&#x20;   document.getElementById("nextButton").addEventListener("click", () => {
-&#x20;       changeCard(1);
-&#x20;   });
+        updateCard();
 
-&#x20;   document.getElementById("shuffleButton").addEventListener("click", shuffleCards);
+    </script>
 
-&#x20;   document.getElementById("restartButton").addEventListener("click", restartCards);
-
-&#x20;   frontLanguage.addEventListener("change", updateLanguages);
-&#x20;   backLanguage.addEventListener("change", updateLanguages);
-
-&#x20;   // INITIALIZE
-
-&#x20;   updateCard();
-
-\</script>
-
-\</body>
-\</html>
+</body>
+</html>
