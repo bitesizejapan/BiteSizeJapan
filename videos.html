@@ -617,24 +617,6 @@
 
     </section>
 
-
-    <!-- ========================================
-         SEARCH BAR
-    ======================================== -->
-
-    <div class="library-search">
-
-        <input
-            type="text"
-            id="videoSearch"
-            placeholder="Search videos by title, topic, or book number..."
-            onkeydown="if(event.key === 'Enter') searchVideos()">
-
-        <button onclick="searchVideos()">Search</button>
-
-    </div>
-
-
     <!-- ========================================
          LEVEL NAVIGATION
     ======================================== -->
@@ -659,7 +641,23 @@
 
     </div>
 
+    <!-- ========================================
+             SEARCH BAR
+        ======================================== -->
+    
+        <div class="library-search">
+    
+            <input
+                type="text"
+                id="videoSearch"
+                placeholder="Search videos by title, topic, or book number..."
+                onkeydown="if(event.key === 'Enter') searchVideos()">
+    
+            <button onclick="searchVideos()">Search</button>
+    
+        </div>
 
+    
     <!-- ========================================
          LEVEL 0 VIDEO CAROUSEL
     ======================================== -->
