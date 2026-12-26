@@ -469,6 +469,42 @@
 
 </main>
 
+    <script>
+
+    /* ========================================
+       LIBRARY BOOK SEARCH
+    ======================================== */
+    
+    function searchBooks() {
+    
+        // Get the search text
+        const searchInput = document
+            .getElementById("bookSearch")
+            .value
+            .toLowerCase()
+            .trim();
+    
+        // Get all book cards
+        const books = document.querySelectorAll(".book-card");
+    
+        // Check each book
+        books.forEach(function(book) {
+    
+            const bookText = book.textContent.toLowerCase();
+    
+            // Show matching books and hide others
+            if (bookText.includes(searchInput)) {
+                book.style.display = "flex";
+            } else {
+                book.style.display = "none";
+            }
+    
+        });
+    
+    }
+    
+    </script>
+
 \</body>
 
 \</html>
