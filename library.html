@@ -7,8 +7,9 @@
 
     <title>Library | Bite Size Japan</title>
 
+    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
-    
+
     <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,9 +346,6 @@
             transform: translateY(-5px);
         }
 
-
-        /* BOOK COVERS */
-
         .book-cover {
             width: 100%;
             background: white;
@@ -610,6 +608,8 @@
         <nav>
             <a href="index.html">Home</a>
             <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
             <a href="about.html">About</a>
         </nav>
 
@@ -622,8 +622,6 @@
 
     <main>
 
-        <!-- PAGE TITLE & DESCRIPTION -->
-
         <h1>Japanese Reading Library</h1>
 
         <p>
@@ -631,9 +629,7 @@
         </p>
 
 
-        <!-- ====================================
-             NEW RELEASES
-        ==================================== -->
+        <!-- NEW RELEASES -->
 
         <section class="new-releases">
 
@@ -671,9 +667,7 @@
         </section>
 
 
-        <!-- ====================================
-             LEVEL NAVIGATION
-        ==================================== -->
+        <!-- LEVEL NAVIGATION -->
 
         <div class="level-navigation">
 
@@ -681,24 +675,14 @@
                 Level 0
             </a>
 
-            <span class="level-link disabled">
-                Level 1
-            </span>
-
-            <span class="level-link disabled">
-                Level 2
-            </span>
-
-            <span class="level-link disabled">
-                Level 3
-            </span>
+            <span class="level-link disabled">Level 1</span>
+            <span class="level-link disabled">Level 2</span>
+            <span class="level-link disabled">Level 3</span>
 
         </div>
 
 
-        <!-- ====================================
-             LIBRARY SEARCH
-        ==================================== -->
+        <!-- LIBRARY SEARCH -->
 
         <div class="library-search">
 
@@ -714,16 +698,12 @@
 
         </div>
 
-        <!-- EMPTY SEARCH MESSAGE -->
-
         <p id="noResults">
             No books found. Try another search!
         </p>
 
 
-        <!-- ====================================
-             LEVEL 0 BOOKSHELF
-        ==================================== -->
+        <!-- LEVEL 0 BOOKSHELF -->
 
         <section class="book-library" id="level-0">
 
@@ -732,7 +712,6 @@
             </h2>
 
             <div class="book-carousel">
-
 
                 <!-- BOOK 0.1 -->
 
@@ -793,7 +772,6 @@
 
                 </div>
 
-
             </div>
 
         </section>
@@ -816,6 +794,8 @@
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="library.html">Library</a>
+                <a href="videos.html">Videos</a>
+                <a href="printables.html">Printables</a>
                 <a href="about.html">About</a>
             </div>
 
@@ -847,13 +827,9 @@
                 <h2 id="popupTitle"></h2>
 
                 <p id="popupBookNumber"></p>
-
                 <p id="popupDescription"></p>
-
                 <p id="popupDifficulty"></p>
-
                 <p id="popupPages"></p>
-
                 <p id="popupTopics"></p>
 
                 <a id="popupReadButton" href="#" class="read-button">
@@ -904,8 +880,6 @@
 
             });
 
-            // Show message if no books match
-
             document.getElementById("noResults").style.display =
                 foundBooks === 0 ? "block" : "none";
 
@@ -932,26 +906,17 @@
             card.addEventListener("click", function() {
 
                 const cover = card.querySelector(".book-cover img").src;
-
                 const title = card.querySelector("h3").textContent;
-
                 const description = card.querySelector("p").textContent;
-
                 const bookNumber = card.querySelector(".level").textContent;
 
-
-                // Display book information
-
                 document.getElementById("popupCover").src = cover;
-
                 document.getElementById("popupTitle").textContent = title;
-
                 document.getElementById("popupBookNumber").textContent = bookNumber;
-
                 document.getElementById("popupDescription").textContent = description;
 
 
-                // Book-specific information
+                // BOOK-SPECIFIC INFORMATION
 
                 const bookInfo = {
 
@@ -970,8 +935,6 @@
                 };
 
 
-                // Display additional information
-
                 document.getElementById("popupDifficulty").textContent =
                     "Difficulty: " + bookInfo[title].difficulty;
 
@@ -982,12 +945,11 @@
                     "Topics: " + bookInfo[title].topics;
 
 
-                // Reader page links
+                // READER PAGE LINKS
 
                 const readerLinks = {
 
                     "First Meeting": "reader-book-0.1.html",
-
                     "Greetings": "reader-book-0.2.html"
 
                 };
@@ -995,7 +957,7 @@
                 document.getElementById("popupReadButton").href = readerLinks[title];
 
 
-                // Open popup
+                // OPEN POPUP
 
                 document.getElementById("bookPopup").style.display = "flex";
 
@@ -1018,9 +980,7 @@
         document.getElementById("bookPopup").addEventListener("click", function(event) {
 
             if (event.target === this) {
-
                 closeBookPopup();
-
             }
 
         });
@@ -1030,4 +990,3 @@
 </body>
 
 </html>
-```
