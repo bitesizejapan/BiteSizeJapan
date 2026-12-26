@@ -598,6 +598,50 @@
 
             });
 
+        // Open Book Info Popup
+        document.querySelectorAll(".book-card").forEach(function(card) {
+        
+            card.addEventListener("click", function(event) {
+        
+                // Don't open the popup if the Read Book button was clicked
+                if (event.target.closest(".read-button")) {
+                    return;
+                }
+        
+                const cover = card.querySelector(".book-cover img").src;
+                const title = card.querySelector("h3").textContent;
+                const description = card.querySelector("p").textContent;
+                const bookNumber = card.querySelector(".level").textContent;
+                const readLink = card.querySelector(".read-button").href;
+        
+                document.getElementById("popupCover").src = cover;
+                document.getElementById("popupTitle").textContent = title;
+                document.getElementById("popupBookNumber").textContent = bookNumber;
+                document.getElementById("popupDescription").textContent = description;
+                document.getElementById("popupDifficulty").textContent = "Difficulty: N6–N5";
+                document.getElementById("popupPages").textContent = "Number of pages: Coming soon";
+                document.getElementById("popupTopics").textContent = "Topics: Coming soon";
+                document.getElementById("popupReadButton").href = readLink;
+        
+                document.getElementById("bookPopup").style.display = "flex";
+            });
+        
+        });
+        
+        
+        // Close Book Info Popup
+        function closeBookPopup() {
+            document.getElementById("bookPopup").style.display = "none";
+        }
+        
+        
+        // Close popup when clicking outside the window
+        document.getElementById("bookPopup").addEventListener("click", function(event) {
+            if (event.target === this) {
+                closeBookPopup();
+            }
+        });
+
     /* Book Info Popup */
     .book-popup {
         display: none;
