@@ -584,3 +584,79 @@
 
             currentIndex =
                 (currentIndex + direction + cards.length) % cards.length;
+
+            updateCard();
+        }
+    }
+
+    // SHUFFLE
+
+    function shuffleCards() {
+
+        for (let i = cards.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+
+        currentIndex = 0;
+        isFlipped = false;
+
+        flashcard.classList.remove("flipped");
+
+        updateCard();
+    }
+
+    // RESTART
+
+    function restartCards() {
+
+        cards = [...originalCards];
+
+        currentIndex = 0;
+        isFlipped = false;
+
+        flashcard.classList.remove("flipped");
+
+        updateCard();
+    }
+
+    // UPDATE LANGUAGE DROPDOWNS
+
+    function updateLanguages() {
+
+        isFlipped = false;
+
+        flashcard.classList.remove("flipped");
+
+        updateCard();
+    }
+
+    // EVENT LISTENERS
+
+    flashcard.addEventListener("click", flipCard);
+
+    document.getElementById("previousButton").addEventListener("click", () => {
+        changeCard(-1);
+    });
+
+    document.getElementById("nextButton").addEventListener("click", () => {
+        changeCard(1);
+    });
+
+    document.getElementById("shuffleButton").addEventListener("click", shuffleCards);
+
+    document.getElementById("restartButton").addEventListener("click", restartCards);
+
+    frontLanguage.addEventListener("change", updateLanguages);
+    backLanguage.addEventListener("change", updateLanguages);
+
+    // INITIALIZE
+
+    updateCard();
+
+</script>
+
+</body>
+</html>
