@@ -158,15 +158,13 @@
             // Create a canvas for the PDF page
             const canvas = document.createElement("canvas");
             const context = canvas.getContext("2d");
-
+            
             // Calculate page dimensions
             const originalViewport = page.getViewport({ scale: 1 });
-
-            const scale = Math.min(
-                800 / originalViewport.width,
-                1120 / originalViewport.height
-            );
-
+            
+            // Render at a higher resolution while preserving the original proportions
+            const scale = 2;
+            
             const viewport = page.getViewport({ scale: scale });
 
             canvas.width = viewport.width;
