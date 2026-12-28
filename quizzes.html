@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quizzes | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
+
+    <!-- Nunito Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background: #f8f7fb;
+            color: #444;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e88eae;
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e88eae;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px 25px 70px;
+        }
+
+        .page-intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .page-intro h1 {
+            color: #e88eae;
+            font-size: 36px;
+            margin: 0 0 12px;
+        }
+
+        .page-intro p {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        /* QUIZ SECTIONS */
+
+        .quiz-section {
+            margin-bottom: 50px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: #c75f86;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .section-line {
+            height: 2px;
+            background: #f2d5e0;
+            flex: 1;
+        }
+
+        /* QUIZ CARDS */
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .quiz-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-card h3 {
+            color: #444;
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        .quiz-card p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 18px;
+            flex-grow: 1;
+        }
+
+        .quiz-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: #fceaf1;
+            color: #c75f86;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-button {
+            display: inline-block;
+            text-align: center;
+            background: #e88eae;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            transition: background 0.2s;
+        }
+
+        .quiz-button:hover {
+            background: #c75f86;
+        }
+
+        /* STUDY TIP */
+
+        .study-tip {
+            background: #edf5fc;
+            border-radius: 14px;
+            padding: 20px 25px;
+            margin-top: 15px;
+            text-align: center;
+            color: #55718a;
+            line-height: 1.6;
+        }
+
+        .study-tip strong {
+            color: #42627e;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: #e88eae;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            color: #c75f86;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                padding: 18px 20px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            main {
+                padding: 35px 18px 50px;
+            }
+
+            .page-intro h1 {
+                font-size: 30px;
+            }
+
+            .page-intro p {
+                font-size: 15px;
+            }
+
+            .quiz-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="index.html" class="logo">Bite Size Japan</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
+            <a href="study.html" class="active">Study</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="page-intro">
+
+            <h1>Japanese Quizzes</h1>
+
+            <p>
+                Ready to test your Japanese knowledge?
+                Choose a quiz below to practice reading, recognize characters,
+                and check how much you've learned!
+            </p>
+
+        </div>
+
+
+        <!-- HIRAGANA -->
+
+        <section class="quiz-section">
+
+            <div class="section-heading">
+                <h2>あ Hiragana</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="quiz-grid">
+
+                <div class="quiz-card">
+
+                    <div class="quiz-icon">🔎</div>
+
+                    <span class="quiz-tag">Character Practice</span>
+
+                    <h3>Hiragana Recognition</h3>
+
+                    <p>
+                        Practice identifying individual hiragana characters.
+                        Choose the correct sound for each character.
+                    </p>
+
+                    <a href="quiz-hiragana-recognition.html" class="quiz-button">
+                        Take Quiz
+                    </a>
+
+                </div>
+
+
+                <div class="quiz-card">
+
+                    <div class="quiz-icon">📖</div>
+
+                    <span class="quiz-tag">Reading Practice</span>
+
+                    <h3>Hiragana Reading</h3>
+
+                    <p>
+                        Put your hiragana knowledge to the test by reading
+                        simple Japanese words and phrases.
+                    </p>
+
+                    <a href="quiz-hiragana-reading.html" class="quiz-button">
+                        Take Quiz
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KATAKANA -->
+
+        <section class="quiz-section">
+
+            <div class="section-heading">
+                <h2>カ Katakana</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="quiz-grid">
+
+                <div class="quiz-card">
+
+                    <div class="quiz-icon">🔎</div>
+
+                    <span class="quiz-tag">Character Practice</span>
+
+                    <h3>Katakana Recognition</h3>
+
+                    <p>
+                        Practice identifying individual katakana characters
+                        and matching them with their correct sounds.
+                    </p>
+
+                    <a href="quiz-katakana-recognition.html" class="quiz-button">
+                        Take Quiz
+                    </a>
+
+                </div>
+
+
+                <div class="quiz-card">
+
+                    <div class="quiz-icon">📖</div>
+
+                    <span class="quiz-tag">Reading Practice</span>
+
+                    <h3>Katakana Reading</h3>
+
+                    <p>
+                        Practice reading katakana words, including common
+                        Japanese words borrowed from other languages.
+                    </p>
+
+                    <a href="quiz-katakana-reading.html" class="quiz-button">
+                        Take Quiz
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEVEL 0 BOOK QUIZZES -->
+
+        <section class="quiz-section">
+
+            <div class="section-heading">
+                <h2>📚 Level 0 – Reading Comprehension</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="quiz-grid">
+
+                <div class="quiz-card">
+
+                    <div class="quiz-icon">👋</div>
+
+                    <span class="quiz-tag">Level 0 · Book 1</span>
+
+                    <h3>First Meeting</h3>
+
+                    <p>
+                        How well do you remember Book 1?
+                        Answer questions about the story and see how much
+                        you understood.
+                    </p>
+
+                    <a href="quiz-book-0.1.html" class="quiz-button">
+                        Take Quiz
+                    </a>
+
+                </div>
+
+
+                <div class="quiz-card">
+
+                    <div class="quiz-icon">🌸</div>
+
+                    <span class="quiz-tag">Level 0 · Book 2</span>
+
+                    <h3>Greetings</h3>
+
+                    <p>
+                        Test your understanding of Book 2 with questions
+                        about the characters, vocabulary, and story.
+                    </p>
+
+                    <a href="quiz-book-0.2.html" class="quiz-button">
+                        Take Quiz
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDY TIP -->
+
+        <div class="study-tip">
+
+            <strong>Study Tip!</strong>
+
+            <br>
+
+            Try reviewing with flashcards before taking a quiz.
+            A little practice goes a long way!
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+        <p>
+            <a href="about.html">About</a> ·
+            <a href="library.html">Library</a> ·
+            <a href="study.html">Study</a>
+        </p>
+
+        <p>© 2026 Bite Size Japan. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>
