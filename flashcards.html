@@ -88,13 +88,13 @@
 
 
         /* ========================================
-           DECK SECTION
+           DECK SECTIONS
         ======================================== */
 
         .deck-section {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 10px 25px 70px;
+            padding: 10px 25px 55px;
         }
 
         .section-heading {
@@ -102,6 +102,44 @@
             color: #555;
             margin-bottom: 25px;
         }
+
+
+        /* ========================================
+           LEVEL 0 CAROUSEL
+        ======================================== */
+
+        .deck-carousel {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 5px 5px 20px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #e88eae #fceaf1;
+        }
+
+        .deck-carousel::-webkit-scrollbar {
+            height: 9px;
+        }
+
+        .deck-carousel::-webkit-scrollbar-track {
+            background: #fceaf1;
+            border-radius: 10px;
+        }
+
+        .deck-carousel::-webkit-scrollbar-thumb {
+            background: #e88eae;
+            border-radius: 10px;
+        }
+
+        .deck-carousel .deck-card {
+            flex: 0 0 300px;
+        }
+
+
+        /* ========================================
+           KANA DECK GRID
+        ======================================== */
 
         .deck-grid {
             display: grid;
@@ -119,6 +157,8 @@
             border: 1px solid #f0e3e9;
             border-radius: 16px;
             padding: 25px;
+            display: flex;
+            flex-direction: column;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -141,6 +181,7 @@
 
         .deck-badge {
             display: inline-block;
+            align-self: flex-start;
             background-color: #fceaf1;
             color: #c75f86;
             font-size: 12px;
@@ -190,10 +231,42 @@
             text-decoration: none;
             font-weight: 800;
             transition: background-color 0.2s ease;
+            margin-top: auto;
         }
 
         .study-button:hover {
             background-color: #d87599;
+        }
+
+
+        /* ========================================
+           KANA REVIEW NOTE
+        ======================================== */
+
+        .kana-note {
+            background-color: #fceaf1;
+            border: 1px solid #f2d5e1;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .kana-note p {
+            color: #b76586;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .kana-note a {
+            color: #c75f86;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .kana-note a:hover {
+            text-decoration: underline;
         }
 
 
@@ -317,6 +390,10 @@
                 padding-right: 18px;
             }
 
+            .deck-carousel .deck-card {
+                flex-basis: 270px;
+            }
+
             .study-tip {
                 margin-left: 18px;
                 margin-right: 18px;
@@ -367,14 +444,14 @@
 
 
     <!-- ========================================
-         FLASHCARD DECKS
+         LEVEL 0 FLASHCARDS
     ======================================== -->
 
     <section class="deck-section">
 
-        <h2 class="section-heading">Choose a Flashcard Deck</h2>
+        <h2 class="section-heading">Level 0 Flashcards</h2>
 
-        <div class="deck-grid">
+        <div class="deck-carousel">
 
             <!-- BOOK 1 -->
 
@@ -426,6 +503,89 @@
 
                 <a href="flashcards-book-0.2.html" class="study-button">
                     Study Flashcards
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         HIRAGANA & KATAKANA FLASHCARDS
+    ======================================== -->
+
+    <section class="deck-section">
+
+        <h2 class="section-heading">Hiragana & Katakana</h2>
+
+        <div class="kana-note">
+
+            <p>
+                Need to review?
+                Check out our
+                <a href="flashcards-hiragana.html">Hiragana</a>
+                and
+                <a href="flashcards-katakana.html">Katakana</a>
+                flashcards!
+            </p>
+
+        </div>
+
+        <div class="deck-grid">
+
+            <!-- HIRAGANA -->
+
+            <div class="deck-card">
+
+                <div class="deck-icon">あ</div>
+
+                <span class="deck-badge">Japanese Writing</span>
+
+                <h3>Hiragana Flashcards</h3>
+
+                <p class="deck-description">
+                    Practice basic hiragana characters, voiced sounds,
+                    and blended sounds.
+                </p>
+
+                <div class="deck-topics">
+                    <span class="topic">ひらがな</span>
+                    <span class="topic">Basic Sounds</span>
+                    <span class="topic">Blended Sounds</span>
+                </div>
+
+                <a href="flashcards-hiragana.html" class="study-button">
+                    Study Hiragana
+                </a>
+
+            </div>
+
+
+            <!-- KATAKANA -->
+
+            <div class="deck-card">
+
+                <div class="deck-icon">ア</div>
+
+                <span class="deck-badge">Japanese Writing</span>
+
+                <h3>Katakana Flashcards</h3>
+
+                <p class="deck-description">
+                    Practice basic katakana characters, voiced sounds,
+                    and blended sounds.
+                </p>
+
+                <div class="deck-topics">
+                    <span class="topic">カタカナ</span>
+                    <span class="topic">Basic Sounds</span>
+                    <span class="topic">Blended Sounds</span>
+                </div>
+
+                <a href="flashcards-katakana.html" class="study-button">
+                    Study Katakana
                 </a>
 
             </div>
