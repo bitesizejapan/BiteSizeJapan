@@ -7,10 +7,8 @@
 
     <title>Library | Bite Size Japan</title>
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
-    <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,10 +19,6 @@
             box-sizing: border-box;
         }
 
-        /* ========================================
-           GENERAL PAGE STYLING
-        ======================================== */
-
         body {
             margin: 0;
             font-family: 'Nunito', sans-serif;
@@ -33,9 +27,7 @@
         }
 
 
-        /* ========================================
-           HEADER & NAVIGATION
-        ======================================== */
+        /* HEADER & NAVIGATION */
 
         header {
             background-color: white;
@@ -64,13 +56,36 @@
         }
 
 
-        /* ========================================
-           MAIN CONTENT
-        ======================================== */
+        /* MAIN CONTENT */
 
         main {
-            padding: 60px 8%;
+            padding: 40px 8% 60px;
             text-align: center;
+        }
+
+        /* MY READING LINK */
+
+        .my-reading-container {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .my-reading-link {
+            display: inline-block;
+            background-color: #fce5ed;
+            color: #c75f86;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .my-reading-link:hover {
+            background-color: #f5d3e0;
         }
 
         main h1 {
@@ -83,20 +98,12 @@
         }
 
 
-        /* ========================================
-           NEW RELEASES SECTION
-        ======================================== */
+        /* NEW RELEASES SECTION */
 
         .new-releases {
             width: 90%;
             max-width: 1100px;
             margin: 40px auto;
-        }
-
-        .new-releases h2 {
-            font-size: 26px;
-            color: #333;
-            margin-bottom: 20px;
         }
 
         .new-release-card {
@@ -116,6 +123,7 @@
             border: none;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(199, 95, 134, 0.25);
+            position: relative;
         }
 
         .new-release-card img {
@@ -166,9 +174,30 @@
         }
 
 
-        /* ========================================
-           READ BOOK BUTTON
-        ======================================== */
+        /* READ BADGE */
+
+        .read-badge {
+            display: inline-block;
+            background-color: #e4f5eb;
+            color: #438765;
+            padding: 5px 11px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .book-read-badge {
+            align-self: center;
+            margin-bottom: 10px;
+        }
+
+        .new-release-read-badge {
+            margin-top: 12px;
+        }
+
+
+        /* READ BOOK BUTTON */
 
         .read-button {
             display: inline-block;
@@ -190,9 +219,7 @@
         }
 
 
-        /* ========================================
-           LEVEL NAVIGATION
-        ======================================== */
+        /* LEVEL NAVIGATION */
 
         .level-navigation {
             display: flex;
@@ -233,9 +260,7 @@
         }
 
 
-        /* ========================================
-           LIBRARY SEARCH BAR
-        ======================================== */
+        /* SEARCH BAR */
 
         .library-search {
             display: flex;
@@ -286,9 +311,7 @@
         }
 
 
-        /* ========================================
-           BOOK LIBRARY & LEVEL HEADINGS
-        ======================================== */
+        /* BOOK LIBRARY */
 
         .book-library {
             display: block;
@@ -303,9 +326,7 @@
         }
 
 
-        /* ========================================
-           HORIZONTAL BOOK CAROUSEL
-        ======================================== */
+        /* BOOK CAROUSEL */
 
         .book-carousel {
             display: flex;
@@ -334,9 +355,7 @@
         }
 
 
-        /* ========================================
-           BOOK CARDS
-        ======================================== */
+        /* BOOK CARDS */
 
         .book-card {
             background-color: white;
@@ -367,9 +386,7 @@
         }
 
 
-        /* ========================================
-           BOOK INFORMATION
-        ======================================== */
+        /* BOOK INFORMATION */
 
         .book-info {
             padding: 15px;
@@ -417,9 +434,7 @@
         }
 
 
-        /* ========================================
-           BOOK INFO POPUP
-        ======================================== */
+        /* BOOK INFO POPUP */
 
         .book-popup {
             display: none;
@@ -489,9 +504,7 @@
         }
 
 
-        /* ========================================
-           WEBSITE FOOTER
-        ======================================== */
+        /* FOOTER */
 
         .site-footer {
             background-color: white;
@@ -546,9 +559,7 @@
         }
 
 
-        /* ========================================
-           MOBILE LAYOUT
-        ======================================== */
+        /* MOBILE */
 
         @media (max-width: 600px) {
 
@@ -569,7 +580,7 @@
             }
 
             main {
-                padding: 35px 4%;
+                padding: 30px 4%;
             }
 
             main h1 {
@@ -612,9 +623,7 @@
 
 <body>
 
-    <!-- ========================================
-         WEBSITE HEADER
-    ======================================== -->
+    <!-- HEADER -->
 
     <header>
 
@@ -632,11 +641,20 @@
     </header>
 
 
-    <!-- ========================================
-         LIBRARY CONTENT
-    ======================================== -->
+    <!-- LIBRARY CONTENT -->
 
     <main>
+
+        <!-- MY READING LINK -->
+
+        <div class="my-reading-container">
+
+            <a href="my-reading.html" class="my-reading-link">
+                📚 My Reading
+            </a>
+
+        </div>
+
 
         <h1>Japanese Reading Library</h1>
 
@@ -672,6 +690,8 @@
 
                     <span class="difficulty-badge">N6–N5</span>
 
+                    <span id="new-release-read-badge"></span>
+
                     <a href="reader-book-0.2.html" class="read-button">
                         Explore Book →
                     </a>
@@ -698,7 +718,7 @@
         </div>
 
 
-        <!-- LIBRARY SEARCH -->
+        <!-- SEARCH -->
 
         <div class="library-search">
 
@@ -731,7 +751,7 @@
 
                 <!-- BOOK 0.1 -->
 
-                <div class="book-card">
+                <div class="book-card" data-book-id="book-0-1">
 
                     <div class="book-cover">
 
@@ -761,7 +781,7 @@
 
                 <!-- BOOK 0.2 -->
 
-                <div class="book-card">
+                <div class="book-card" data-book-id="book-0-2">
 
                     <div class="book-cover">
 
@@ -795,9 +815,7 @@
     </main>
 
 
-    <!-- ========================================
-         WEBSITE FOOTER
-    ======================================== -->
+    <!-- FOOTER -->
 
     <footer class="site-footer">
 
@@ -825,9 +843,7 @@
     </footer>
 
 
-    <!-- ========================================
-         BOOK INFO POPUP
-    ======================================== -->
+    <!-- BOOK INFO POPUP -->
 
     <div id="bookPopup" class="book-popup">
 
@@ -860,13 +876,72 @@
     </div>
 
 
-    <!-- ========================================
-         LIBRARY JAVASCRIPT
-    ======================================== -->
+    <!-- READING TRACKER -->
+
+    <script src="js/reading-tracker.js"></script>
+
+
+    <!-- LIBRARY JAVASCRIPT -->
 
     <script>
 
+        // ========================================
+        // DISPLAY COMPLETED BOOK BADGES
+        // ========================================
+
+        function updateReadBadges() {
+
+            if (typeof ReadingTracker === "undefined") {
+                console.error("Reading tracker could not be loaded.");
+                return;
+            }
+
+            // Book cards
+
+            document.querySelectorAll(".book-card").forEach(function(card) {
+
+                const bookId = card.dataset.bookId;
+
+                if (!bookId) return;
+
+                const progress = ReadingTracker.getBook(bookId);
+
+                if (progress.completed) {
+
+                    const badge = document.createElement("span");
+
+                    badge.className = "read-badge book-read-badge";
+                    badge.textContent = "✓ READ";
+
+                    const bookInfo = card.querySelector(".book-info");
+
+                    bookInfo.insertBefore(
+                        badge,
+                        bookInfo.querySelector("h3")
+                    );
+
+                }
+
+            });
+
+
+            // New release badge
+
+            const book2 = ReadingTracker.getBook("book-0-2");
+
+            if (book2.completed) {
+
+                document.getElementById("new-release-read-badge").innerHTML =
+                    '<span class="read-badge new-release-read-badge">✓ READ</span>';
+
+            }
+
+        }
+
+
+        // ========================================
         // SEARCH BOOKS
+        // ========================================
 
         function searchBooks() {
 
@@ -916,7 +991,9 @@
             });
 
 
-        // OPEN BOOK INFO POPUP
+        // ========================================
+        // BOOK INFO POPUP
+        // ========================================
 
         document.querySelectorAll(".book-card").forEach(function(card) {
 
@@ -970,10 +1047,9 @@
 
                 };
 
-                document.getElementById("popupReadButton").href = readerLinks[title];
+                document.getElementById("popupReadButton").href =
+                    readerLinks[title];
 
-
-                // OPEN POPUP
 
                 document.getElementById("bookPopup").style.display = "flex";
 
@@ -982,7 +1058,7 @@
         });
 
 
-        // CLOSE BOOK INFO POPUP
+        // CLOSE POPUP
 
         function closeBookPopup() {
 
@@ -991,7 +1067,7 @@
         }
 
 
-        // CLOSE POPUP WHEN CLICKING OUTSIDE
+        // CLOSE WHEN CLICKING OUTSIDE
 
         document.getElementById("bookPopup").addEventListener("click", function(event) {
 
@@ -1000,6 +1076,11 @@
             }
 
         });
+
+
+        // INITIALIZE BADGES
+
+        updateReadBadges();
 
     </script>
 
