@@ -95,7 +95,10 @@
             width: 90%;
             max-width: 1100px;
             margin: 0 auto;
-            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
         }
 
         #fullscreen-button {
@@ -125,9 +128,7 @@
             justify-content: flex-start;
             align-items: center;
             gap: 10px;
-            width: 90%;
-            max-width: 1100px;
-            margin: 0 auto 10px;
+            margin: 0;
             font-size: 15px;
             font-weight: 700;
             color: #555;
@@ -397,20 +398,19 @@
 
         <p id="loading-message">Loading your book...</p>
 
-        <!-- Fullscreen Button -->
+        <!-- Reading Layout and Fullscreen Controls -->
 
         <div id="reader-controls">
+            <!-- Hidden automatically on mobile -->
+            <div id="layout-controls">
+                <label for="reading-layout">Reading layout:</label>
+                <select id="reading-layout">
+                    <option value="single">Single Page</option>
+                    <option value="double" selected>Double Page</option>
+                </select>
+            </div>
+
             <button id="fullscreen-button">⛶ Fullscreen</button>
-        </div>
-
-        <!-- Reading Layout Selector (hidden on mobile) -->
-
-        <div id="layout-controls">
-            <label for="reading-layout">Reading layout:</label>
-            <select id="reading-layout">
-                <option value="single">Single Page</option>
-                <option value="double" selected>Double Page</option>
-            </select>
         </div>
 
         <!-- Flipbook -->
