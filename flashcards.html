@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -523,9 +524,26 @@
                 const currentPage = window.location.pathname.split("/").pop();
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
-                    if (link.getAttribute("href") === currentPage) {
+
+                    const linkPage = link.getAttribute("href");
+
+                    // Highlight Study on all study-related pages
+                    if (
+                        linkPage === "study.html" &&
+                        (
+                            currentPage === "study.html" ||
+                            currentPage.startsWith("flashcards") ||
+                            currentPage.startsWith("quiz")
+                        )
+                    ) {
                         link.classList.add("active");
                     }
+
+                    // Highlight other pages normally
+                    else if (linkPage === currentPage) {
+                        link.classList.add("active");
+                    }
+
                 });
             })
             .catch(error => console.error("Header loading error:", error));
