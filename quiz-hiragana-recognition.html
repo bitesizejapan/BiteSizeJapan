@@ -159,6 +159,13 @@
             cursor: not-allowed;
         }
 
+        .settings-section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #555;
+            margin: 25px 0 12px;
+        }
+
         /* BUTTONS */
 
         .primary-button {
@@ -248,6 +255,7 @@
             color: #c75f86;
             font-weight: 700;
             margin: 10px 0 20px;
+            overflow-wrap: anywhere;
         }
 
         .question-instruction {
@@ -276,6 +284,7 @@
             color: #555;
             cursor: pointer;
             transition: all 0.2s;
+            overflow-wrap: anywhere;
         }
 
         .answer-button:hover:not(:disabled) {
@@ -496,9 +505,54 @@
                 <h2 class="settings-title">Quiz Settings</h2>
 
                 <p class="settings-description">
-                    Choose which hiragana sounds you'd like to practice.
-                    We'll randomly select 10 characters for your quiz!
+                    Choose how you'd like to practice and which hiragana
+                    sounds you'd like included. We'll randomly select
+                    10 questions for your quiz!
                 </p>
+
+
+                <h3 class="settings-section-title">Question Mode</h3>
+
+                <label class="setting-option basic-option">
+
+                    <input
+                        type="radio"
+                        name="quiz-mode"
+                        value="hiragana"
+                        checked
+                    >
+
+                    <div>
+                        <strong>Show Hiragana</strong>
+                        <span>
+                            See a hiragana character and choose its
+                            correct romaji pronunciation.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <label class="setting-option">
+
+                    <input
+                        type="radio"
+                        name="quiz-mode"
+                        value="romaji"
+                    >
+
+                    <div>
+                        <strong>Show Romaji</strong>
+                        <span>
+                            See a romaji pronunciation and choose
+                            the matching hiragana character.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <h3 class="settings-section-title">Hiragana Sounds</h3>
 
 
                 <label class="setting-option basic-option">
@@ -572,7 +626,7 @@
                 </div>
 
 
-                <div class="question-label">
+                <div class="question-label" id="question-label">
                     What sound does this character make?
                 </div>
 
@@ -580,7 +634,7 @@
                     あ
                 </div>
 
-                <div class="question-instruction">
+                <div class="question-instruction" id="question-instruction">
                     Choose the correct answer.
                 </div>
 
@@ -834,6 +888,7 @@
         let currentQuestion = 0;
         let score = 0;
         let answered = false;
+        let quizMode = "hiragana";
 
 
         /* RANDOMIZE ARRAY */
@@ -855,9 +910,20 @@
         }
 
 
-        /* START QUIZ */
+        /* GET SELECTED MODE */
 
-        function startQuiz() {
+        function getSelectedMode() {
+
+            return document.querySelector(
+                'input[name="quiz-mode"]:checked'
+            ).value;
+
+        }
+
+
+        /* GET AVAILABLE HIRAGANA */
+
+        function getAvailableHiragana() {
 
             let availableHiragana = [...basicHiragana];
 
@@ -868,6 +934,45 @@
             if (document.getElementById("include-blended").checked) {
                 availableHiragana.push(...blendedHiragana);
             }
+
+            return availableHiragana;
+
+        }
+
+
+        /* START QUIZ */
+
+        function startQuiz() {
+
+            quizMode = getSelectedMode();
+
+            let availableHiragana = getAvailableHiragana();
+
+
+            /*
+                In Show Romaji mode, remove duplicate
+                pronunciations so each question has
+                only one possible hiragana answer.
+            */
+
+            if (quizMode === "romaji") {
+
+                const uniquePronunciations = new Map();
+
+                shuffleArray(availableHiragana).forEach(item => {
+
+                    if (!uniquePronunciations.has(item.answer)) {
+
+                        uniquePronunciations.set(item.answer, item);
+
+                    }
+
+                });
+
+                availableHiragana = [...uniquePronunciations.values()];
+
+            }
+
 
             questions = shuffleArray(availableHiragana).slice(0, 10);
 
@@ -901,8 +1006,36 @@
             document.getElementById("progress-fill").style.width =
                 `${(currentQuestion / 10) * 100}%`;
 
-            document.getElementById("question-character").textContent =
-                question.character;
+
+            const questionDisplay = document.getElementById("question-character");
+
+            const questionLabel = document.getElementById("question-label");
+
+            const questionInstruction = document.getElementById("question-instruction");
+
+
+            if (quizMode === "hiragana") {
+
+                questionDisplay.textContent = question.character;
+
+                questionLabel.textContent =
+                    "What sound does this character make?";
+
+                questionInstruction.textContent =
+                    "Choose the correct romaji answer.";
+
+            } else {
+
+                questionDisplay.textContent = question.answer;
+
+                questionLabel.textContent =
+                    "Which hiragana character makes this sound?";
+
+                questionInstruction.textContent =
+                    "Choose the matching hiragana character.";
+
+            }
+
 
             document.getElementById("feedback").style.display = "none";
 
@@ -911,25 +1044,21 @@
 
             /* CREATE ANSWER OPTIONS */
 
-            const wrongAnswers = shuffleArray(
-                availableAnswers(question)
-            ).filter(answer => answer !== question.answer).slice(0, 3);
+            const answerOptions = getAnswerOptions(question);
 
-            const answerOptions = shuffleArray([
-                question.answer,
-                ...wrongAnswers
-            ]);
+            const shuffledAnswers = shuffleArray(answerOptions);
 
             const answerGrid = document.getElementById("answer-grid");
 
             answerGrid.innerHTML = "";
 
 
-            answerOptions.forEach(answer => {
+            shuffledAnswers.forEach(answer => {
 
                 const button = document.createElement("button");
 
                 button.className = "answer-button";
+
                 button.textContent = answer;
 
                 button.onclick = () => selectAnswer(button, answer);
@@ -941,21 +1070,45 @@
         }
 
 
-        /* GET POSSIBLE ANSWERS */
+        /* GET ANSWER OPTIONS */
 
-        function availableAnswers(question) {
+        function getAnswerOptions(question) {
 
-            let pool = [...basicHiragana];
+            const availableHiragana = getAvailableHiragana();
 
-            if (document.getElementById("include-voiced").checked) {
-                pool.push(...voicedHiragana);
+            let correctAnswer;
+
+            let possibleAnswers;
+
+
+            if (quizMode === "hiragana") {
+
+                correctAnswer = question.answer;
+
+                possibleAnswers = [
+                    ...new Set(availableHiragana.map(item => item.answer))
+                ];
+
+            } else {
+
+                correctAnswer = question.character;
+
+                possibleAnswers = [
+                    ...new Set(availableHiragana.map(item => item.character))
+                ];
+
             }
 
-            if (document.getElementById("include-blended").checked) {
-                pool.push(...blendedHiragana);
-            }
 
-            return [...new Set(pool.map(item => item.answer))];
+            const wrongAnswers = shuffleArray(
+                possibleAnswers.filter(answer => answer !== correctAnswer)
+            ).slice(0, 3);
+
+
+            return [
+                correctAnswer,
+                ...wrongAnswers
+            ];
 
         }
 
@@ -970,13 +1123,18 @@
 
             const question = questions[currentQuestion];
 
+            const correctAnswer = quizMode === "hiragana"
+                ? question.answer
+                : question.character;
+
             const buttons = document.querySelectorAll(".answer-button");
+
 
             buttons.forEach(answerButton => {
 
                 answerButton.disabled = true;
 
-                if (answerButton.textContent === question.answer) {
+                if (answerButton.textContent === correctAnswer) {
                     answerButton.classList.add("correct");
                 }
 
@@ -985,7 +1143,8 @@
 
             const feedback = document.getElementById("feedback");
 
-            if (selectedAnswer === question.answer) {
+
+            if (selectedAnswer === correctAnswer) {
 
                 score++;
 
@@ -997,12 +1156,22 @@
 
                 button.classList.add("incorrect");
 
-                feedback.textContent =
-                    `Not quite! ${question.character} makes the "${question.answer}" sound.`;
+                if (quizMode === "hiragana") {
+
+                    feedback.textContent =
+                        `Not quite! ${question.character} makes the "${question.answer}" sound.`;
+
+                } else {
+
+                    feedback.textContent =
+                        `Not quite! The "${question.answer}" sound is ${question.character}.`;
+
+                }
 
                 feedback.className = "feedback incorrect-feedback";
 
             }
+
 
             feedback.style.display = "block";
 
@@ -1010,6 +1179,7 @@
                 `Score: ${score}`;
 
             document.getElementById("next-button").style.display = "block";
+
 
             if (currentQuestion === 9) {
 
@@ -1056,6 +1226,7 @@
             document.getElementById("final-score").textContent =
                 `${score}/10`;
 
+
             let message = "";
 
             if (score === 10) {
@@ -1075,6 +1246,7 @@
                 message = "Keep practicing! Your hiragana skills will improve with time!";
 
             }
+
 
             document.getElementById("results-message").textContent = message;
 
