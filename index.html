@@ -16,6 +16,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
     <style>
+
         * {
             box-sizing: border-box;
         }
@@ -24,10 +25,13 @@
             margin: 0;
             font-family: 'Nunito', sans-serif;
             background-color: #f8f7fb;
-            color: #333;
+            color: #444;
         }
 
-        /* HEADER */
+
+        /* ========================================
+           HEADER
+        ======================================== */
 
         header {
             background-color: white;
@@ -55,44 +59,403 @@
             color: #c75f86;
         }
 
-        /* HERO */
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
 
         .hero {
             text-align: center;
-            padding: 100px 20px;
+            padding: 95px 20px 100px;
             background: linear-gradient(135deg, #ffe6ef, #e5f2ff);
         }
 
+        .hero-label {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.7);
+            color: #c75f86;
+            padding: 7px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
         .hero h1 {
+            color: #c75f86;
             font-size: 48px;
-            margin-bottom: 15px;
+            margin: 0 0 15px;
+        }
+
+        .hero h2 {
+            color: #555;
+            font-size: 23px;
+            font-weight: 600;
+            margin: 0 0 15px;
         }
 
         .hero p {
-            font-size: 18px;
-            color: #555;
+            color: #666;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
         }
 
-        .hero button {
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 13px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 800;
+            transition: 0.2s ease;
+        }
+
+        .primary-button {
             background-color: #e88eae;
             color: white;
-            border: none;
-            padding: 14px 30px;
-            border-radius: 25px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 20px;
-            font-family: 'Nunito', sans-serif;
         }
 
-        /* WELCOME SECTION */
+        .primary-button:hover {
+            background-color: #d87599;
+            transform: translateY(-2px);
+        }
 
-        .section {
-            padding: 60px 8%;
+        .secondary-button {
+            background-color: white;
+            color: #c75f86;
+            border: 1px solid #f0d4df;
+        }
+
+        .secondary-button:hover {
+            background-color: #fff7fa;
+            transform: translateY(-2px);
+        }
+
+
+        /* ========================================
+           INTRODUCTION SECTION
+        ======================================== */
+
+        .intro-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 75px 25px 65px;
             text-align: center;
         }
 
-        /* FOOTER */
+        .section-label {
+            color: #c75f86;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .intro-section h2 {
+            color: #555;
+            font-size: 30px;
+            margin: 10px 0 18px;
+        }
+
+        .intro-section p {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 750px;
+            margin: 0 auto 15px;
+        }
+
+
+        /* ========================================
+           LEARNING APPROACH
+        ======================================== */
+
+        .approach-section {
+            background-color: white;
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .approach-section h2 {
+            color: #555;
+            font-size: 29px;
+            margin: 10px 0 12px;
+        }
+
+        .approach-intro {
+            color: #888;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .approach-card {
+            background-color: #f8f7fb;
+            border: 1px solid #f0e3e9;
+            border-radius: 16px;
+            padding: 28px 22px;
+        }
+
+        .approach-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .approach-card h3 {
+            color: #c75f86;
+            font-size: 19px;
+            margin: 0 0 10px;
+        }
+
+        .approach-card p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+
+        /* ========================================
+           EXPLORE RESOURCES
+        ======================================== */
+
+        .resources-section {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .resources-section h2 {
+            color: #555;
+            font-size: 30px;
+            margin: 10px 0 12px;
+        }
+
+        .resources-intro {
+            color: #888;
+            font-size: 15px;
+            margin: 0 auto 40px;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background-color: white;
+            border: 1px solid #f0e3e9;
+            border-radius: 16px;
+            padding: 28px 22px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(180, 110, 140, 0.10);
+        }
+
+        .resource-icon {
+            width: 65px;
+            height: 65px;
+            background-color: #fceaf1;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .resource-card h3 {
+            color: #555;
+            font-size: 19px;
+            margin: 0 0 10px;
+        }
+
+        .resource-card p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .resource-link {
+            color: #c75f86;
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 18px;
+        }
+
+
+        /* ========================================
+           FEATURED READING
+        ======================================== */
+
+        .featured-section {
+            background-color: white;
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .featured-section h2 {
+            color: #555;
+            font-size: 30px;
+            margin: 10px 0 12px;
+        }
+
+        .featured-intro {
+            color: #888;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .featured-card {
+            background-color: #f8f7fb;
+            border: 1px solid #f0e3e9;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(180, 110, 140, 0.10);
+        }
+
+        .featured-cover {
+            width: 100%;
+            max-width: 180px;
+            aspect-ratio: 8.5 / 11;
+            object-fit: cover;
+            border-radius: 7px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            margin-bottom: 18px;
+        }
+
+        .featured-card h3 {
+            color: #555;
+            font-size: 19px;
+            margin: 0 0 7px;
+        }
+
+        .featured-card p {
+            color: #888;
+            font-size: 13px;
+            margin: 0 0 18px;
+        }
+
+        .featured-button {
+            display: block;
+            background-color: #e88eae;
+            color: white;
+            padding: 11px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+            transition: background-color 0.2s ease;
+        }
+
+        .featured-button:hover {
+            background-color: #d87599;
+        }
+
+
+        /* ========================================
+           MADE BY LEARNERS SECTION
+        ======================================== */
+
+        .community-section {
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .community-box {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 45px 35px;
+            background: linear-gradient(135deg, #ffeaf1, #edf5fc);
+            border-radius: 20px;
+        }
+
+        .community-box h2 {
+            color: #c75f86;
+            font-size: 28px;
+            margin: 10px 0 15px;
+        }
+
+        .community-box p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+
+        /* ========================================
+           FINAL CALL TO ACTION
+        ======================================== */
+
+        .final-section {
+            padding: 20px 20px 75px;
+            text-align: center;
+        }
+
+        .final-section h2 {
+            color: #555;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .final-section p {
+            color: #888;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+
+        /* ========================================
+           FOOTER
+        ======================================== */
 
         .site-footer {
             background-color: white;
@@ -146,7 +509,10 @@
             margin: 0;
         }
 
-        /* MOBILE */
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
 
         @media (max-width: 600px) {
 
@@ -166,19 +532,62 @@
                 margin: 0;
             }
 
+            .hero {
+                padding: 70px 20px;
+            }
+
             .hero h1 {
                 font-size: 36px;
             }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .intro-section {
+                padding: 55px 22px;
+            }
+
+            .intro-section h2,
+            .resources-section h2,
+            .featured-section h2 {
+                font-size: 25px;
+            }
+
+            .approach-section,
+            .resources-section,
+            .featured-section {
+                padding: 55px 20px;
+            }
+
+            .community-box {
+                padding: 35px 22px;
+            }
+
+            .community-box h2 {
+                font-size: 24px;
+            }
+
         }
 
     </style>
+
 </head>
+
 
 <body>
 
-    <!-- HEADER -->
+
+    <!-- ========================================
+         HEADER
+    ======================================== -->
 
     <header>
+
         <div class="logo">Bite Size Japan</div>
 
         <nav>
@@ -189,37 +598,363 @@
             <a href="flashcards.html">Flashcards</a>
             <a href="about.html">About</a>
         </nav>
+
     </header>
 
-    <!-- HERO -->
+
+    <!-- ========================================
+         HERO
+    ======================================== -->
 
     <section class="hero">
+
+        <span class="hero-label">Made by Learners, for Learners 💗</span>
+
         <h1>日本語を学ぼう！</h1>
 
-        <p>Learn Japanese one bite at a time.</p>
-
-        <p>Explore stories, vocabulary, and interactive reading materials.</p>
-
-        <button onclick="window.location.href='library.html'">
-            Explore the Library
-        </button>
-    </section>
-
-    <!-- WELCOME SECTION -->
-
-    <section class="section">
-        <h2>Welcome to Bite Size Japan!</h2>
+        <h2>Learn Japanese, one story at a time.</h2>
 
         <p>
-            Your place to learn Japanese through simple stories,
-            interactive books, and bite-sized lessons.
+            Start from the very beginning and build your Japanese
+            through simple stories, helpful vocabulary, and
+            interactive learning resources.
         </p>
+
+        <div class="hero-buttons">
+
+            <a href="library.html" class="hero-button primary-button">
+                Explore the Library
+            </a>
+
+            <a href="flashcards.html" class="hero-button secondary-button">
+                Explore Flashcards
+            </a>
+
+        </div>
+
     </section>
 
-    <!-- FOOTER -->
+
+    <!-- ========================================
+         INTRODUCTION
+    ======================================== -->
+
+    <section class="intro-section">
+
+        <span class="section-label">Welcome!</span>
+
+        <h2>Japanese Learning, One Bite at a Time</h2>
+
+        <p>
+            Learning a new language can feel overwhelming,
+            especially when you're not sure where to begin.
+            That's why Bite Size Japan was created.
+        </p>
+
+        <p>
+            Our goal is to make learning Japanese approachable
+            through simple stories that introduce vocabulary,
+            grammar, and everyday expressions a little at a time.
+            You don't need to know everything before you start reading.
+            You just need to start somewhere!
+        </p>
+
+    </section>
+
+
+    <!-- ========================================
+         OUR APPROACH
+    ======================================== -->
+
+    <section class="approach-section">
+
+        <span class="section-label">How It Works</span>
+
+        <h2>Build Your Japanese from the Ground Up</h2>
+
+        <p class="approach-intro">
+            Start with the basics, practice what you've learned,
+            and gradually grow your understanding through reading.
+        </p>
+
+        <div class="approach-grid">
+
+            <div class="approach-card">
+
+                <div class="approach-icon">📖</div>
+
+                <h3>Start with Stories</h3>
+
+                <p>
+                    Read beginner-friendly Japanese stories
+                    designed to introduce new words and expressions
+                    in a simple, understandable way.
+                </p>
+
+            </div>
+
+
+            <div class="approach-card">
+
+                <div class="approach-icon">🌸</div>
+
+                <h3>Learn the Basics</h3>
+
+                <p>
+                    Build your foundation with hiragana,
+                    katakana, vocabulary, and beginner grammar.
+                </p>
+
+            </div>
+
+
+            <div class="approach-card">
+
+                <div class="approach-icon">🃏</div>
+
+                <h3>Practice as You Go</h3>
+
+                <p>
+                    Use interactive flashcards and printables
+                    to review what you've learned along the way.
+                </p>
+
+            </div>
+
+
+            <div class="approach-card">
+
+                <div class="approach-icon">🌱</div>
+
+                <h3>Grow at Your Own Pace</h3>
+
+                <p>
+                    Take your time, revisit earlier lessons,
+                    and build your confidence one small step at a time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         EXPLORE RESOURCES
+    ======================================== -->
+
+    <section class="resources-section">
+
+        <span class="section-label">Explore</span>
+
+        <h2>Find Your Way to Learn</h2>
+
+        <p class="resources-intro">
+            Everything is organized to help you practice
+            Japanese in different ways.
+        </p>
+
+        <div class="resource-grid">
+
+            <!-- LIBRARY -->
+
+            <a href="library.html" class="resource-card">
+
+                <div class="resource-icon">📚</div>
+
+                <h3>Reading Library</h3>
+
+                <p>
+                    Explore beginner-friendly Japanese books
+                    and practice reading simple stories.
+                </p>
+
+                <span class="resource-link">Explore Books →</span>
+
+            </a>
+
+
+            <!-- FLASHCARDS -->
+
+            <a href="flashcards.html" class="resource-card">
+
+                <div class="resource-icon">🃏</div>
+
+                <h3>Flashcards</h3>
+
+                <p>
+                    Review hiragana, katakana, vocabulary,
+                    and expressions with interactive cards.
+                </p>
+
+                <span class="resource-link">Practice Now →</span>
+
+            </a>
+
+
+            <!-- PRINTABLES -->
+
+            <a href="printables.html" class="resource-card">
+
+                <div class="resource-icon">📝</div>
+
+                <h3>Printables</h3>
+
+                <p>
+                    Find printable learning materials
+                    to practice away from your screen.
+                </p>
+
+                <span class="resource-link">View Printables →</span>
+
+            </a>
+
+
+            <!-- VIDEOS -->
+
+            <a href="videos.html" class="resource-card">
+
+                <div class="resource-icon">🎥</div>
+
+                <h3>Videos</h3>
+
+                <p>
+                    Watch Japanese learning videos
+                    and explore additional learning content.
+                </p>
+
+                <span class="resource-link">Watch Videos →</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         FEATURED READING
+    ======================================== -->
+
+    <section class="featured-section">
+
+        <span class="section-label">Start Reading</span>
+
+        <h2>Begin Your Japanese Journey</h2>
+
+        <p class="featured-intro">
+            Our Level 0 reading books are designed for learners
+            starting from the very beginning. Pick a story
+            and take your first bite of Japanese!
+        </p>
+
+        <div class="featured-grid">
+
+            <!-- BOOK 1 -->
+
+            <div class="featured-card">
+
+                <img
+                    src="images/book-covers/Level 0 - Book 1 Cover.png"
+                    alt="Level 0 Book 1 - First Meeting cover"
+                    class="featured-cover"
+                >
+
+                <h3>First Meeting</h3>
+
+                <p>Level 0 · Book 1</p>
+
+                <a href="reader-book-0.1.html" class="featured-button">
+                    Read Book 1
+                </a>
+
+            </div>
+
+
+            <!-- BOOK 2 -->
+
+            <div class="featured-card">
+
+                <img
+                    src="images/book-covers/Level 0 - Book 2 Cover.png"
+                    alt="Level 0 Book 2 - Greetings cover"
+                    class="featured-cover"
+                >
+
+                <h3>Greetings</h3>
+
+                <p>Level 0 · Book 2</p>
+
+                <a href="reader-book-0.2.html" class="featured-button">
+                    Read Book 2
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         MADE BY LEARNERS
+    ======================================== -->
+
+    <section class="community-section">
+
+        <div class="community-box">
+
+            <span class="section-label">Our Philosophy</span>
+
+            <h2>Made by Learners, for Learners 💗</h2>
+
+            <p>
+                Bite Size Japan was created with the beginner
+                language learner in mind. We're building the
+                kind of learning resources we wish we had when
+                starting out: simple stories, approachable lessons,
+                and opportunities to practice without feeling overwhelmed.
+            </p>
+
+            <p style="margin-top: 15px;">
+                We're learning, growing, and building this
+                resource one bite at a time.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         FINAL CALL TO ACTION
+    ======================================== -->
+
+    <section class="final-section">
+
+        <h2>Ready to Take Your First Bite?</h2>
+
+        <p>
+            Start with a story, learn something new,
+            and take your Japanese one step at a time.
+        </p>
+
+        <a href="library.html" class="hero-button primary-button">
+            Start Learning
+        </a>
+
+    </section>
+
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
 
     <footer class="site-footer">
+
         <div class="footer-content">
+
             <div class="footer-logo">Bite Size Japan</div>
 
             <p>Making Japanese reading a little easier, one bite at a time.</p>
@@ -232,12 +967,16 @@
                 <a href="flashcards.html">Flashcards</a>
                 <a href="about.html">About</a>
             </div>
+
         </div>
 
         <div class="footer-bottom">
             <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
         </div>
+
     </footer>
 
+
 </body>
+
 </html>
