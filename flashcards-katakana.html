@@ -114,7 +114,7 @@
             justify-content: center;
             gap: 25px;
             flex-wrap: wrap;
-            margin: 0 0 35px;
+            margin: 0 0 20px;
         }
 
         .deck-options label {
@@ -132,6 +132,147 @@
             width: 17px;
             height: 17px;
             cursor: pointer;
+        }
+
+        /* ADVANCED SETTINGS */
+
+        .advanced-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid #e8cbd7;
+            color: #c75f86;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .advanced-toggle:hover {
+            background: #fceaf1;
+        }
+
+        .advanced-panel {
+            display: none;
+            max-width: 850px;
+            margin: 0 auto 30px;
+            padding: 25px;
+            background: white;
+            border: 1px solid #f0d8e2;
+            border-radius: 18px;
+            text-align: left;
+        }
+
+        .advanced-panel.open {
+            display: block;
+        }
+
+        .advanced-description {
+            color: #888;
+            font-size: 13px;
+            margin: 0 0 18px;
+            text-align: center;
+        }
+
+        .advanced-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .small-action {
+            background: #fceaf1;
+            color: #c75f86;
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .small-action:hover {
+            background: #f6d9e5;
+        }
+
+        .advanced-category {
+            margin-bottom: 24px;
+        }
+
+        .advanced-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .advanced-category h4 {
+            color: #c75f86;
+            font-size: 15px;
+            margin: 0 0 12px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid #f2e2e9;
+        }
+
+        .row-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .row-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #faf8fa;
+            border: 1px solid #eee5e9;
+            border-radius: 9px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .row-option:hover {
+            background: #fceaf1;
+            border-color: #e8cbd7;
+        }
+
+        .row-option input {
+            accent-color: #e88eae;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .row-option span {
+            color: #666;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .row-option.disabled {
+            opacity: 0.4;
+            background: #f1f1f1;
+            border-color: #e5e5e5;
+            cursor: not-allowed;
+        }
+
+        .row-option.disabled input {
+            cursor: not-allowed;
+        }
+
+        .row-option.disabled span {
+            color: #999;
+        }
+
+        .advanced-note {
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+            margin: 20px 0 0;
         }
 
         /* FLASHCARD */
@@ -295,6 +436,18 @@
             margin-top: 5px;
         }
 
+        .empty-message {
+            color: #c75f86;
+            background: #fff0f5;
+            border: 1px solid #f1cbd9;
+            border-radius: 12px;
+            padding: 15px 20px;
+            max-width: 500px;
+            margin: 20px auto;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
         /* FOOTER */
 
         .site-footer {
@@ -403,6 +556,14 @@
             .deck-options {
                 gap: 15px;
             }
+
+            .advanced-panel {
+                padding: 18px 14px;
+            }
+
+            .row-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
     </style>
@@ -469,6 +630,47 @@
                 Include blended sounds
             </label>
 
+        </div>
+
+        <!-- ADVANCED SETTINGS BUTTON -->
+
+        <button type="button" class="advanced-toggle" id="advancedToggle">
+            ⚙ Advanced Settings <span id="advancedArrow">▼</span>
+        </button>
+
+        <!-- ADVANCED SETTINGS PANEL -->
+
+        <div class="advanced-panel" id="advancedPanel">
+
+            <p class="advanced-description">
+                Choose exactly which katakana rows you want included in your flashcard deck.
+                Your selections will be saved automatically.
+            </p>
+
+            <div class="advanced-actions">
+
+                <button type="button" class="small-action" id="selectAllButton">
+                    Select All
+                </button>
+
+                <button type="button" class="small-action" id="deselectAllButton">
+                    Deselect All
+                </button>
+
+            </div>
+
+            <div id="advancedCategories"></div>
+
+            <p class="advanced-note">
+                Turn on voiced or blended sounds above to make their rows available.
+            </p>
+
+        </div>
+
+        <!-- EMPTY DECK MESSAGE -->
+
+        <div id="emptyMessage" class="empty-message" hidden>
+            No flashcards are currently selected. Open Advanced Settings and select some rows.
         </div>
 
         <!-- FLASHCARD -->
@@ -588,195 +790,228 @@
 
     <script>
 
-        // KATAKANA VOCABULARY
+        // KATAKANA ROWS
 
-        const originalCards = [
+        const katakanaGroups = {
 
-            // BASIC KATAKANA
+            basic: {
+                title: "Basic Katakana",
+                rows: {
 
-            { katakana: "ア", romaji: "a", type: "basic" },
-            { katakana: "イ", romaji: "i", type: "basic" },
-            { katakana: "ウ", romaji: "u", type: "basic" },
-            { katakana: "エ", romaji: "e", type: "basic" },
-            { katakana: "オ", romaji: "o", type: "basic" },
+                    vowels: {
+                        title: "Vowels",
+                        characters: [
+                            ["ア", "a"], ["イ", "i"], ["ウ", "u"],
+                            ["エ", "e"], ["オ", "o"]
+                        ]
+                    },
 
-            { katakana: "カ", romaji: "ka", type: "basic" },
-            { katakana: "キ", romaji: "ki", type: "basic" },
-            { katakana: "ク", romaji: "ku", type: "basic" },
-            { katakana: "ケ", romaji: "ke", type: "basic" },
-            { katakana: "コ", romaji: "ko", type: "basic" },
+                    k: {
+                        title: "K Row",
+                        characters: [
+                            ["カ", "ka"], ["キ", "ki"], ["ク", "ku"],
+                            ["ケ", "ke"], ["コ", "ko"]
+                        ]
+                    },
 
-            { katakana: "サ", romaji: "sa", type: "basic" },
-            { katakana: "シ", romaji: "shi", type: "basic" },
-            { katakana: "ス", romaji: "su", type: "basic" },
-            { katakana: "セ", romaji: "se", type: "basic" },
-            { katakana: "ソ", romaji: "so", type: "basic" },
+                    s: {
+                        title: "S Row",
+                        characters: [
+                            ["サ", "sa"], ["シ", "shi"], ["ス", "su"],
+                            ["セ", "se"], ["ソ", "so"]
+                        ]
+                    },
 
-            { katakana: "タ", romaji: "ta", type: "basic" },
-            { katakana: "チ", romaji: "chi", type: "basic" },
-            { katakana: "ツ", romaji: "tsu", type: "basic" },
-            { katakana: "テ", romaji: "te", type: "basic" },
-            { katakana: "ト", romaji: "to", type: "basic" },
+                    t: {
+                        title: "T Row",
+                        characters: [
+                            ["タ", "ta"], ["チ", "chi"], ["ツ", "tsu"],
+                            ["テ", "te"], ["ト", "to"]
+                        ]
+                    },
 
-            { katakana: "ナ", romaji: "na", type: "basic" },
-            { katakana: "ニ", romaji: "ni", type: "basic" },
-            { katakana: "ヌ", romaji: "nu", type: "basic" },
-            { katakana: "ネ", romaji: "ne", type: "basic" },
-            { katakana: "ノ", romaji: "no", type: "basic" },
+                    n: {
+                        title: "N Row",
+                        characters: [
+                            ["ナ", "na"], ["ニ", "ni"], ["ヌ", "nu"],
+                            ["ネ", "ne"], ["ノ", "no"]
+                        ]
+                    },
 
-            { katakana: "ハ", romaji: "ha", type: "basic" },
-            { katakana: "ヒ", romaji: "hi", type: "basic" },
-            { katakana: "フ", romaji: "fu", type: "basic" },
-            { katakana: "ヘ", romaji: "he", type: "basic" },
-            { katakana: "ホ", romaji: "ho", type: "basic" },
+                    h: {
+                        title: "H Row",
+                        characters: [
+                            ["ハ", "ha"], ["ヒ", "hi"], ["フ", "fu"],
+                            ["ヘ", "he"], ["ホ", "ho"]
+                        ]
+                    },
 
-            { katakana: "マ", romaji: "ma", type: "basic" },
-            { katakana: "ミ", romaji: "mi", type: "basic" },
-            { katakana: "ム", romaji: "mu", type: "basic" },
-            { katakana: "メ", romaji: "me", type: "basic" },
-            { katakana: "モ", romaji: "mo", type: "basic" },
+                    m: {
+                        title: "M Row",
+                        characters: [
+                            ["マ", "ma"], ["ミ", "mi"], ["ム", "mu"],
+                            ["メ", "me"], ["モ", "mo"]
+                        ]
+                    },
 
-            { katakana: "ヤ", romaji: "ya", type: "basic" },
-            { katakana: "ユ", romaji: "yu", type: "basic" },
-            { katakana: "ヨ", romaji: "yo", type: "basic" },
+                    y: {
+                        title: "Y Row",
+                        characters: [
+                            ["ヤ", "ya"], ["ユ", "yu"], ["ヨ", "yo"]
+                        ]
+                    },
 
-            { katakana: "ラ", romaji: "ra", type: "basic" },
-            { katakana: "リ", romaji: "ri", type: "basic" },
-            { katakana: "ル", romaji: "ru", type: "basic" },
-            { katakana: "レ", romaji: "re", type: "basic" },
-            { katakana: "ロ", romaji: "ro", type: "basic" },
+                    r: {
+                        title: "R Row",
+                        characters: [
+                            ["ラ", "ra"], ["リ", "ri"], ["ル", "ru"],
+                            ["レ", "re"], ["ロ", "ro"]
+                        ]
+                    },
 
-            { katakana: "ワ", romaji: "wa", type: "basic" },
-            { katakana: "ヲ", romaji: "wo", type: "basic" },
-            { katakana: "ン", romaji: "n", type: "basic" },
+                    w: {
+                        title: "W/N Row",
+                        characters: [
+                            ["ワ", "wa"], ["ヲ", "wo"], ["ン", "n"]
+                        ]
+                    }
 
+                }
+            },
 
-            // VOICED SOUNDS: G ROW
+            voiced: {
+                title: "Voiced Katakana",
+                rows: {
 
-            { katakana: "ガ", romaji: "ga", type: "voiced" },
-            { katakana: "ギ", romaji: "gi", type: "voiced" },
-            { katakana: "グ", romaji: "gu", type: "voiced" },
-            { katakana: "ゲ", romaji: "ge", type: "voiced" },
-            { katakana: "ゴ", romaji: "go", type: "voiced" },
+                    g: {
+                        title: "G Row",
+                        characters: [
+                            ["ガ", "ga"], ["ギ", "gi"], ["グ", "gu"],
+                            ["ゲ", "ge"], ["ゴ", "go"]
+                        ]
+                    },
 
+                    z: {
+                        title: "Z Row",
+                        characters: [
+                            ["ザ", "za"], ["ジ", "ji"], ["ズ", "zu"],
+                            ["ゼ", "ze"], ["ゾ", "zo"]
+                        ]
+                    },
 
-            // VOICED SOUNDS: Z ROW
+                    d: {
+                        title: "D Row",
+                        characters: [
+                            ["ダ", "da"], ["ヂ", "ji"], ["ヅ", "zu"],
+                            ["デ", "de"], ["ド", "do"]
+                        ]
+                    },
 
-            { katakana: "ザ", romaji: "za", type: "voiced" },
-            { katakana: "ジ", romaji: "ji", type: "voiced" },
-            { katakana: "ズ", romaji: "zu", type: "voiced" },
-            { katakana: "ゼ", romaji: "ze", type: "voiced" },
-            { katakana: "ゾ", romaji: "zo", type: "voiced" },
+                    b: {
+                        title: "B Row",
+                        characters: [
+                            ["バ", "ba"], ["ビ", "bi"], ["ブ", "bu"],
+                            ["ベ", "be"], ["ボ", "bo"]
+                        ]
+                    },
 
+                    p: {
+                        title: "P Row",
+                        characters: [
+                            ["パ", "pa"], ["ピ", "pi"], ["プ", "pu"],
+                            ["ペ", "pe"], ["ポ", "po"]
+                        ]
+                    }
 
-            // VOICED SOUNDS: D ROW
+                }
+            },
 
-            { katakana: "ダ", romaji: "da", type: "voiced" },
-            { katakana: "ヂ", romaji: "ji", type: "voiced" },
-            { katakana: "ヅ", romaji: "zu", type: "voiced" },
-            { katakana: "デ", romaji: "de", type: "voiced" },
-            { katakana: "ド", romaji: "do", type: "voiced" },
+            blended: {
+                title: "Blended Katakana",
+                rows: {
 
+                    kya: {
+                        title: "Kya Row",
+                        characters: [
+                            ["キャ", "kya"], ["キュ", "kyu"], ["キョ", "kyo"]
+                        ]
+                    },
 
-            // VOICED SOUNDS: B ROW
+                    sha: {
+                        title: "Sha Row",
+                        characters: [
+                            ["シャ", "sha"], ["シュ", "shu"], ["ショ", "sho"]
+                        ]
+                    },
 
-            { katakana: "バ", romaji: "ba", type: "voiced" },
-            { katakana: "ビ", romaji: "bi", type: "voiced" },
-            { katakana: "ブ", romaji: "bu", type: "voiced" },
-            { katakana: "ベ", romaji: "be", type: "voiced" },
-            { katakana: "ボ", romaji: "bo", type: "voiced" },
+                    cha: {
+                        title: "Cha Row",
+                        characters: [
+                            ["チャ", "cha"], ["チュ", "chu"], ["チョ", "cho"]
+                        ]
+                    },
 
+                    nya: {
+                        title: "Nya Row",
+                        characters: [
+                            ["ニャ", "nya"], ["ニュ", "nyu"], ["ニョ", "nyo"]
+                        ]
+                    },
 
-            // HANDAKUTEN: P ROW
+                    hya: {
+                        title: "Hya Row",
+                        characters: [
+                            ["ヒャ", "hya"], ["ヒュ", "hyu"], ["ヒョ", "hyo"]
+                        ]
+                    },
 
-            { katakana: "パ", romaji: "pa", type: "voiced" },
-            { katakana: "ピ", romaji: "pi", type: "voiced" },
-            { katakana: "プ", romaji: "pu", type: "voiced" },
-            { katakana: "ペ", romaji: "pe", type: "voiced" },
-            { katakana: "ポ", romaji: "po", type: "voiced" },
+                    mya: {
+                        title: "Mya Row",
+                        characters: [
+                            ["ミャ", "mya"], ["ミュ", "myu"], ["ミョ", "myo"]
+                        ]
+                    },
 
+                    rya: {
+                        title: "Rya Row",
+                        characters: [
+                            ["リャ", "rya"], ["リュ", "ryu"], ["リョ", "ryo"]
+                        ]
+                    },
 
-            // BLENDED SOUNDS: K ROW
+                    gya: {
+                        title: "Gya Row",
+                        characters: [
+                            ["ギャ", "gya"], ["ギュ", "gyu"], ["ギョ", "gyo"]
+                        ]
+                    },
 
-            { katakana: "キャ", romaji: "kya", type: "blended" },
-            { katakana: "キュ", romaji: "kyu", type: "blended" },
-            { katakana: "キョ", romaji: "kyo", type: "blended" },
+                    ja: {
+                        title: "Ja Row",
+                        characters: [
+                            ["ジャ", "ja"], ["ジュ", "ju"], ["ジョ", "jo"]
+                        ]
+                    },
 
+                    bya: {
+                        title: "Bya Row",
+                        characters: [
+                            ["ビャ", "bya"], ["ビュ", "byu"], ["ビョ", "byo"]
+                        ]
+                    },
 
-            // BLENDED SOUNDS: SH ROW
+                    pya: {
+                        title: "Pya Row",
+                        characters: [
+                            ["ピャ", "pya"], ["ピュ", "pyu"], ["ピョ", "pyo"]
+                        ]
+                    }
 
-            { katakana: "シャ", romaji: "sha", type: "blended" },
-            { katakana: "シュ", romaji: "shu", type: "blended" },
-            { katakana: "ショ", romaji: "sho", type: "blended" },
+                }
+            }
 
+        };
 
-            // BLENDED SOUNDS: CH ROW
-
-            { katakana: "チャ", romaji: "cha", type: "blended" },
-            { katakana: "チュ", romaji: "chu", type: "blended" },
-            { katakana: "チョ", romaji: "cho", type: "blended" },
-
-
-            // BLENDED SOUNDS: N ROW
-
-            { katakana: "ニャ", romaji: "nya", type: "blended" },
-            { katakana: "ニュ", romaji: "nyu", type: "blended" },
-            { katakana: "ニョ", romaji: "nyo", type: "blended" },
-
-
-            // BLENDED SOUNDS: H ROW
-
-            { katakana: "ヒャ", romaji: "hya", type: "blended" },
-            { katakana: "ヒュ", romaji: "hyu", type: "blended" },
-            { katakana: "ヒョ", romaji: "hyo", type: "blended" },
-
-
-            // BLENDED SOUNDS: M ROW
-
-            { katakana: "ミャ", romaji: "mya", type: "blended" },
-            { katakana: "ミュ", romaji: "myu", type: "blended" },
-            { katakana: "ミョ", romaji: "myo", type: "blended" },
-
-
-            // BLENDED SOUNDS: R ROW
-
-            { katakana: "リャ", romaji: "rya", type: "blended" },
-            { katakana: "リュ", romaji: "ryu", type: "blended" },
-            { katakana: "リョ", romaji: "ryo", type: "blended" },
-
-
-            // BLENDED SOUNDS: G ROW
-
-            { katakana: "ギャ", romaji: "gya", type: "blended" },
-            { katakana: "ギュ", romaji: "gyu", type: "blended" },
-            { katakana: "ギョ", romaji: "gyo", type: "blended" },
-
-
-            // BLENDED SOUNDS: J ROW
-
-            { katakana: "ジャ", romaji: "ja", type: "blended" },
-            { katakana: "ジュ", romaji: "ju", type: "blended" },
-            { katakana: "ジョ", romaji: "jo", type: "blended" },
-
-
-            // BLENDED SOUNDS: B ROW
-
-            { katakana: "ビャ", romaji: "bya", type: "blended" },
-            { katakana: "ビュ", romaji: "byu", type: "blended" },
-            { katakana: "ビョ", romaji: "byo", type: "blended" },
-
-
-            // BLENDED SOUNDS: P ROW
-
-            { katakana: "ピャ", romaji: "pya", type: "blended" },
-            { katakana: "ピュ", romaji: "pyu", type: "blended" },
-            { katakana: "ピョ", romaji: "pyo", type: "blended" }
-
-        ];
-
-        let cards = [];
-        let currentIndex = 0;
-        let isFlipped = false;
 
         // PAGE ELEMENTS
 
@@ -796,41 +1031,338 @@
         const includeVoiced = document.getElementById("includeVoiced");
         const includeBlended = document.getElementById("includeBlended");
 
-        // FILTER FLASHCARDS
+        const advancedPanel = document.getElementById("advancedPanel");
+        const advancedToggle = document.getElementById("advancedToggle");
+        const advancedArrow = document.getElementById("advancedArrow");
+        const advancedCategories = document.getElementById("advancedCategories");
 
-        function getSelectedCards() {
+        const emptyMessage = document.getElementById("emptyMessage");
 
-            return originalCards.filter(card => {
 
-                if (card.type === "voiced" && !includeVoiced.checked) {
-                    return false;
+        // FLASHCARD VARIABLES
+
+        let cards = [];
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        let advancedSelections = {};
+
+
+        // STORAGE
+
+        const STORAGE_KEY = "biteSizeJapanKatakanaFlashcardAdvancedSettings";
+
+
+        function loadAdvancedSettings() {
+
+            try {
+
+                const savedSettings = localStorage.getItem(STORAGE_KEY);
+
+                if (savedSettings) {
+                    advancedSelections = JSON.parse(savedSettings);
                 }
 
-                if (card.type === "blended" && !includeBlended.checked) {
-                    return false;
-                }
+            } catch (error) {
 
-                return true;
+                advancedSelections = {};
+
+            }
+
+            Object.keys(katakanaGroups).forEach(groupKey => {
+
+                Object.keys(katakanaGroups[groupKey].rows).forEach(rowKey => {
+
+                    const selectionKey = `${groupKey}-${rowKey}`;
+
+                    if (typeof advancedSelections[selectionKey] !== "boolean") {
+                        advancedSelections[selectionKey] = true;
+                    }
+
+                });
+
+            });
+
+            saveAdvancedSettings();
+
+        }
+
+
+        function saveAdvancedSettings() {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(advancedSelections)
+            );
+
+        }
+
+
+        // BUILD ADVANCED SETTINGS
+
+        function buildAdvancedSettings() {
+
+            advancedCategories.innerHTML = "";
+
+            Object.keys(katakanaGroups).forEach(groupKey => {
+
+                const group = katakanaGroups[groupKey];
+
+                const category = document.createElement("div");
+                category.className = "advanced-category";
+
+                const heading = document.createElement("h4");
+                heading.textContent = group.title;
+
+                category.appendChild(heading);
+
+                const rowGrid = document.createElement("div");
+                rowGrid.className = "row-grid";
+
+                Object.keys(group.rows).forEach(rowKey => {
+
+                    const row = group.rows[rowKey];
+                    const selectionKey = `${groupKey}-${rowKey}`;
+
+                    const label = document.createElement("label");
+                    label.className = "row-option";
+
+                    const checkbox = document.createElement("input");
+
+                    checkbox.type = "checkbox";
+                    checkbox.id = selectionKey;
+                    checkbox.checked = advancedSelections[selectionKey];
+
+                    checkbox.addEventListener("change", () => {
+
+                        advancedSelections[selectionKey] = checkbox.checked;
+
+                        saveAdvancedSettings();
+                        updateDeck();
+
+                    });
+
+                    const span = document.createElement("span");
+
+                    const characters = row.characters
+                        .map(character => character[0])
+                        .join(" ");
+
+                    span.textContent = `${row.title} — ${characters}`;
+
+                    label.appendChild(checkbox);
+                    label.appendChild(span);
+
+                    rowGrid.appendChild(label);
+
+                });
+
+                category.appendChild(rowGrid);
+                advancedCategories.appendChild(category);
 
             });
 
         }
+
+
+        // UPDATE ROW AVAILABILITY
+
+        function updateAdvancedAvailability() {
+
+            document.querySelectorAll(".advanced-category").forEach(category => {
+
+                const heading = category.querySelector("h4");
+                const categoryName = heading.textContent;
+
+                let isAvailable = true;
+
+                if (categoryName === "Voiced Katakana") {
+                    isAvailable = includeVoiced.checked;
+                }
+
+                if (categoryName === "Blended Katakana") {
+                    isAvailable = includeBlended.checked;
+                }
+
+                category.querySelectorAll(".row-option").forEach(label => {
+
+                    const checkbox = label.querySelector("input");
+
+                    checkbox.disabled = !isAvailable;
+
+                    label.classList.toggle("disabled", !isAvailable);
+
+                });
+
+            });
+
+        }
+
+
+        // ADVANCED SETTINGS TOGGLE
+
+        function toggleAdvanced() {
+
+            const isOpen = advancedPanel.classList.toggle("open");
+
+            advancedArrow.textContent = isOpen ? "▲" : "▼";
+
+            advancedToggle.setAttribute(
+                "aria-expanded",
+                isOpen.toString()
+            );
+
+        }
+
+
+        // SELECT ALL
+
+        function selectAllRows() {
+
+            Object.keys(katakanaGroups).forEach(groupKey => {
+
+                if (groupKey === "voiced" && !includeVoiced.checked) {
+                    return;
+                }
+
+                if (groupKey === "blended" && !includeBlended.checked) {
+                    return;
+                }
+
+                Object.keys(katakanaGroups[groupKey].rows).forEach(rowKey => {
+
+                    const selectionKey = `${groupKey}-${rowKey}`;
+
+                    advancedSelections[selectionKey] = true;
+
+                });
+
+            });
+
+            saveAdvancedSettings();
+            buildAdvancedSettings();
+            updateAdvancedAvailability();
+            updateDeck();
+
+        }
+
+
+        // DESELECT ALL
+
+        function deselectAllRows() {
+
+            Object.keys(katakanaGroups).forEach(groupKey => {
+
+                if (groupKey === "voiced" && !includeVoiced.checked) {
+                    return;
+                }
+
+                if (groupKey === "blended" && !includeBlended.checked) {
+                    return;
+                }
+
+                Object.keys(katakanaGroups[groupKey].rows).forEach(rowKey => {
+
+                    const selectionKey = `${groupKey}-${rowKey}`;
+
+                    advancedSelections[selectionKey] = false;
+
+                });
+
+            });
+
+            saveAdvancedSettings();
+            buildAdvancedSettings();
+            updateAdvancedAvailability();
+            updateDeck();
+
+        }
+
+
+        // GET SELECTED FLASHCARDS
+
+        function getSelectedCards() {
+
+            const selectedCards = [];
+
+            Object.keys(katakanaGroups).forEach(groupKey => {
+
+                if (groupKey === "voiced" && !includeVoiced.checked) {
+                    return;
+                }
+
+                if (groupKey === "blended" && !includeBlended.checked) {
+                    return;
+                }
+
+                const group = katakanaGroups[groupKey];
+
+                Object.keys(group.rows).forEach(rowKey => {
+
+                    const selectionKey = `${groupKey}-${rowKey}`;
+
+                    if (!advancedSelections[selectionKey]) {
+                        return;
+                    }
+
+                    group.rows[rowKey].characters.forEach(character => {
+
+                        selectedCards.push({
+                            katakana: character[0],
+                            romaji: character[1],
+                            type: groupKey,
+                            row: rowKey
+                        });
+
+                    });
+
+                });
+
+            });
+
+            return selectedCards;
+
+        }
+
 
         // UPDATE DECK
 
         function updateDeck() {
 
             cards = getSelectedCards();
+
             currentIndex = 0;
 
             resetCardToFront();
+
             updateCard();
 
         }
 
+
         // DISPLAY CURRENT CARD
 
         function updateCard() {
+
+            if (cards.length === 0) {
+
+                emptyMessage.hidden = false;
+
+                flashcard.style.display = "none";
+                document.querySelector(".navigation").style.display = "none";
+                document.querySelector(".action-buttons").style.display = "none";
+
+                progress.textContent = "0 / 0";
+
+                return;
+
+            }
+
+            emptyMessage.hidden = true;
+
+            flashcard.style.display = "block";
+            document.querySelector(".navigation").style.display = "flex";
+            document.querySelector(".action-buttons").style.display = "flex";
 
             const card = cards[currentIndex];
 
@@ -848,6 +1380,7 @@
 
         }
 
+
         // RESET CARD TO FRONT WITHOUT ANIMATION
 
         function resetCardToFront() {
@@ -863,9 +1396,14 @@
 
         }
 
+
         // FLIP CARD
 
         function flipCard() {
+
+            if (cards.length === 0) {
+                return;
+            }
 
             isFlipped = !isFlipped;
 
@@ -873,9 +1411,14 @@
 
         }
 
+
         // NEXT AND PREVIOUS
 
         function changeCard(direction) {
+
+            if (cards.length === 0) {
+                return;
+            }
 
             currentIndex =
                 (currentIndex + direction + cards.length) % cards.length;
@@ -885,9 +1428,14 @@
 
         }
 
+
         // SHUFFLE
 
         function shuffleCards() {
+
+            if (cards.length === 0) {
+                return;
+            }
 
             for (let i = cards.length - 1; i > 0; i--) {
 
@@ -904,17 +1452,20 @@
 
         }
 
+
         // RESTART
 
         function restartCards() {
 
             cards = getSelectedCards();
+
             currentIndex = 0;
 
             resetCardToFront();
             updateCard();
 
         }
+
 
         // UPDATE LANGUAGE DROPDOWNS
 
@@ -924,6 +1475,7 @@
             updateCard();
 
         }
+
 
         // CONNECT BUTTONS AND DROPDOWNS
 
@@ -944,10 +1496,36 @@
         frontLanguage.addEventListener("change", updateLanguages);
         backLanguage.addEventListener("change", updateLanguages);
 
-        includeVoiced.addEventListener("change", updateDeck);
-        includeBlended.addEventListener("change", updateDeck);
+        includeVoiced.addEventListener("change", () => {
+
+            updateAdvancedAvailability();
+            updateDeck();
+
+        });
+
+        includeBlended.addEventListener("change", () => {
+
+            updateAdvancedAvailability();
+            updateDeck();
+
+        });
+
+        advancedToggle.addEventListener("click", toggleAdvanced);
+
+        document.getElementById("selectAllButton")
+            .addEventListener("click", selectAllRows);
+
+        document.getElementById("deselectAllButton")
+            .addEventListener("click", deselectAllRows);
+
 
         // INITIALIZE PAGE
+
+        loadAdvancedSettings();
+
+        buildAdvancedSettings();
+
+        updateAdvancedAvailability();
 
         updateDeck();
 
