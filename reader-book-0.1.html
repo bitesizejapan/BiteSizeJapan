@@ -115,6 +115,39 @@
         }
 
 
+        /* READING SETTINGS */
+
+        #reading-settings {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .reader-setting {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .reader-setting select {
+            padding: 9px 12px;
+            border: 1px solid #e8b4c9;
+            border-radius: 8px;
+            background: white;
+            color: #555;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+
         /* FULLSCREEN BUTTON */
 
         #fullscreen-button {
@@ -133,32 +166,6 @@
 
         #fullscreen-button:hover {
             background-color: #e58bb5;
-        }
-
-
-        /* READING LAYOUT SELECTOR */
-
-        #layout-controls {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 10px;
-            margin: 0;
-            font-size: 15px;
-            font-weight: 700;
-            color: #555;
-        }
-
-        #reading-layout {
-            padding: 9px 12px;
-            border: 1px solid #e8b4c9;
-            border-radius: 8px;
-            background: white;
-            color: #555;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
         }
 
 
@@ -310,13 +317,28 @@
 
             #reader-controls {
                 width: 95%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            #reading-settings {
+                width: 100%;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .reader-setting {
+                flex-direction: column;
+                gap: 5px;
+                font-size: 13px;
+            }
+
+            .reader-setting select {
+                max-width: 165px;
+                font-size: 13px;
             }
 
             #fullscreen-button {
-                display: none;
-            }
-
-            #layout-controls {
                 display: none;
             }
 
@@ -417,13 +439,30 @@
                 Reading Progress
             </a>
 
-            <div id="layout-controls">
-                <label for="reading-layout">Reading layout:</label>
+            <div id="reading-settings">
 
-                <select id="reading-layout">
-                    <option value="single">Single Page</option>
-                    <option value="double" selected>Double Page</option>
-                </select>
+                <div class="reader-setting">
+
+                    <label for="language-mode">Language:</label>
+
+                    <select id="language-mode">
+                        <option value="both">Japanese + English</option>
+                        <option value="japanese">Japanese Only</option>
+                    </select>
+
+                </div>
+
+                <div class="reader-setting" id="layout-controls">
+
+                    <label for="reading-layout">Reading layout:</label>
+
+                    <select id="reading-layout">
+                        <option value="single">Single Page</option>
+                        <option value="double" selected>Double Page</option>
+                    </select>
+
+                </div>
+
             </div>
 
             <button id="fullscreen-button">⛶ Fullscreen</button>
@@ -483,39 +522,83 @@
 
     <script>
 
-        // LOCATION OF OUR PDF
+        // ========================================
+        // BOOK SETTINGS
+        // ========================================
 
         const pdfUrl = "books/level-0/Level%200%20-%20Book%201.pdf";
+
+        const bookId = "book-0-1";
+
+        // Original PDF page numbers containing English translations.
+        // These pages are hidden in Japanese Only mode.
+
+        const englishPages = [
+            4, 6, 8, 10, 12, 14, 16,
+            18, 20, 22, 24, 26
+        ];
 
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 
+        // ========================================
         // LOAD THE PDF
+        // ========================================
 
         pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
             console.log("PDF loaded successfully!");
             console.log("Total pages:", pdf.numPages);
 
-            let flipbookContainer = document.getElementById("flipbook");
+            const flipbookContainer = document.getElementById("flipbook");
 
-            const bookPages = [];
+            const pageCounter = document.getElementById("page-counter");
+
+            const layoutSelector = document.getElementById("reading-layout");
+
+            const languageSelector = document.getElementById("language-mode");
+
+            const mobileLayout = window.matchMedia("(max-width: 600px)");
+
+            let pageFlip = null;
+
+            let currentPageIndex = 0;
+
+            let rebuildRequest = 0;
+
+            // Store rendered pages using their ORIGINAL PDF page numbers.
+
+            const originalBookPages = [];
+
+            // This array contains the original PDF page numbers
+            // currently being displayed by the reader.
+
+            let visiblePageNumbers = [];
+
+
+            // ========================================
+            // RENDER ALL PDF PAGES
+            // ========================================
 
             for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 
                 const page = await pdf.getPage(pageNumber);
 
                 const pageElement = document.createElement("div");
+
                 pageElement.className = "page";
 
                 const canvas = document.createElement("canvas");
+
                 const context = canvas.getContext("2d");
 
                 const scale = 2;
+
                 const viewport = page.getViewport({ scale: scale });
 
                 canvas.width = viewport.width;
+
                 canvas.height = viewport.height;
 
                 await page.render({
@@ -524,21 +607,15 @@
                 }).promise;
 
                 pageElement.appendChild(canvas);
-                bookPages.push(pageElement);
+
+                originalBookPages[pageNumber] = pageElement;
 
             }
 
 
-            // CREATE AND CONFIGURE THE FLIPBOOK
-
-            const pageCounter = document.getElementById("page-counter");
-            const layoutSelector = document.getElementById("reading-layout");
-            const mobileLayout = window.matchMedia("(max-width: 600px)");
-
-            let pageFlip = null;
-            let currentPageIndex = 0;
-            let rebuildRequest = 0;
-
+            // ========================================
+            // GET READING LAYOUT
+            // ========================================
 
             function getReadingLayout() {
 
@@ -551,107 +628,206 @@
             }
 
 
+            // ========================================
+            // GET VISIBLE PDF PAGES
+            // ========================================
+
+            function getVisiblePageNumbers() {
+
+                const japaneseOnly = languageSelector.value === "japanese";
+
+                const pages = [];
+
+                for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+
+                    if (
+                        japaneseOnly &&
+                        englishPages.includes(pageNumber)
+                    ) {
+                        continue;
+                    }
+
+                    pages.push(pageNumber);
+
+                }
+
+                return pages;
+
+            }
+
+
+            // ========================================
+            // FIND THE CLOSEST VISIBLE PAGE
+            // ========================================
+
+            function findVisiblePageIndex(originalPageNumber) {
+
+                let closestIndex = 0;
+
+                for (let i = 0; i < visiblePageNumbers.length; i++) {
+
+                    if (visiblePageNumbers[i] <= originalPageNumber) {
+                        closestIndex = i;
+                    } else {
+                        break;
+                    }
+
+                }
+
+                return closestIndex;
+
+            }
+
+
+            // ========================================
+            // UPDATE PAGE COUNTER AND PROGRESS
+            // ========================================
+
             function updatePageCounter(pageIndex) {
 
                 const layout = getReadingLayout();
-                const firstPage = pageIndex + 1;
 
-                let lastPage = firstPage;
+                const firstIndex = Math.max(
+                    0,
+                    Math.min(pageIndex, visiblePageNumbers.length - 1)
+                );
+
+                const firstOriginalPage = visiblePageNumbers[firstIndex];
+
+                let lastIndex = firstIndex;
 
                 if (layout === "double") {
+                    lastIndex = Math.min(
+                        firstIndex + 1,
+                        visiblePageNumbers.length - 1
+                    );
+                }
 
-                    lastPage = Math.min(firstPage + 1, pdf.numPages);
+                const lastOriginalPage = visiblePageNumbers[lastIndex];
 
-                    pageCounter.textContent = firstPage === lastPage
-                        ? "Page " + firstPage + " of " + pdf.numPages
-                        : "Pages " + firstPage + "–" + lastPage + " of " + pdf.numPages;
+                if (firstIndex === lastIndex) {
+
+                    pageCounter.textContent =
+                        "Page " + firstOriginalPage + " of " + pdf.numPages;
 
                 } else {
 
                     pageCounter.textContent =
-                        "Page " + firstPage + " of " + pdf.numPages;
+                        "Pages " + firstOriginalPage + "–" +
+                        lastOriginalPage + " of " + pdf.numPages;
 
                 }
 
 
-               // Save reading progress
-                const lastVisiblePage = layout === "double"
-                    ? Math.min(firstPage + 1, pdf.numPages)
-                    : firstPage;
-                
+                // Save progress using ORIGINAL PDF page numbers.
+
                 ReadingTracker.updateProgress(
-                    "book-0-2",
-                    lastVisiblePage,
+                    bookId,
+                    lastOriginalPage,
                     pdf.numPages
                 );
 
             }
 
 
-            function createFlipbook(startPage = 0) {
+            // ========================================
+            // CREATE FLIPBOOK
+            // ========================================
+
+            function createFlipbook(startOriginalPage = 1) {
 
                 const layout = getReadingLayout();
+
                 const isSinglePage = layout === "single";
 
-                const pageToRestore = Math.max(
-                    0,
-                    Math.min(startPage, pdf.numPages - 1)
-                );
+                // Rebuild the list of pages based on language selection.
 
+                visiblePageNumbers = getVisiblePageNumbers();
+
+                // Find the equivalent page in the filtered book.
+
+                const pageToRestore = findVisiblePageIndex(startOriginalPage);
+
+                currentPageIndex = pageToRestore;
+
+
+                // Destroy the old flipbook when rebuilding.
 
                 if (pageFlip) {
 
                     pageFlip.destroy();
+
                     pageFlip = null;
+
                     window.pageFlipInstance = null;
 
                     const readerStage = document.getElementById("reader-stage");
+
                     const pageControls = document.getElementById("page-controls");
 
-                    flipbookContainer = document.createElement("div");
-                    flipbookContainer.id = "flipbook";
+                    const newFlipbook = document.createElement("div");
 
-                    readerStage.insertBefore(flipbookContainer, pageControls);
+                    newFlipbook.id = "flipbook";
+
+                    readerStage.insertBefore(newFlipbook, pageControls);
 
                 }
 
 
+                const flipbookContainer = document.getElementById("flipbook");
+
                 flipbookContainer.style.width = "90%";
+
                 flipbookContainer.style.height = "560px";
+
                 flipbookContainer.style.maxWidth = "1100px";
+
                 flipbookContainer.style.margin = "20px auto 25px";
 
 
                 const thisRebuild = ++rebuildRequest;
 
+
                 requestAnimationFrame(function() {
 
                     if (thisRebuild !== rebuildRequest) return;
 
+
                     pageFlip = new St.PageFlip(flipbookContainer, {
 
                         width: 400,
+
                         height: 518,
+
                         size: "stretch",
 
                         minWidth: isSinglePage ? 700 : 300,
+
                         maxWidth: 800,
 
                         minHeight: 363,
+
                         maxHeight: 1036,
 
                         showCover: false,
+
                         usePortrait: true,
+
                         mobileScrollSupport: false
 
                     });
 
 
-                    const pagesForFlipbook = bookPages.map(function(page) {
+                    // Create the pages using the selected language mode.
 
-                        const clonedPage = page.cloneNode(true);
+                    const pagesForFlipbook = visiblePageNumbers.map(function(originalPageNumber) {
 
-                        const originalCanvas = page.querySelector("canvas");
+                        const originalPage = originalBookPages[originalPageNumber];
+
+                        const clonedPage = originalPage.cloneNode(true);
+
+                        const originalCanvas = originalPage.querySelector("canvas");
+
                         const clonedCanvas = clonedPage.querySelector("canvas");
 
                         if (originalCanvas && clonedCanvas) {
@@ -672,6 +848,8 @@
                     window.pageFlipInstance = pageFlip;
 
 
+                    // PAGE TURN EVENT
+
                     pageFlip.on("flip", function(event) {
 
                         currentPageIndex = event.data;
@@ -680,6 +858,8 @@
 
                     });
 
+
+                    // RESTORE PAGE
 
                     pageFlip.turnToPage(pageToRestore);
 
@@ -692,30 +872,55 @@
             }
 
 
+            // ========================================
             // INITIAL FLIPBOOK
+            // ========================================
 
-            createFlipbook(0);
+            createFlipbook(1);
 
 
-            // CHANGE LAYOUT
+            // ========================================
+            // CHANGE READING LAYOUT
+            // ========================================
 
             layoutSelector.addEventListener("change", function() {
 
-                createFlipbook(currentPageIndex);
+                const originalPage = visiblePageNumbers[currentPageIndex] || 1;
+
+                createFlipbook(originalPage);
 
             });
 
 
-            // RESPOND TO MOBILE/DESKTOP RESIZING
+            // ========================================
+            // CHANGE LANGUAGE MODE
+            // ========================================
+
+            languageSelector.addEventListener("change", function() {
+
+                const originalPage = visiblePageNumbers[currentPageIndex] || 1;
+
+                createFlipbook(originalPage);
+
+            });
+
+
+            // ========================================
+            // RESPOND TO SCREEN RESIZING
+            // ========================================
 
             mobileLayout.addEventListener("change", function() {
 
-                createFlipbook(currentPageIndex);
+                const originalPage = visiblePageNumbers[currentPageIndex] || 1;
+
+                createFlipbook(originalPage);
 
             });
 
 
+            // ========================================
             // PAGE NAVIGATION BUTTONS
+            // ========================================
 
             document.getElementById("previous-button").onclick = function() {
 
@@ -735,7 +940,9 @@
             };
 
 
+            // ========================================
             // LOADING MESSAGE
+            // ========================================
 
             document.getElementById("loading-message").textContent =
                 "Your book is ready!";
@@ -752,7 +959,9 @@
         });
 
 
+        // ========================================
         // FULLSCREEN BUTTON
+        // ========================================
 
         const fullscreenButton = document.getElementById("fullscreen-button");
 
@@ -773,11 +982,14 @@
         });
 
 
+        // ========================================
         // FULLSCREEN BOOK SIZING
+        // ========================================
 
         function updateFullscreenBookLayout() {
 
             const flipbook = document.getElementById("flipbook");
+
             const pageFlip = window.pageFlipInstance;
 
             if (!flipbook || !pageFlip) return;
@@ -794,7 +1006,9 @@
                     document.getElementById("reading-layout").value === "single";
 
                 settings.minWidth = single ? 700 : 300;
+
                 settings.maxWidth = 800;
+
                 settings.maxHeight = 1036;
 
                 const wrapper = flipbook.querySelector(".stf__wrapper");
@@ -802,6 +1016,7 @@
                 if (wrapper) {
 
                     wrapper.style.width = "";
+
                     wrapper.style.paddingBottom = "";
 
                 }
@@ -821,6 +1036,7 @@
             const isSinglePage = isMobile || selectedLayout === "single";
 
             const availableWidth = Math.max(280, window.innerWidth - 48);
+
             const availableHeight = Math.max(363, window.innerHeight - 48);
 
             const pageAspect = 400 / 518;
@@ -850,6 +1066,7 @@
                 : 300;
 
             settings.maxWidth = fittedPageWidth;
+
             settings.maxHeight = fittedPageHeight;
 
 
@@ -876,7 +1093,9 @@
         }
 
 
+        // ========================================
         // FULLSCREEN CHANGE EVENT
+        // ========================================
 
         document.addEventListener("fullscreenchange", function() {
 
