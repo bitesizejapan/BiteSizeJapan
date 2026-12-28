@@ -24,9 +24,7 @@
             box-sizing: border-box;
         }
 
-        /* ========================================
-           GENERAL PAGE STYLING
-        ======================================== */
+        /* GENERAL PAGE STYLING */
 
         body {
             margin: 0;
@@ -37,9 +35,7 @@
         }
 
 
-        /* ========================================
-           HEADER & NAVIGATION
-        ======================================== */
+        /* HEADER & NAVIGATION */
 
         header {
             background-color: white;
@@ -68,9 +64,7 @@
         }
 
 
-        /* ========================================
-           READER AREA
-        ======================================== */
+        /* READER AREA */
 
         #reader-stage {
             max-width: 1240px;
@@ -90,9 +84,7 @@
         }
 
 
-        /* ========================================
-           READER CONTROLS
-        ======================================== */
+        /* READER CONTROLS */
 
         #reader-controls {
             width: 90%;
@@ -124,9 +116,7 @@
         }
 
 
-        /* ========================================
-           READING SETTINGS
-        ======================================== */
+        /* READING SETTINGS */
 
         #reader-settings {
             display: flex;
@@ -161,9 +151,7 @@
         }
 
 
-        /* ========================================
-           FULLSCREEN BUTTON
-        ======================================== */
+        /* FULLSCREEN BUTTON */
 
         #fullscreen-button {
             background-color: #f3a6c8;
@@ -184,9 +172,7 @@
         }
 
 
-        /* ========================================
-           FLIPBOOK
-        ======================================== */
+        /* FLIPBOOK */
 
         #flipbook {
             margin: 20px auto 25px;
@@ -210,9 +196,7 @@
         }
 
 
-        /* ========================================
-           PAGE NAVIGATION
-        ======================================== */
+        /* PAGE NAVIGATION */
 
         #page-controls {
             display: flex;
@@ -251,9 +235,7 @@
         }
 
 
-        /* ========================================
-           WEBSITE FOOTER
-        ======================================== */
+        /* FOOTER */
 
         .site-footer {
             background-color: white;
@@ -308,9 +290,7 @@
         }
 
 
-        /* ========================================
-           MOBILE LAYOUT
-        ======================================== */
+        /* MOBILE LAYOUT */
 
         @media (max-width: 600px) {
 
@@ -392,9 +372,7 @@
         }
 
 
-        /* ========================================
-           FULLSCREEN BOOK LAYOUT
-        ======================================== */
+        /* FULLSCREEN BOOK LAYOUT */
 
         #flipbook:fullscreen {
             background-color: #f8f7fb;
@@ -431,9 +409,7 @@
 
 <body>
 
-    <!-- ========================================
-         WEBSITE HEADER
-    ======================================== -->
+    <!-- HEADER -->
 
     <header>
 
@@ -451,9 +427,7 @@
     </header>
 
 
-    <!-- ========================================
-         READER AREA
-    ======================================== -->
+    <!-- READER -->
 
     <main id="reader-stage">
 
@@ -469,8 +443,6 @@
 
             <div id="reader-settings">
 
-                <!-- LANGUAGE SELECTOR -->
-
                 <div class="reader-setting">
 
                     <label for="language-mode">Language:</label>
@@ -481,9 +453,6 @@
                     </select>
 
                 </div>
-
-
-                <!-- READING LAYOUT -->
 
                 <div class="reader-setting" id="layout-controls">
 
@@ -517,9 +486,7 @@
     </main>
 
 
-    <!-- ========================================
-         WEBSITE FOOTER
-    ======================================== -->
+    <!-- FOOTER -->
 
     <footer class="site-footer">
 
@@ -547,14 +514,14 @@
     </footer>
 
 
-    <!-- ========================================
-         PDF.JS LIBRARY
-    ======================================== -->
+    <!-- PDF.JS -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
-    <!-- Reading Tracker -->
+    <!-- READING TRACKER -->
+
     <script src="js/reading-tracker.js"></script>
+
 
     <script>
 
@@ -566,8 +533,7 @@
 
         const bookId = "book-0-2";
 
-        // Original PDF page numbers containing English translations.
-        // These are skipped in Japanese Only mode.
+        // English translation pages in the original PDF
 
         const englishPages = [
             4, 6, 8, 10, 12, 14, 16, 18, 20
@@ -578,7 +544,7 @@
 
 
         // ========================================
-        // LOAD THE PDF
+        // LOAD PDF
         // ========================================
 
         pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
@@ -586,13 +552,17 @@
             console.log("PDF loaded successfully!");
             console.log("Total pages:", pdf.numPages);
 
-            const pageCounter = document.getElementById("page-counter");
+            const pageCounter =
+                document.getElementById("page-counter");
 
-            const layoutSelector = document.getElementById("reading-layout");
+            const layoutSelector =
+                document.getElementById("reading-layout");
 
-            const languageSelector = document.getElementById("language-mode");
+            const languageSelector =
+                document.getElementById("language-mode");
 
-            const mobileLayout = window.matchMedia("(max-width: 600px)");
+            const mobileLayout =
+                window.matchMedia("(max-width: 600px)");
 
             let pageFlip = null;
 
@@ -600,18 +570,13 @@
 
             let rebuildRequest = 0;
 
-            // Store the original PDF pages by their actual page numbers.
-
             const originalBookPages = [];
-
-
-            // The page numbers currently displayed in the flipbook.
 
             let visiblePageNumbers = [];
 
 
             // ========================================
-            // RENDER ALL PDF PAGES
+            // RENDER PDF PAGES
             // ========================================
 
             for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
@@ -626,9 +591,7 @@
 
                 const context = canvas.getContext("2d");
 
-                const scale = 2;
-
-                const viewport = page.getViewport({ scale: scale });
+                const viewport = page.getViewport({ scale: 2 });
 
                 canvas.width = viewport.width;
 
@@ -662,12 +625,13 @@
 
 
             // ========================================
-            // GET VISIBLE PDF PAGE NUMBERS
+            // GET VISIBLE PAGES
             // ========================================
 
             function getVisiblePageNumbers() {
 
-                const japaneseOnly = languageSelector.value === "japanese";
+                const japaneseOnly =
+                    languageSelector.value === "japanese";
 
                 const pages = [];
 
@@ -690,7 +654,7 @@
 
 
             // ========================================
-            // FIND THE FILTERED INDEX OF A PDF PAGE
+            // FIND VISIBLE PAGE INDEX
             // ========================================
 
             function findVisiblePageIndex(originalPageNumber) {
@@ -717,7 +681,7 @@
 
 
             // ========================================
-            // UPDATE PAGE COUNTER AND READING PROGRESS
+            // UPDATE PAGE COUNTER
             // ========================================
 
             function updatePageCounter(pageIndex) {
@@ -731,7 +695,8 @@
                     Math.min(pageIndex, visiblePageNumbers.length - 1)
                 );
 
-                const firstOriginalPage = visiblePageNumbers[firstIndex];
+                const firstOriginalPage =
+                    visiblePageNumbers[firstIndex];
 
                 let lastIndex = firstIndex;
 
@@ -744,32 +709,36 @@
 
                 }
 
-                const lastOriginalPage = visiblePageNumbers[lastIndex];
+                const lastOriginalPage =
+                    visiblePageNumbers[lastIndex];
 
 
-                // Display the ORIGINAL PDF page numbers.
+                // DISPLAY ORIGINAL PDF PAGE NUMBERS
 
                 if (firstIndex === lastIndex) {
 
                     pageCounter.textContent =
-                        "Page " + firstOriginalPage + " of " + pdf.numPages;
+                        "Page " + firstOriginalPage +
+                        " of " + pdf.numPages;
 
                 } else if (lastOriginalPage === firstOriginalPage + 1) {
 
                     pageCounter.textContent =
-                        "Pages " + firstOriginalPage + "–" +
-                        lastOriginalPage + " of " + pdf.numPages;
+                        "Pages " + firstOriginalPage +
+                        "–" + lastOriginalPage +
+                        " of " + pdf.numPages;
 
                 } else {
 
                     pageCounter.textContent =
-                        "Pages " + firstOriginalPage + " & " +
-                        lastOriginalPage + " of " + pdf.numPages;
+                        "Pages " + firstOriginalPage +
+                        " & " + lastOriginalPage +
+                        " of " + pdf.numPages;
 
                 }
 
 
-                // Save progress using the original PDF page numbers.
+                // SAVE ORIGINAL PDF PAGE NUMBER
 
                 ReadingTracker.updateProgress(
                     bookId,
@@ -790,13 +759,11 @@
 
                 const isSinglePage = layout === "single";
 
-
-                // Update the list of visible pages.
+                // Update visible pages
 
                 visiblePageNumbers = getVisiblePageNumbers();
 
-
-                // Find the equivalent page in the filtered book.
+                // Find equivalent page in filtered book
 
                 const pageToRestore =
                     findVisiblePageIndex(startOriginalPage);
@@ -804,7 +771,7 @@
                 currentPageIndex = pageToRestore;
 
 
-                // Destroy the previous flipbook.
+                // DESTROY PREVIOUS FLIPBOOK
 
                 if (pageFlip) {
 
@@ -817,13 +784,20 @@
                 }
 
 
-                // Get the current flipbook container.
+                // CREATE A BRAND-NEW FLIPBOOK CONTAINER
 
-                const flipbookContainer =
+                const oldContainer =
                     document.getElementById("flipbook");
 
+                const flipbookContainer =
+                    document.createElement("div");
 
-                // Set flipbook dimensions.
+                flipbookContainer.id = "flipbook";
+
+                oldContainer.replaceWith(flipbookContainer);
+
+
+                // RESTORE CONTAINER DIMENSIONS
 
                 flipbookContainer.style.width = "90%";
 
@@ -841,6 +815,8 @@
 
                     if (thisRebuild !== rebuildRequest) return;
 
+
+                    // CREATE PAGEFLIP
 
                     pageFlip = new St.PageFlip(flipbookContainer, {
 
@@ -867,37 +843,45 @@
                     });
 
 
-                    // Build the flipbook from the selected pages.
+                    // PREPARE VISIBLE PAGES
 
-                    const pagesForFlipbook = visiblePageNumbers.map(function(originalPageNumber) {
+                    const pagesForFlipbook =
+                        visiblePageNumbers.map(function(originalPageNumber) {
 
-                        const originalPage =
-                            originalBookPages[originalPageNumber];
+                            const originalPage =
+                                originalBookPages[originalPageNumber];
 
-                        const clonedPage = originalPage.cloneNode(true);
+                            const clonedPage =
+                                originalPage.cloneNode(true);
 
-                        const originalCanvas =
-                            originalPage.querySelector("canvas");
+                            const originalCanvas =
+                                originalPage.querySelector("canvas");
 
-                        const clonedCanvas =
-                            clonedPage.querySelector("canvas");
+                            const clonedCanvas =
+                                clonedPage.querySelector("canvas");
 
 
-                        // Preserve the rendered PDF canvas.
+                            // PRESERVE RENDERED PDF CANVAS
 
-                        if (originalCanvas && clonedCanvas) {
+                            if (originalCanvas && clonedCanvas) {
 
-                            const clonedContext =
-                                clonedCanvas.getContext("2d");
+                                const clonedContext =
+                                    clonedCanvas.getContext("2d");
 
-                            clonedContext.drawImage(originalCanvas, 0, 0);
+                                clonedContext.drawImage(
+                                    originalCanvas,
+                                    0,
+                                    0
+                                );
 
-                        }
+                            }
 
-                        return clonedPage;
+                            return clonedPage;
 
-                    });
+                        });
 
+
+                    // LOAD PAGES
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
 
@@ -915,7 +899,7 @@
                     });
 
 
-                    // RESTORE THE CURRENT PAGE
+                    // RESTORE READING POSITION
 
                     pageFlip.turnToPage(pageToRestore);
 
@@ -950,7 +934,7 @@
 
 
             // ========================================
-            // CHANGE LANGUAGE MODE
+            // CHANGE LANGUAGE
             // ========================================
 
             languageSelector.addEventListener("change", function() {
@@ -978,7 +962,7 @@
 
 
             // ========================================
-            // PAGE NAVIGATION BUTTONS
+            // PAGE NAVIGATION
             // ========================================
 
             document.getElementById("previous-button").onclick = function() {
@@ -1027,7 +1011,8 @@
 
         fullscreenButton.addEventListener("click", function() {
 
-            const flipbook = document.getElementById("flipbook");
+            const flipbook =
+                document.getElementById("flipbook");
 
             if (!document.fullscreenElement) {
 
@@ -1048,13 +1033,16 @@
 
         function updateFullscreenBookLayout() {
 
-            const flipbook = document.getElementById("flipbook");
+            const flipbook =
+                document.getElementById("flipbook");
 
-            const pageFlip = window.pageFlipInstance;
+            const pageFlip =
+                window.pageFlipInstance;
 
             if (!flipbook || !pageFlip) return;
 
-            const isFullscreen = document.fullscreenElement === flipbook;
+            const isFullscreen =
+                document.fullscreenElement === flipbook;
 
 
             if (!isFullscreen) {
@@ -1108,7 +1096,8 @@
 
             const pageAspect = 400 / 518;
 
-            const spreadFactor = isSinglePage ? 1 : 2;
+            const spreadFactor =
+                isSinglePage ? 1 : 2;
 
 
             const fittedPageWidth = Math.min(
@@ -1180,7 +1169,6 @@
                     "⛶ Fullscreen";
 
             }
-
 
             requestAnimationFrame(function() {
 
