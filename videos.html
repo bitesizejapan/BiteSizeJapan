@@ -607,13 +607,22 @@
 
         @media (max-width: 600px) {
 
+            /* Header matches About page */
+
             header {
                 flex-direction: column;
                 gap: 15px;
             }
 
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
             nav a {
-                margin: 0 8px;
+                margin: 0;
             }
 
             .page-intro h1 {
@@ -786,7 +795,9 @@
 
                     <div class="video-thumbnail">
 
-                        <img src="https://img.youtube.com/vi/hG1iqI4VtNE/hqdefault.jpg" alt="Level 0 Book 1 video thumbnail">
+                        <img
+                            src="https://img.youtube.com/vi/hG1iqI4VtNE/hqdefault.jpg"
+                            alt="Level 0 Book 1 video thumbnail">
 
                         <div class="play-button" aria-hidden="true"></div>
 
@@ -817,7 +828,9 @@
 
                     <div class="video-thumbnail">
 
-                        <img src="https://img.youtube.com/vi/eHPSMHieRjw/hqdefault.jpg" alt="Level 0 Book 2 video thumbnail">
+                        <img
+                            src="https://img.youtube.com/vi/eHPSMHieRjw/hqdefault.jpg"
+                            alt="Level 0 Book 2 video thumbnail">
 
                         <span class="new-badge">NEW</span>
 
@@ -891,8 +904,13 @@
 
         <div class="modal-content" onclick="event.stopPropagation()">
 
-            <button class="modal-close" onclick="closeVideo()" aria-label="Close video">
+            <button
+                class="modal-close"
+                onclick="closeVideo()"
+                aria-label="Close video">
+
                 &times;
+
             </button>
 
             <iframe
@@ -960,7 +978,6 @@
 
     <script>
 
-
         // ========================================
         // SORT VIDEOS BY SERIES ORDER
         // ========================================
@@ -1019,6 +1036,8 @@
 
             const carousel = document.getElementById(id);
 
+            if (!carousel) return;
+
             carousel.scrollBy({
                 left: direction * 300,
                 behavior: "smooth"
@@ -1051,7 +1070,11 @@
 
             const modal = document.getElementById("videoModal");
 
-            if (!event || event.target === modal || event.target.classList.contains("modal-close")) {
+            if (
+                !event ||
+                event.target === modal ||
+                event.target.classList.contains("modal-close")
+            ) {
 
                 modal.classList.remove("active");
 
@@ -1083,7 +1106,11 @@
 
         function searchVideos() {
 
-            const searchInput = document.getElementById("videoSearch").value.toLowerCase().trim();
+            const searchInput = document
+                .getElementById("videoSearch")
+                .value
+                .toLowerCase()
+                .trim();
 
             const sections = document.querySelectorAll(".video-section");
 
@@ -1144,7 +1171,8 @@
 
             document.querySelectorAll(".video-section[data-level]").forEach(function(section) {
 
-                section.style.display = section.dataset.level === level ? "block" : "none";
+                section.style.display =
+                    section.dataset.level === level ? "block" : "none";
 
             });
 
@@ -1205,7 +1233,6 @@
         sortVideos();
 
         updateVideoCounts();
-
 
     </script>
 
