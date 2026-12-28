@@ -474,7 +474,7 @@
             console.log("Total pages:", pdf.numPages);
 
             // Find our flipbook container
-            const flipbookContainer = document.getElementById("flipbook");
+            let flipbookContainer = document.getElementById("flipbook");
 
             // Store all our individual book pages
             const bookPages = [];
@@ -528,6 +528,7 @@
 
             let pageFlip = null;
             let currentPageIndex = 0;
+            let rebuildRequest = 0;
 
             // Mobile always uses one page at a time.
             function getReadingLayout() {
@@ -558,22 +559,32 @@
                 const isSinglePage = layout === "single";
                 const pageToRestore = Math.max(0, Math.min(startPage, pdf.numPages - 1));
 
-                // Tear down the previous PageFlip instance before creating another.
+                // PageFlip.destroy() removes its root container from the document.
+                // Therefore, after destroying an existing book, create a fresh
+                // #flipbook element and put it back in the reader before rebuilding.
                 if (pageFlip) {
                     pageFlip.destroy();
                     pageFlip = null;
-                }
 
-                // PageFlip creates its own wrapper elements inside this container.
-                // Remove those old elements completely so a new instance starts cleanly.
-                flipbookContainer.innerHTML = "";
+                    const readerStage = document.getElementById("reader-stage");
+                    const pageControls = document.getElementById("page-controls");
+                    flipbookContainer = document.createElement("div");
+                    flipbookContainer.id = "flipbook";
+                    readerStage.insertBefore(flipbookContainer, pageControls);
+                }
 
                 // A narrower stage gives single-page mode room to display one page.
                 flipbookContainer.style.maxWidth = isSinglePage ? "550px" : "1100px";
 
+                // Ignore an older pending rebuild if the user changes the selector
+                // again before the next animation frame.
+                const thisRebuild = ++rebuildRequest;
+
                 // Wait for the container's new width to be applied before PageFlip
                 // measures it. This avoids the book collapsing during a layout change.
                 requestAnimationFrame(function() {
+                    if (thisRebuild !== rebuildRequest) return;
+
                     pageFlip = new St.PageFlip(flipbookContainer, {
                         width: 400,
                         height: 518,
