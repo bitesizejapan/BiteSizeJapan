@@ -80,7 +80,7 @@
             justify-content: center;
             gap: 25px;
             flex-wrap: wrap;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .setting-group {
@@ -105,6 +105,33 @@
             font-size: 15px;
             min-width: 165px;
             color: #555;
+        }
+
+        /* DECK OPTIONS */
+
+        .deck-options {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 0 0 35px;
+        }
+
+        .deck-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .deck-options input {
+            accent-color: #e88eae;
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
         }
 
         /* FLASHCARD */
@@ -372,7 +399,12 @@
                 min-width: 95px;
                 padding: 11px 15px;
             }
+
+            .deck-options {
+                gap: 15px;
+            }
         }
+
     </style>
 </head>
 
@@ -394,7 +426,10 @@
     <main class="page-container">
 
         <h1>Hiragana Flashcards</h1>
-        <p class="subtitle">Practice hiragana, voiced sounds, and blended sounds!</p>
+
+        <p class="subtitle">
+            Practice hiragana, voiced sounds, and blended sounds!
+        </p>
 
         <!-- LANGUAGE SETTINGS -->
 
@@ -402,6 +437,7 @@
 
             <div class="setting-group">
                 <label for="frontLanguage">Front of Card</label>
+
                 <select id="frontLanguage">
                     <option value="romaji">Romaji</option>
                     <option value="hiragana">Hiragana</option>
@@ -410,11 +446,28 @@
 
             <div class="setting-group">
                 <label for="backLanguage">Back of Card</label>
+
                 <select id="backLanguage">
                     <option value="hiragana">Hiragana</option>
                     <option value="romaji">Romaji</option>
                 </select>
             </div>
+
+        </div>
+
+        <!-- DECK OPTIONS -->
+
+        <div class="deck-options">
+
+            <label>
+                <input type="checkbox" id="includeVoiced">
+                Include voiced sounds
+            </label>
+
+            <label>
+                <input type="checkbox" id="includeBlended">
+                Include blended sounds
+            </label>
 
         </div>
 
@@ -427,15 +480,35 @@
                 <div class="card-inner">
 
                     <div class="card-face card-front">
-                        <div class="card-label" id="frontLabel">Romaji</div>
-                        <div class="card-word" id="frontWord">a</div>
-                        <div class="card-hint">Click to reveal answer</div>
+
+                        <div class="card-label" id="frontLabel">
+                            Romaji
+                        </div>
+
+                        <div class="card-word" id="frontWord">
+                            a
+                        </div>
+
+                        <div class="card-hint">
+                            Click to reveal answer
+                        </div>
+
                     </div>
 
                     <div class="card-face card-back">
-                        <div class="card-label" id="backLabel">Hiragana</div>
-                        <div class="card-word" id="backWord">あ</div>
-                        <div class="card-hint">Click to return</div>
+
+                        <div class="card-label" id="backLabel">
+                            Hiragana
+                        </div>
+
+                        <div class="card-word" id="backWord">
+                            あ
+                        </div>
+
+                        <div class="card-hint">
+                            Click to return
+                        </div>
+
                     </div>
 
                 </div>
@@ -452,8 +525,10 @@
                 ← Previous
             </button>
 
-            <span class="progress" id="progress">1 / 105</span>
-            
+            <span class="progress" id="progress">
+                1 / 46
+            </span>
+
             <button type="button" class="nav-button" id="nextButton">
                 Next →
             </button>
@@ -485,9 +560,14 @@
     <footer class="site-footer">
 
         <div class="footer-content">
-            <div class="footer-logo">Bite Size Japan</div>
 
-            <p>Making Japanese reading a little easier, one bite at a time.</p>
+            <div class="footer-logo">
+                Bite Size Japan
+            </div>
+
+            <p>
+                Making Japanese reading a little easier, one bite at a time.
+            </p>
 
             <div class="footer-links">
                 <a href="index.html">Home</a>
@@ -497,6 +577,7 @@
                 <a href="flashcards.html">Flashcards</a>
                 <a href="about.html">About</a>
             </div>
+
         </div>
 
         <div class="footer-bottom">
@@ -510,195 +591,190 @@
         // HIRAGANA VOCABULARY
 
         const originalCards = [
-        
+
             // BASIC HIRAGANA
-        
-            { hiragana: "あ", romaji: "a" },
-            { hiragana: "い", romaji: "i" },
-            { hiragana: "う", romaji: "u" },
-            { hiragana: "え", romaji: "e" },
-            { hiragana: "お", romaji: "o" },
-        
-            { hiragana: "か", romaji: "ka" },
-            { hiragana: "き", romaji: "ki" },
-            { hiragana: "く", romaji: "ku" },
-            { hiragana: "け", romaji: "ke" },
-            { hiragana: "こ", romaji: "ko" },
-        
-            { hiragana: "さ", romaji: "sa" },
-            { hiragana: "し", romaji: "shi" },
-            { hiragana: "す", romaji: "su" },
-            { hiragana: "せ", romaji: "se" },
-            { hiragana: "そ", romaji: "so" },
-        
-            { hiragana: "た", romaji: "ta" },
-            { hiragana: "ち", romaji: "chi" },
-            { hiragana: "つ", romaji: "tsu" },
-            { hiragana: "て", romaji: "te" },
-            { hiragana: "と", romaji: "to" },
-        
-            { hiragana: "な", romaji: "na" },
-            { hiragana: "に", romaji: "ni" },
-            { hiragana: "ぬ", romaji: "nu" },
-            { hiragana: "ね", romaji: "ne" },
-            { hiragana: "の", romaji: "no" },
-        
-            { hiragana: "は", romaji: "ha" },
-            { hiragana: "ひ", romaji: "hi" },
-            { hiragana: "ふ", romaji: "fu" },
-            { hiragana: "へ", romaji: "he" },
-            { hiragana: "ほ", romaji: "ho" },
-        
-            { hiragana: "ま", romaji: "ma" },
-            { hiragana: "み", romaji: "mi" },
-            { hiragana: "む", romaji: "mu" },
-            { hiragana: "め", romaji: "me" },
-            { hiragana: "も", romaji: "mo" },
-        
-            { hiragana: "や", romaji: "ya" },
-            { hiragana: "ゆ", romaji: "yu" },
-            { hiragana: "よ", romaji: "yo" },
-        
-            { hiragana: "ら", romaji: "ra" },
-            { hiragana: "り", romaji: "ri" },
-            { hiragana: "る", romaji: "ru" },
-            { hiragana: "れ", romaji: "re" },
-            { hiragana: "ろ", romaji: "ro" },
-        
-            { hiragana: "わ", romaji: "wa" },
-            { hiragana: "を", romaji: "wo" },
-            { hiragana: "ん", romaji: "n" },
-        
-        
-            // DAKUTEN: G ROW
-        
-            { hiragana: "が", romaji: "ga" },
-            { hiragana: "ぎ", romaji: "gi" },
-            { hiragana: "ぐ", romaji: "gu" },
-            { hiragana: "げ", romaji: "ge" },
-            { hiragana: "ご", romaji: "go" },
-        
-        
-            // DAKUTEN: Z ROW
-        
-            { hiragana: "ざ", romaji: "za" },
-            { hiragana: "じ", romaji: "ji" },
-            { hiragana: "ず", romaji: "zu" },
-            { hiragana: "ぜ", romaji: "ze" },
-            { hiragana: "ぞ", romaji: "zo" },
-        
-        
-            // DAKUTEN: D ROW
-        
-            { hiragana: "だ", romaji: "da" },
-            { hiragana: "ぢ", romaji: "ji" },
-            { hiragana: "づ", romaji: "zu" },
-            { hiragana: "で", romaji: "de" },
-            { hiragana: "ど", romaji: "do" },
-        
-        
-            // DAKUTEN: B ROW
-        
-            { hiragana: "ば", romaji: "ba" },
-            { hiragana: "び", romaji: "bi" },
-            { hiragana: "ぶ", romaji: "bu" },
-            { hiragana: "べ", romaji: "be" },
-            { hiragana: "ぼ", romaji: "bo" },
-        
-        
+
+            { hiragana: "あ", romaji: "a", type: "basic" },
+            { hiragana: "い", romaji: "i", type: "basic" },
+            { hiragana: "う", romaji: "u", type: "basic" },
+            { hiragana: "え", romaji: "e", type: "basic" },
+            { hiragana: "お", romaji: "o", type: "basic" },
+
+            { hiragana: "か", romaji: "ka", type: "basic" },
+            { hiragana: "き", romaji: "ki", type: "basic" },
+            { hiragana: "く", romaji: "ku", type: "basic" },
+            { hiragana: "け", romaji: "ke", type: "basic" },
+            { hiragana: "こ", romaji: "ko", type: "basic" },
+
+            { hiragana: "さ", romaji: "sa", type: "basic" },
+            { hiragana: "し", romaji: "shi", type: "basic" },
+            { hiragana: "す", romaji: "su", type: "basic" },
+            { hiragana: "せ", romaji: "se", type: "basic" },
+            { hiragana: "そ", romaji: "so", type: "basic" },
+
+            { hiragana: "た", romaji: "ta", type: "basic" },
+            { hiragana: "ち", romaji: "chi", type: "basic" },
+            { hiragana: "つ", romaji: "tsu", type: "basic" },
+            { hiragana: "て", romaji: "te", type: "basic" },
+            { hiragana: "と", romaji: "to", type: "basic" },
+
+            { hiragana: "な", romaji: "na", type: "basic" },
+            { hiragana: "に", romaji: "ni", type: "basic" },
+            { hiragana: "ぬ", romaji: "nu", type: "basic" },
+            { hiragana: "ね", romaji: "ne", type: "basic" },
+            { hiragana: "の", romaji: "no", type: "basic" },
+
+            { hiragana: "は", romaji: "ha", type: "basic" },
+            { hiragana: "ひ", romaji: "hi", type: "basic" },
+            { hiragana: "ふ", romaji: "fu", type: "basic" },
+            { hiragana: "へ", romaji: "he", type: "basic" },
+            { hiragana: "ほ", romaji: "ho", type: "basic" },
+
+            { hiragana: "ま", romaji: "ma", type: "basic" },
+            { hiragana: "み", romaji: "mi", type: "basic" },
+            { hiragana: "む", romaji: "mu", type: "basic" },
+            { hiragana: "め", romaji: "me", type: "basic" },
+            { hiragana: "も", romaji: "mo", type: "basic" },
+
+            { hiragana: "や", romaji: "ya", type: "basic" },
+            { hiragana: "ゆ", romaji: "yu", type: "basic" },
+            { hiragana: "よ", romaji: "yo", type: "basic" },
+
+            { hiragana: "ら", romaji: "ra", type: "basic" },
+            { hiragana: "り", romaji: "ri", type: "basic" },
+            { hiragana: "る", romaji: "ru", type: "basic" },
+            { hiragana: "れ", romaji: "re", type: "basic" },
+            { hiragana: "ろ", romaji: "ro", type: "basic" },
+
+            { hiragana: "わ", romaji: "wa", type: "basic" },
+            { hiragana: "を", romaji: "wo", type: "basic" },
+            { hiragana: "ん", romaji: "n", type: "basic" },
+
+
+            // VOICED SOUNDS: G ROW
+
+            { hiragana: "が", romaji: "ga", type: "voiced" },
+            { hiragana: "ぎ", romaji: "gi", type: "voiced" },
+            { hiragana: "ぐ", romaji: "gu", type: "voiced" },
+            { hiragana: "げ", romaji: "ge", type: "voiced" },
+            { hiragana: "ご", romaji: "go", type: "voiced" },
+
+
+            // VOICED SOUNDS: Z ROW
+
+            { hiragana: "ざ", romaji: "za", type: "voiced" },
+            { hiragana: "じ", romaji: "ji", type: "voiced" },
+            { hiragana: "ず", romaji: "zu", type: "voiced" },
+            { hiragana: "ぜ", romaji: "ze", type: "voiced" },
+            { hiragana: "ぞ", romaji: "zo", type: "voiced" },
+
+
+            // VOICED SOUNDS: D ROW
+
+            { hiragana: "だ", romaji: "da", type: "voiced" },
+            { hiragana: "ぢ", romaji: "ji", type: "voiced" },
+            { hiragana: "づ", romaji: "zu", type: "voiced" },
+            { hiragana: "で", romaji: "de", type: "voiced" },
+            { hiragana: "ど", romaji: "do", type: "voiced" },
+
+
+            // VOICED SOUNDS: B ROW
+
+            { hiragana: "ば", romaji: "ba", type: "voiced" },
+            { hiragana: "び", romaji: "bi", type: "voiced" },
+            { hiragana: "ぶ", romaji: "bu", type: "voiced" },
+            { hiragana: "べ", romaji: "be", type: "voiced" },
+            { hiragana: "ぼ", romaji: "bo", type: "voiced" },
+
+
             // HANDAKUTEN: P ROW
-        
-            { hiragana: "ぱ", romaji: "pa" },
-            { hiragana: "ぴ", romaji: "pi" },
-            { hiragana: "ぷ", romaji: "pu" },
-            { hiragana: "ぺ", romaji: "pe" },
-            { hiragana: "ぽ", romaji: "po" },
-        
-        
+
+            { hiragana: "ぱ", romaji: "pa", type: "voiced" },
+            { hiragana: "ぴ", romaji: "pi", type: "voiced" },
+            { hiragana: "ぷ", romaji: "pu", type: "voiced" },
+            { hiragana: "ぺ", romaji: "pe", type: "voiced" },
+            { hiragana: "ぽ", romaji: "po", type: "voiced" },
+
+
             // BLENDED SOUNDS: K ROW
-        
-            { hiragana: "きゃ", romaji: "kya" },
-            { hiragana: "きゅ", romaji: "kyu" },
-            { hiragana: "きょ", romaji: "kyo" },
-        
-        
+
+            { hiragana: "きゃ", romaji: "kya", type: "blended" },
+            { hiragana: "きゅ", romaji: "kyu", type: "blended" },
+            { hiragana: "きょ", romaji: "kyo", type: "blended" },
+
+
             // BLENDED SOUNDS: SH ROW
-        
-            { hiragana: "しゃ", romaji: "sha" },
-            { hiragana: "しゅ", romaji: "shu" },
-            { hiragana: "しょ", romaji: "sho" },
-        
-        
+
+            { hiragana: "しゃ", romaji: "sha", type: "blended" },
+            { hiragana: "しゅ", romaji: "shu", type: "blended" },
+            { hiragana: "しょ", romaji: "sho", type: "blended" },
+
+
             // BLENDED SOUNDS: CH ROW
-        
-            { hiragana: "ちゃ", romaji: "cha" },
-            { hiragana: "ちゅ", romaji: "chu" },
-            { hiragana: "ちょ", romaji: "cho" },
-        
-        
+
+            { hiragana: "ちゃ", romaji: "cha", type: "blended" },
+            { hiragana: "ちゅ", romaji: "chu", type: "blended" },
+            { hiragana: "ちょ", romaji: "cho", type: "blended" },
+
+
             // BLENDED SOUNDS: N ROW
-        
-            { hiragana: "にゃ", romaji: "nya" },
-            { hiragana: "にゅ", romaji: "nyu" },
-            { hiragana: "にょ", romaji: "nyo" },
-        
-        
+
+            { hiragana: "にゃ", romaji: "nya", type: "blended" },
+            { hiragana: "にゅ", romaji: "nyu", type: "blended" },
+            { hiragana: "にょ", romaji: "nyo", type: "blended" },
+
+
             // BLENDED SOUNDS: H ROW
-        
-            { hiragana: "ひゃ", romaji: "hya" },
-            { hiragana: "ひゅ", romaji: "hyu" },
-            { hiragana: "ひょ", romaji: "hyo" },
-        
-        
+
+            { hiragana: "ひゃ", romaji: "hya", type: "blended" },
+            { hiragana: "ひゅ", romaji: "hyu", type: "blended" },
+            { hiragana: "ひょ", romaji: "hyo", type: "blended" },
+
+
             // BLENDED SOUNDS: M ROW
-        
-            { hiragana: "みゃ", romaji: "mya" },
-            { hiragana: "みゅ", romaji: "myu" },
-            { hiragana: "みょ", romaji: "myo" },
-        
-        
+
+            { hiragana: "みゃ", romaji: "mya", type: "blended" },
+            { hiragana: "みゅ", romaji: "myu", type: "blended" },
+            { hiragana: "みょ", romaji: "myo", type: "blended" },
+
+
             // BLENDED SOUNDS: R ROW
-        
-            { hiragana: "りゃ", romaji: "rya" },
-            { hiragana: "りゅ", romaji: "ryu" },
-            { hiragana: "りょ", romaji: "ryo" },
-        
-        
+
+            { hiragana: "りゃ", romaji: "rya", type: "blended" },
+            { hiragana: "りゅ", romaji: "ryu", type: "blended" },
+            { hiragana: "りょ", romaji: "ryo", type: "blended" },
+
+
             // BLENDED SOUNDS: G ROW
-        
-            { hiragana: "ぎゃ", romaji: "gya" },
-            { hiragana: "ぎゅ", romaji: "gyu" },
-            { hiragana: "ぎょ", romaji: "gyo" },
-        
-        
+
+            { hiragana: "ぎゃ", romaji: "gya", type: "blended" },
+            { hiragana: "ぎゅ", romaji: "gyu", type: "blended" },
+            { hiragana: "ぎょ", romaji: "gyo", type: "blended" },
+
+
             // BLENDED SOUNDS: J ROW
-        
-            { hiragana: "じゃ", romaji: "ja" },
-            { hiragana: "じゅ", romaji: "ju" },
-            { hiragana: "じょ", romaji: "jo" },
-        
-        
+
+            { hiragana: "じゃ", romaji: "ja", type: "blended" },
+            { hiragana: "じゅ", romaji: "ju", type: "blended" },
+            { hiragana: "じょ", romaji: "jo", type: "blended" },
+
+
             // BLENDED SOUNDS: B ROW
-        
-            { hiragana: "びゃ", romaji: "bya" },
-            { hiragana: "びゅ", romaji: "byu" },
-            { hiragana: "びょ", romaji: "byo" },
-        
-        
+
+            { hiragana: "びゃ", romaji: "bya", type: "blended" },
+            { hiragana: "びゅ", romaji: "byu", type: "blended" },
+            { hiragana: "びょ", romaji: "byo", type: "blended" },
+
+
             // BLENDED SOUNDS: P ROW
-        
-            { hiragana: "ぴゃ", romaji: "pya" },
-            { hiragana: "ぴゅ", romaji: "pyu" },
-            { hiragana: "ぴょ", romaji: "pyo" },
-        
-        
-            // SPECIAL CHARACTER
-        
-            { hiragana: "っ", romaji: "small tsu" }
-        
+
+            { hiragana: "ぴゃ", romaji: "pya", type: "blended" },
+            { hiragana: "ぴゅ", romaji: "pyu", type: "blended" },
+            { hiragana: "ぴょ", romaji: "pyo", type: "blended" }
+
         ];
 
-        let cards = [...originalCards];
+        let cards = [];
         let currentIndex = 0;
         let isFlipped = false;
 
@@ -717,6 +793,41 @@
 
         const progress = document.getElementById("progress");
 
+        const includeVoiced = document.getElementById("includeVoiced");
+        const includeBlended = document.getElementById("includeBlended");
+
+        // FILTER FLASHCARDS
+
+        function getSelectedCards() {
+
+            return originalCards.filter(card => {
+
+                if (card.type === "voiced" && !includeVoiced.checked) {
+                    return false;
+                }
+
+                if (card.type === "blended" && !includeBlended.checked) {
+                    return false;
+                }
+
+                return true;
+
+            });
+
+        }
+
+        // UPDATE DECK
+
+        function updateDeck() {
+
+            cards = getSelectedCards();
+            currentIndex = 0;
+
+            resetCardToFront();
+            updateCard();
+
+        }
+
         // DISPLAY CURRENT CARD
 
         function updateCard() {
@@ -734,6 +845,7 @@
 
             progress.textContent =
                 `${currentIndex + 1} / ${cards.length}`;
+
         }
 
         // RESET CARD TO FRONT WITHOUT ANIMATION
@@ -748,6 +860,7 @@
             void flashcard.offsetWidth;
 
             flashcard.classList.remove("no-transition");
+
         }
 
         // FLIP CARD
@@ -757,6 +870,7 @@
             isFlipped = !isFlipped;
 
             flashcard.classList.toggle("flipped", isFlipped);
+
         }
 
         // NEXT AND PREVIOUS
@@ -768,6 +882,7 @@
 
             resetCardToFront();
             updateCard();
+
         }
 
         // SHUFFLE
@@ -779,23 +894,26 @@
                 const j = Math.floor(Math.random() * (i + 1));
 
                 [cards[i], cards[j]] = [cards[j], cards[i]];
+
             }
 
             currentIndex = 0;
 
             resetCardToFront();
             updateCard();
+
         }
 
         // RESTART
 
         function restartCards() {
 
-            cards = [...originalCards];
+            cards = getSelectedCards();
             currentIndex = 0;
 
             resetCardToFront();
             updateCard();
+
         }
 
         // UPDATE LANGUAGE DROPDOWNS
@@ -804,6 +922,7 @@
 
             resetCardToFront();
             updateCard();
+
         }
 
         // CONNECT BUTTONS AND DROPDOWNS
@@ -825,9 +944,12 @@
         frontLanguage.addEventListener("change", updateLanguages);
         backLanguage.addEventListener("change", updateLanguages);
 
+        includeVoiced.addEventListener("change", updateDeck);
+        includeBlended.addEventListener("change", updateDeck);
+
         // INITIALIZE PAGE
 
-        updateCard();
+        updateDeck();
 
     </script>
 
