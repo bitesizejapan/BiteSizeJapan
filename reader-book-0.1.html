@@ -573,8 +573,14 @@
                     readerStage.insertBefore(flipbookContainer, pageControls);
                 }
 
-                // A narrower stage gives single-page mode room to display one page.
-                flipbookContainer.style.maxWidth = isSinglePage ? "550px" : "1100px";
+                // PageFlip decides whether to show one page or a spread from the
+                // container's actual width-to-height ratio. A max-width alone was
+                // not enough: the container could remain wide enough for a spread.
+                // Give single-page mode a genuinely portrait-shaped container.
+                flipbookContainer.style.width = isSinglePage ? "400px" : "90%";
+                flipbookContainer.style.height = isSinglePage ? "518px" : "560px";
+                flipbookContainer.style.maxWidth = isSinglePage ? "95%" : "1100px";
+                flipbookContainer.style.margin = "20px auto 25px";
 
                 // Ignore an older pending rebuild if the user changes the selector
                 // again before the next animation frame.
