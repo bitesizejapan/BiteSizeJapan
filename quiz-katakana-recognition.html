@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katakana Recognition Quiz | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
+
+    <!-- Nunito Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background: #f8f7fb;
+            color: #444;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e88eae;
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e88eae;
+        }
+
+        /* MAIN */
+
+        main {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 45px 25px 70px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            color: #e88eae;
+            font-size: 34px;
+            margin: 0 0 8px;
+        }
+
+        .page-title p {
+            color: #777;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        /* QUIZ BOX */
+
+        .quiz-container {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        /* START SCREEN */
+
+        .settings-title {
+            font-size: 22px;
+            color: #c75f86;
+            margin: 0 0 8px;
+        }
+
+        .settings-description {
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .setting-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 17px;
+            border: 2px solid #f2e6ec;
+            border-radius: 12px;
+            margin-bottom: 13px;
+            cursor: pointer;
+            transition: background 0.2s, border 0.2s;
+        }
+
+        .setting-option:hover {
+            background: #fff8fb;
+            border-color: #e88eae;
+        }
+
+        .setting-option input {
+            width: 19px;
+            height: 19px;
+            margin-top: 3px;
+            accent-color: #e88eae;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .setting-option strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .setting-option span {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .basic-option {
+            background: #fff7fa;
+            border-color: #f2cbd9;
+        }
+
+        .basic-option input {
+            cursor: not-allowed;
+        }
+
+        .settings-section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #555;
+            margin: 25px 0 12px;
+        }
+
+        /* BUTTONS */
+
+        .primary-button {
+            display: block;
+            width: 100%;
+            background: #e88eae;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 25px;
+        }
+
+        .primary-button:hover {
+            background: #c75f86;
+        }
+
+        .secondary-button {
+            display: block;
+            width: 100%;
+            background: #fceaf1;
+            color: #c75f86;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+
+        .secondary-button:hover {
+            background: #f7d9e5;
+        }
+
+        /* QUIZ SCREEN */
+
+        #quiz-screen,
+        #results-screen {
+            display: none;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: #f4e8ed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #e88eae;
+            transition: width 0.3s;
+        }
+
+        .question-label {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hiragana-character {
+            text-align: center;
+            font-size: 110px;
+            line-height: 1.3;
+            color: #c75f86;
+            font-weight: 700;
+            margin: 10px 0 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .question-instruction {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* ANSWERS */
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .answer-button {
+            background: white;
+            border: 2px solid #f0dce5;
+            border-radius: 12px;
+            padding: 17px;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 800;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow-wrap: anywhere;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            border-color: #e88eae;
+            background: #fff7fa;
+        }
+
+        .answer-button.correct {
+            background: #e8f7ed;
+            border-color: #75bd8b;
+            color: #347b49;
+        }
+
+        .answer-button.incorrect {
+            background: #fff0f0;
+            border-color: #e69b9b;
+            color: #b44c4c;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        /* FEEDBACK */
+
+        .feedback {
+            display: none;
+            text-align: center;
+            padding: 17px;
+            border-radius: 12px;
+            margin-top: 22px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .feedback.correct-feedback {
+            background: #e8f7ed;
+            color: #347b49;
+        }
+
+        .feedback.incorrect-feedback {
+            background: #fff0f0;
+            color: #b44c4c;
+        }
+
+        /* RESULTS */
+
+        .results-title {
+            text-align: center;
+            color: #c75f86;
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #fff0f5;
+            border: 8px solid #f2cbd9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 25px auto;
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #c75f86;
+        }
+
+        .score-label {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .results-message {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .results-details {
+            background: #edf5fc;
+            color: #55718a;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        /* STUDY TIP */
+
+        .study-tip {
+            background: #edf5fc;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-top: 25px;
+            text-align: center;
+            color: #55718a;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: #e88eae;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            color: #c75f86;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                padding: 18px 20px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            main {
+                padding: 35px 18px 50px;
+            }
+
+            .page-title h1 {
+                font-size: 29px;
+            }
+
+            .quiz-container {
+                padding: 23px 18px;
+            }
+
+            .hiragana-character {
+                font-size: 90px;
+            }
+
+            .answer-grid {
+                gap: 9px;
+            }
+
+            .answer-button {
+                padding: 15px 8px;
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="index.html" class="logo">Bite Size Japan</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
+            <a href="study.html" class="active">Study</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <div class="page-title">
+
+            <h1>ア Katakana Recognition</h1>
+
+            <p>How well do you know your katakana?</p>
+
+        </div>
+
+
+        <div class="quiz-container">
+
+            <!-- START SCREEN -->
+
+            <div id="start-screen">
+
+                <h2 class="settings-title">Quiz Settings</h2>
+
+                <p class="settings-description">
+                    Choose how you'd like to practice and which katakana
+                    sounds you'd like included. We'll randomly select
+                    10 questions for your quiz!
+                </p>
+
+
+                <h3 class="settings-section-title">Question Mode</h3>
+
+                <label class="setting-option basic-option">
+
+                    <input
+                        type="radio"
+                        name="quiz-mode"
+                        value="katakana"
+                        checked
+                    >
+
+                    <div>
+                        <strong>Show Katakana</strong>
+                        <span>
+                            See a katakana character and choose its
+                            correct romaji pronunciation.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <label class="setting-option">
+
+                    <input
+                        type="radio"
+                        name="quiz-mode"
+                        value="romaji"
+                    >
+
+                    <div>
+                        <strong>Show Romaji</strong>
+                        <span>
+                            See a romaji pronunciation and choose
+                            the matching katakana character.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <h3 class="settings-section-title">Katakana Sounds</h3>
+
+
+                <label class="setting-option basic-option">
+
+                    <input type="checkbox" checked disabled>
+
+                    <div>
+                        <strong>Basic Katakana</strong>
+                        <span>
+                            Standard katakana characters.
+                            Always included.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <label class="setting-option">
+
+                    <input type="checkbox" id="include-voiced">
+
+                    <div>
+                        <strong>Include Voiced Sounds</strong>
+                        <span>
+                            Dakuten and handakuten characters, such as
+                            ガ, ザ, ダ, バ, and パ.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <label class="setting-option">
+
+                    <input type="checkbox" id="include-blended">
+
+                    <div>
+                        <strong>Include Blended Sounds</strong>
+                        <span>
+                            Combined katakana sounds, such as
+                            キャ, シャ, チュ, and ニョ.
+                        </span>
+                    </div>
+
+                </label>
+
+
+                <button class="primary-button" onclick="startQuiz()">
+                    Start Quiz
+                </button>
+
+            </div>
+
+
+            <!-- QUIZ SCREEN -->
+
+            <div id="quiz-screen">
+
+                <div class="quiz-progress">
+
+                    <span id="question-counter">Question 1 of 10</span>
+
+                    <span id="score-counter">Score: 0</span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill" id="progress-fill"></div>
+
+                </div>
+
+
+                <div class="question-label" id="question-label">
+                    What sound does this character make?
+                </div>
+
+                <div class="hiragana-character" id="question-character">
+                    ア
+                </div>
+
+                <div class="question-instruction" id="question-instruction">
+                    Choose the correct answer.
+                </div>
+
+
+                <div class="answer-grid" id="answer-grid"></div>
+
+
+                <div class="feedback" id="feedback"></div>
+
+
+                <button
+                    class="primary-button"
+                    id="next-button"
+                    style="display:none;"
+                    onclick="nextQuestion()">
+
+                    Next Question
+
+                </button>
+
+            </div>
+
+
+            <!-- RESULTS SCREEN -->
+
+            <div id="results-screen">
+
+                <h2 class="results-title">Quiz Complete!</h2>
+
+                <div class="score-circle">
+
+                    <div class="score-number" id="final-score">0/10</div>
+
+                    <div class="score-label">Correct Answers</div>
+
+                </div>
+
+
+                <p class="results-message" id="results-message"></p>
+
+
+                <div class="results-details" id="results-details"></div>
+
+
+                <button class="primary-button" onclick="start
