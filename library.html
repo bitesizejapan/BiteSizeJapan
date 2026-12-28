@@ -63,31 +63,6 @@
             text-align: center;
         }
 
-        /* MY READING LINK */
-
-        .my-reading-container {
-            width: 100%;
-            display: flex;
-            justify-content: flex-start;
-            margin-bottom: 15px;
-        }
-
-        .my-reading-link {
-            display: inline-block;
-            background-color: #fce5ed;
-            color: #c75f86;
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 800;
-            transition: 0.2s;
-        }
-
-        .my-reading-link:hover {
-            background-color: #f5d3e0;
-        }
-
         main h1 {
             font-size: 36px;
         }
@@ -95,6 +70,35 @@
         main p {
             color: #666;
             font-size: 18px;
+        }
+
+
+        /* READING PROGRESS BUTTON */
+
+        .reading-progress-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 5px auto 35px;
+        }
+
+        .reading-progress-link {
+            display: inline-block;
+            background-color: #e88eae;
+            color: white;
+            text-decoration: none;
+            padding: 15px 45px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(232, 142, 174, 0.25);
+            transition: 0.2s;
+        }
+
+        .reading-progress-link:hover {
+            background-color: #d87598;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(232, 142, 174, 0.35);
         }
 
 
@@ -177,7 +181,9 @@
         /* READ BADGE */
 
         .read-badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background-color: #e4f5eb;
             color: #438765;
             padding: 5px 11px;
@@ -189,7 +195,16 @@
 
         .book-read-badge {
             align-self: center;
+            width: fit-content;
+            height: 25px;
             margin-bottom: 10px;
+        }
+
+        .book-read-badge-placeholder {
+            display: block;
+            height: 35px;
+            width: 100%;
+            flex-shrink: 0;
         }
 
         .new-release-read-badge {
@@ -587,6 +602,13 @@
                 font-size: 29px;
             }
 
+            .reading-progress-link {
+                width: 90%;
+                max-width: 350px;
+                text-align: center;
+                padding: 14px 20px;
+            }
+
             .new-release-card {
                 flex-direction: column;
                 text-align: center;
@@ -645,22 +667,22 @@
 
     <main>
 
-        <!-- MY READING LINK -->
-
-        <div class="my-reading-container">
-
-            <a href="my-reading.html" class="my-reading-link">
-                📚 My Reading
-            </a>
-
-        </div>
-
-
         <h1>Japanese Reading Library</h1>
 
         <p>
             Explore stories and reading materials for your Japanese learning journey!
         </p>
+
+
+        <!-- READING PROGRESS BUTTON -->
+
+        <div class="reading-progress-container">
+
+            <a href="my-reading.html" class="reading-progress-link">
+                Reading Progress
+            </a>
+
+        </div>
 
 
         <!-- NEW RELEASES -->
@@ -764,6 +786,8 @@
 
                     <div class="book-info">
 
+                        <span class="book-read-badge-placeholder"></span>
+
                         <h3>First Meeting</h3>
 
                         <p>
@@ -793,6 +817,8 @@
                     </div>
 
                     <div class="book-info">
+
+                        <span class="book-read-badge-placeholder"></span>
 
                         <h3>Greetings</h3>
 
@@ -905,20 +931,13 @@
                 if (!bookId) return;
 
                 const progress = ReadingTracker.getBook(bookId);
+                const badgeSpace = card.querySelector(".book-read-badge-placeholder");
 
                 if (progress.completed) {
 
-                    const badge = document.createElement("span");
-
-                    badge.className = "read-badge book-read-badge";
-                    badge.textContent = "✓ READ";
-
-                    const bookInfo = card.querySelector(".book-info");
-
-                    bookInfo.insertBefore(
-                        badge,
-                        bookInfo.querySelector("h3")
-                    );
+                    badgeSpace.classList.remove("book-read-badge-placeholder");
+                    badgeSpace.classList.add("read-badge", "book-read-badge");
+                    badgeSpace.textContent = "✓ READ";
 
                 }
 
