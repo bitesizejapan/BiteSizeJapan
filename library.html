@@ -195,14 +195,14 @@
 
         .book-read-badge {
             align-self: center;
-            width: fit-content;
             height: 25px;
-            margin-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 0;
         }
 
         .book-read-badge-placeholder {
             display: block;
-            height: 35px;
+            height: 25px;
             width: 100%;
             flex-shrink: 0;
         }
@@ -786,8 +786,6 @@
 
                     <div class="book-info">
 
-                        <span class="book-read-badge-placeholder"></span>
-
                         <h3>First Meeting</h3>
 
                         <p>
@@ -797,6 +795,8 @@
                         <span class="level">
                             Level 0 • Book 1
                         </span>
+
+                        <span class="book-read-badge-placeholder"></span>
 
                     </div>
 
@@ -818,8 +818,6 @@
 
                     <div class="book-info">
 
-                        <span class="book-read-badge-placeholder"></span>
-
                         <h3>Greetings</h3>
 
                         <p>
@@ -829,6 +827,8 @@
                         <span class="level">
                             Level 0 • Book 2
                         </span>
+
+                        <span class="book-read-badge-placeholder"></span>
 
                     </div>
 
@@ -922,7 +922,7 @@
                 return;
             }
 
-            // Book cards
+            // BOOK CARD BADGES
 
             document.querySelectorAll(".book-card").forEach(function(card) {
 
@@ -931,12 +931,22 @@
                 if (!bookId) return;
 
                 const progress = ReadingTracker.getBook(bookId);
-                const badgeSpace = card.querySelector(".book-read-badge-placeholder");
 
-                if (progress.completed) {
+                const badgeSpace = card.querySelector(
+                    ".book-read-badge-placeholder"
+                );
 
-                    badgeSpace.classList.remove("book-read-badge-placeholder");
-                    badgeSpace.classList.add("read-badge", "book-read-badge");
+                if (progress.completed && badgeSpace) {
+
+                    badgeSpace.classList.remove(
+                        "book-read-badge-placeholder"
+                    );
+
+                    badgeSpace.classList.add(
+                        "read-badge",
+                        "book-read-badge"
+                    );
+
                     badgeSpace.textContent = "✓ READ";
 
                 }
@@ -944,7 +954,7 @@
             });
 
 
-            // New release badge
+            // NEW RELEASE BADGE
 
             const book2 = ReadingTracker.getBook("book-0-2");
 
