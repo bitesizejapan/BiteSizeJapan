@@ -16,6 +16,10 @@
 
     <style>
 
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
+
         * {
             box-sizing: border-box;
         }
@@ -27,7 +31,10 @@
             color: #444;
         }
 
-        /* HEADER */
+
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
 
         header {
             background-color: white;
@@ -53,10 +60,13 @@
 
         nav a:hover,
         nav a.active {
-            color: #e88eae;
+            color: #c75f86;
         }
 
-        /* PAGE INTRO */
+
+        /* ========================================
+           PAGE INTRODUCTION
+        ======================================== */
 
         .page-intro {
             text-align: center;
@@ -77,7 +87,10 @@
             line-height: 1.7;
         }
 
-        /* DECK SECTION */
+
+        /* ========================================
+           DECK SECTION
+        ======================================== */
 
         .deck-section {
             max-width: 1100px;
@@ -97,7 +110,10 @@
             gap: 25px;
         }
 
-        /* DECK CARD */
+
+        /* ========================================
+           DECK CARDS
+        ======================================== */
 
         .deck-card {
             background-color: white;
@@ -181,7 +197,10 @@
             background-color: #d87599;
         }
 
-        /* STUDY TIP */
+
+        /* ========================================
+           STUDY TIP
+        ======================================== */
 
         .study-tip {
             max-width: 1050px;
@@ -206,7 +225,10 @@
             line-height: 1.6;
         }
 
-        /* FOOTER */
+
+        /* ========================================
+           WEBSITE FOOTER
+        ======================================== */
 
         .site-footer {
             background-color: white;
@@ -260,9 +282,14 @@
             margin: 0;
         }
 
-        /* MOBILE */
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
 
         @media (max-width: 600px) {
+
+            /* Header matches About page */
 
             header {
                 flex-direction: column;
@@ -277,8 +304,7 @@
             }
 
             nav a {
-                margin: 0 5px;
-                font-size: 14px;
+                margin: 0;
             }
 
             .page-intro {
@@ -298,16 +324,21 @@
                 margin-left: 18px;
                 margin-right: 18px;
             }
+
         }
 
     </style>
+
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
 
     <header>
+
         <div class="logo">Bite Size Japan</div>
 
         <nav>
@@ -318,10 +349,13 @@
             <a href="flashcards.html" class="active">Flashcards</a>
             <a href="about.html">About</a>
         </nav>
+
     </header>
 
 
-    <!-- PAGE INTRO -->
+    <!-- ========================================
+         PAGE INTRODUCTION
+    ======================================== -->
 
     <section class="page-intro">
 
@@ -335,7 +369,9 @@
     </section>
 
 
-    <!-- FLASHCARD DECKS -->
+    <!-- ========================================
+         FLASHCARD DECKS
+    ======================================== -->
 
     <section class="deck-section">
 
@@ -404,7 +440,9 @@
     </section>
 
 
-    <!-- STUDY TIP -->
+    <!-- ========================================
+         STUDY TIP
+    ======================================== -->
 
     <section class="study-tip">
 
@@ -418,7 +456,9 @@
     </section>
 
 
-    <!-- FOOTER -->
+    <!-- ========================================
+         WEBSITE FOOTER
+    ======================================== -->
 
     <footer class="site-footer">
 
@@ -446,4 +486,5 @@
     </footer>
 
 </body>
+
 </html>
