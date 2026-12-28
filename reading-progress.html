@@ -73,9 +73,35 @@
             margin: 0 0 8px;
         }
 
-        .page-heading p {
+        .page-heading > p {
             color: #888;
             margin: 0;
+        }
+
+        /* HOW TO USE BACKUP */
+
+        .backup-instructions {
+            max-width: 680px;
+            margin: 22px auto 0;
+            padding: 17px 22px;
+            background: white;
+            border: 1px solid #f1dce4;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .backup-instructions h3 {
+            margin: 0 0 10px;
+            color: #c75f86;
+            font-size: 16px;
+        }
+
+        .backup-instructions ol {
+            margin: 0;
+            padding-left: 22px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.9;
         }
 
         /* BACKUP BUTTONS */
@@ -83,17 +109,18 @@
         .backup-buttons {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            margin-top: 22px;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
             flex-wrap: wrap;
         }
 
         .backup-button {
             border: none;
             border-radius: 9px;
-            padding: 11px 20px;
+            padding: 11px 17px;
             font-family: 'Nunito', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
@@ -117,6 +144,165 @@
             background: #f7d5e1;
         }
 
+        .clear-button {
+            background: #f1eeee;
+            color: #a15f70;
+        }
+
+        .clear-button:hover {
+            background: #eadede;
+        }
+
+        #import-file {
+            display: none;
+        }
+
+        /* INFO POPUP */
+
+        .backup-info-wrapper {
+            position: relative;
+        }
+
+        .backup-info-button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #e88eae;
+            background: white;
+            color: #c75f86;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .backup-info-button:hover {
+            background: #fce8ef;
+        }
+
+        .backup-info-popup {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 330px;
+            max-width: calc(100vw - 40px);
+            background: white;
+            border: 1px solid #f1dce4;
+            border-radius: 13px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            z-index: 100;
+        }
+
+        .backup-info-popup.active {
+            display: block;
+        }
+
+        .backup-info-popup h3 {
+            color: #c75f86;
+            font-size: 17px;
+            margin: 0 25px 10px 0;
+        }
+
+        .backup-info-popup p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .backup-info-popup ul {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+            padding-left: 20px;
+            margin: 8px 0 12px;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: none;
+            background: none;
+            color: #aaa;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .popup-close:hover {
+            color: #c75f86;
+        }
+
+        /* CONFIRMATION POPUP */
+
+        .confirmation-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 500;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirmation-overlay.active {
+            display: flex;
+        }
+
+        .confirmation-box {
+            background: white;
+            width: 100%;
+            max-width: 390px;
+            padding: 28px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .confirmation-box h3 {
+            color: #c75f86;
+            font-size: 21px;
+            margin: 0 0 10px;
+        }
+
+        .confirmation-box p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .confirm-cancel {
+            background: #fce8ef;
+            color: #c75f86;
+        }
+
+        .confirm-clear {
+            background: #c75f86;
+            color: white;
+        }
+
+        .confirm-clear:hover {
+            background: #ad4d72;
+        }
+
+        /* BACKUP STATUS */
+
         .backup-status {
             text-align: center;
             font-size: 13px;
@@ -131,10 +317,6 @@
 
         .backup-status.error {
             color: #c75f86;
-        }
-
-        #import-file {
-            display: none;
         }
 
         /* STATISTICS */
@@ -403,12 +585,26 @@
             }
 
             .backup-buttons {
-                gap: 9px;
+                gap: 8px;
             }
 
             .backup-button {
-                font-size: 13px;
-                padding: 10px 15px;
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+
+            .backup-info-popup {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                right: auto;
+                transform: translate(-50%, -50%);
+                width: calc(100vw - 40px);
+                max-width: 360px;
+            }
+
+            .backup-instructions {
+                padding: 15px;
             }
 
         }
@@ -460,6 +656,23 @@
 
             <p>Keep track of your Japanese reading journey!</p>
 
+
+            <!-- BACKUP INSTRUCTIONS -->
+
+            <div class="backup-instructions">
+
+                <h3>📦 How to Transfer Your Reading Progress</h3>
+
+                <ol>
+                    <li>On your current device, click <strong>Export My Progress</strong>.</li>
+                    <li>Save the downloaded JSON file somewhere you can find it.</li>
+                    <li>Move that file to your other device.</li>
+                    <li>Open this page on your other device and click <strong>Import My Progress</strong> to select the file.</li>
+                </ol>
+
+            </div>
+
+
             <!-- BACKUP BUTTONS -->
 
             <div class="backup-buttons">
@@ -472,12 +685,81 @@
                     ↑ Import My Progress
                 </button>
 
+                <button class="backup-button clear-button" onclick="openClearConfirmation()">
+                    🗑 Clear Progress
+                </button>
+
                 <input
                     type="file"
                     id="import-file"
                     accept=".json,application/json"
                     onchange="importProgress(event)"
                 >
+
+                <!-- INFO BUTTON -->
+
+                <div class="backup-info-wrapper">
+
+                    <button
+                        class="backup-info-button"
+                        id="backup-info-button"
+                        aria-label="Information about the progress backup file"
+                        aria-expanded="false"
+                        aria-controls="backup-info-popup"
+                        onclick="toggleBackupInfo(event)"
+                    >
+                        i
+                    </button>
+
+                    <div class="backup-info-popup" id="backup-info-popup">
+
+                        <button
+                            class="popup-close"
+                            aria-label="Close information popup"
+                            onclick="closeBackupInfo()"
+                        >
+                            ×
+                        </button>
+
+                        <h3>What's in my progress file?</h3>
+
+                        <p>
+                            Your Bite Size Japan progress file only contains information
+                            about your reading activity.
+                        </p>
+
+                        <strong style="font-size: 13px;">It includes:</strong>
+
+                        <ul>
+                            <li>Books you've started reading</li>
+                            <li>Books you've completed</li>
+                            <li>Your last saved page in each book</li>
+                            <li>The total number of pages in each book</li>
+                            <li>The dates you last read or completed a book</li>
+                        </ul>
+
+                        <strong style="font-size: 13px;">It does not include:</strong>
+
+                        <ul>
+                            <li>Your name or email address</li>
+                            <li>Your passwords</li>
+                            <li>Your browsing history</li>
+                        </ul>
+
+                        <p>
+                            This file is created directly in your browser.
+                            The export/import feature does not send your file
+                            to Bite Size Japan or upload it to a server.
+                        </p>
+
+                        <p>
+                            You can use this file to transfer your reading
+                            progress between devices whenever you like.
+                        </p>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -547,6 +829,48 @@
     </main>
 
 
+    <!-- CLEAR PROGRESS CONFIRMATION -->
+
+    <div
+        class="confirmation-overlay"
+        id="clear-confirmation"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="clear-confirmation-title"
+    >
+
+        <div class="confirmation-box">
+
+            <h3 id="clear-confirmation-title">Clear Reading Progress?</h3>
+
+            <p>
+                Are you sure you want to clear all your saved reading progress?
+                This action cannot be undone. Consider exporting a backup first.
+            </p>
+
+            <div class="confirmation-buttons">
+
+                <button
+                    class="backup-button confirm-cancel"
+                    onclick="closeClearConfirmation()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="backup-button confirm-clear"
+                    onclick="clearReadingProgress()"
+                >
+                    Yes, Clear Progress
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
     <!-- FOOTER -->
 
     <footer class="site-footer">
@@ -610,6 +934,7 @@
 
         const storageKey = "biteSizeJapanReading";
 
+
         function showBackupStatus(message, type) {
 
             const status = document.getElementById("backup-status");
@@ -619,6 +944,8 @@
 
         }
 
+
+        // EXPORT PROGRESS
 
         function exportProgress() {
 
@@ -649,7 +976,9 @@
                 link.click();
                 link.remove();
 
-                URL.revokeObjectURL(url);
+                setTimeout(function() {
+                    URL.revokeObjectURL(url);
+                }, 1000);
 
                 showBackupStatus(
                     "Your progress backup has been downloaded!",
@@ -667,6 +996,8 @@
 
         }
 
+
+        // IMPORT PROGRESS
 
         function importProgress(event) {
 
@@ -698,6 +1029,7 @@
                     const importedBooks = backup.progress;
 
                     // Only accept books known to this website.
+
                     const validIds = availableBooks.map(book => book.id);
 
                     validIds.forEach(function(bookId) {
@@ -734,8 +1066,7 @@
 
                             started:
                                 current.started === true ||
-                                imported.started === true ||
-                                true,
+                                imported.started === true,
 
                             completed: completed,
 
@@ -808,6 +1139,121 @@
             reader.readAsText(file);
 
         }
+
+
+        // INFO POPUP FUNCTIONS
+
+        function toggleBackupInfo(event) {
+
+            event.stopPropagation();
+
+            const popup = document.getElementById("backup-info-popup");
+            const button = document.getElementById("backup-info-button");
+
+            const isOpen = popup.classList.toggle("active");
+
+            button.setAttribute("aria-expanded", isOpen);
+
+        }
+
+
+        function closeBackupInfo() {
+
+            const popup = document.getElementById("backup-info-popup");
+            const button = document.getElementById("backup-info-button");
+
+            popup.classList.remove("active");
+            button.setAttribute("aria-expanded", "false");
+
+        }
+
+
+        // Close info popup when clicking outside
+
+        document.addEventListener("click", function(event) {
+
+            const wrapper = document.querySelector(".backup-info-wrapper");
+
+            if (!wrapper.contains(event.target)) {
+                closeBackupInfo();
+            }
+
+        });
+
+
+        // Close info popup with Escape
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeBackupInfo();
+                closeClearConfirmation();
+
+            }
+
+        });
+
+
+        // CLEAR PROGRESS CONFIRMATION
+
+        function openClearConfirmation() {
+
+            document.getElementById("clear-confirmation")
+                .classList.add("active");
+
+        }
+
+
+        function closeClearConfirmation() {
+
+            document.getElementById("clear-confirmation")
+                .classList.remove("active");
+
+        }
+
+
+        // CLEAR ALL READING PROGRESS
+
+        function clearReadingProgress() {
+
+            try {
+
+                localStorage.removeItem(storageKey);
+
+                closeClearConfirmation();
+
+                displayReadingProgress();
+
+                showBackupStatus(
+                    "Your reading progress has been cleared.",
+                    "success"
+                );
+
+            } catch (error) {
+
+                closeClearConfirmation();
+
+                showBackupStatus(
+                    "Something went wrong while clearing your progress.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // Close confirmation if clicking outside the box
+
+        document.getElementById("clear-confirmation")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeClearConfirmation();
+                }
+
+            });
 
 
         // BOOK CARD CREATION
@@ -928,7 +1374,7 @@
             });
 
 
-            // Update statistics
+            // UPDATE STATISTICS
 
             document.getElementById("started-count").textContent =
                 startedCount;
@@ -940,7 +1386,7 @@
                 pagesRead;
 
 
-            // Display currently reading books
+            // DISPLAY CURRENTLY READING BOOKS
 
             activeBooks.forEach(function(item) {
 
@@ -951,7 +1397,7 @@
             });
 
 
-            // Display completed books
+            // DISPLAY COMPLETED BOOKS
 
             finishedBooks.forEach(function(item) {
 
@@ -962,7 +1408,7 @@
             });
 
 
-            // Empty messages
+            // EMPTY MESSAGES
 
             if (activeBooks.length === 0) {
 
