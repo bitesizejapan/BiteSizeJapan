@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -336,7 +337,7 @@
 
                     <select id="language-mode">
                         <option value="both">Japanese + English</option>
-                        <option value="japanese">Japanese Only</option>
+                        <option value="japanese" selected>Japanese Only</option>
                     </select>
 
                 </div>
@@ -433,12 +434,7 @@
 
             let rebuildRequest = 0;
 
-            // Store rendered pages using their ORIGINAL PDF page numbers.
-
             const originalBookPages = [];
-
-            // This array contains the original PDF page numbers
-            // currently being displayed by the reader.
 
             let visiblePageNumbers = [];
 
@@ -584,9 +580,6 @@
 
                 }
 
-
-                // Save progress using ORIGINAL PDF page numbers.
-
                 ReadingTracker.updateProgress(
                     bookId,
                     lastOriginalPage,
@@ -606,18 +599,12 @@
 
                 const isSinglePage = layout === "single";
 
-                // Rebuild the list of pages based on language selection.
-
                 visiblePageNumbers = getVisiblePageNumbers();
-
-                // Find the equivalent page in the filtered book.
 
                 const pageToRestore = findVisiblePageIndex(startOriginalPage);
 
                 currentPageIndex = pageToRestore;
 
-
-                // Destroy the old flipbook when rebuilding.
 
                 if (pageFlip) {
 
@@ -684,8 +671,6 @@
                     });
 
 
-                    // Create the pages using the selected language mode.
-
                     const pagesForFlipbook = visiblePageNumbers.map(function(originalPageNumber) {
 
                         const originalPage = originalBookPages[originalPageNumber];
@@ -711,10 +696,9 @@
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
 
+
                     window.pageFlipInstance = pageFlip;
 
-
-                    // PAGE TURN EVENT
 
                     pageFlip.on("flip", function(event) {
 
@@ -724,8 +708,6 @@
 
                     });
 
-
-                    // RESTORE PAGE
 
                     pageFlip.turnToPage(pageToRestore);
 
@@ -991,7 +973,6 @@
 
     <script>
 
-        // Load website header
         fetch("header.html")
             .then(response => {
                 if (!response.ok) {
@@ -1002,14 +983,12 @@
             .then(data => {
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
                 const currentPage = window.location.pathname.split("/").pop();
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
 
                     const linkPage = link.getAttribute("href");
 
-                    // Highlight the current page
                     if (linkPage === currentPage) {
                         link.classList.add("active");
                     }
@@ -1019,7 +998,6 @@
             .catch(error => console.error("Header loading error:", error));
 
 
-        // Load website footer
         fetch("footer.html")
             .then(response => {
                 if (!response.ok) {
@@ -1037,3 +1015,4 @@
 </body>
 
 </html>
+```
