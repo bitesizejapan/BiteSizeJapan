@@ -1,5 +1,3 @@
-'''
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -331,7 +329,7 @@
 
 
         /* ========================================
-           FULLSCREEN BOOK DIVIDER
+           FULLSCREEN BOOK LAYOUT
         ======================================== */
 
         #flipbook:fullscreen {
@@ -339,23 +337,28 @@
             width: 100vw !important;
             height: 100vh !important;
             max-width: none !important;
+            max-height: none !important;
             margin: 0 !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+            box-sizing: border-box !important;
         }
 
         #flipbook:fullscreen .stf__wrapper {
-            margin: auto !important;
+            flex: 0 0 auto !important;
+            margin: 0 auto !important;
+            position: relative !important;
+        }
+
+        #flipbook:fullscreen .stf__block {
+            margin: 0 !important;
         }
 
         #flipbook:fullscreen .stf__item {
             box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
-        }
-
-        #flipbook:fullscreen .stf__wrapper {
-            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.12));
         }
 
     </style>
@@ -721,42 +724,75 @@
         });
 
 
-        // Keep the selected reading layout when entering or leaving fullscreen.
-        // Single Page uses the same narrow-width breakpoint that made desktop
-        // single-page mode work. In fullscreen, calculate that breakpoint from
-        // the actual screen width so a wide monitor cannot switch it back to a spread.
+        // Fit the selected book layout neatly inside the fullscreen viewport.
+        // PageFlip's maxWidth/maxHeight are per-page limits, so calculate them
+        // differently for a single page and a two-page spread.
         function updateFullscreenBookLayout() {
             const flipbook = document.getElementById("flipbook");
+            const pageFlip = window.pageFlipInstance;
 
-            if (!flipbook || !window.pageFlipInstance) return;
+            if (!flipbook || !pageFlip) return;
 
             const isFullscreen = document.fullscreenElement === flipbook;
+            if (!isFullscreen) {
+                // Restore the normal reader sizing when fullscreen closes.
+                const settings = pageFlip.getSettings();
+                const single = window.matchMedia("(max-width: 600px)").matches ||
+                    document.getElementById("reading-layout").value === "single";
+                settings.minWidth = single ? 700 : 280;
+                settings.maxWidth = 800;
+                settings.maxHeight = 1036;
+                const wrapper = flipbook.querySelector(".stf__wrapper");
+                if (wrapper) {
+                    wrapper.style.width = "";
+                    wrapper.style.paddingBottom = "";
+                }
+                pageFlip.update();
+                return;
+            }
+
             const isMobile = window.matchMedia("(max-width: 600px)").matches;
             const selectedLayout = isMobile
                 ? "single"
                 : document.getElementById("reading-layout").value;
             const isSinglePage = selectedLayout === "single";
 
-            // Wait until the browser has applied the fullscreen dimensions.
+            const availableWidth = Math.max(280, window.innerWidth - 48);
+            const availableHeight = Math.max(363, window.innerHeight - 48);
+            const pageAspect = 400 / 518;
+            const spreadFactor = isSinglePage ? 1 : 2;
+
+            // Fit the complete book (one page or two-page spread) within both
+            // viewport dimensions while preserving the PDF page proportions.
+            const fittedPageWidth = Math.min(
+                800,
+                availableWidth / spreadFactor,
+                availableHeight * pageAspect
+            );
+            const fittedPageHeight = Math.min(1036, availableHeight, fittedPageWidth / pageAspect);
+            const fittedBookWidth = fittedPageWidth * spreadFactor;
+
+            const settings = pageFlip.getSettings();
+            settings.minWidth = isSinglePage
+                ? Math.ceil(flipbook.clientWidth / 2) + 1
+                : 280;
+            settings.maxWidth = fittedPageWidth;
+            settings.maxHeight = fittedPageHeight;
+
+            // The PageFlip wrapper is the actual sizing surface. Give it the
+            // calculated width/aspect ratio, then ask PageFlip to recalculate.
+            const wrapper = flipbook.querySelector(".stf__wrapper");
+            if (wrapper) {
+                wrapper.style.width = fittedBookWidth + "px";
+                wrapper.style.paddingBottom = (100 / (spreadFactor * pageAspect)) + "%";
+                wrapper.style.margin = "0 auto";
+            }
+
             requestAnimationFrame(function() {
-                const settings = window.pageFlipInstance.getSettings();
-
-                if (isFullscreen) {
-                    // Force the responsive portrait breakpoint even on very wide screens.
-                    settings.minWidth = isSinglePage
-                        ? Math.ceil(flipbook.clientWidth / 2) + 1
-                        : 280;
-                } else {
-                    // Restore the same settings used by the normal reader.
-                    settings.minWidth = isSinglePage ? 700 : 280;
-                }
-
-                window.pageFlipInstance.update();
+                pageFlip.update();
             });
         }
 
-        // Update button text and recalculate the PageFlip breakpoint when
-        // fullscreen is entered or exited.
         document.addEventListener("fullscreenchange", function() {
             if (document.fullscreenElement) {
                 fullscreenButton.textContent = "✕ Exit Fullscreen";
@@ -764,7 +800,10 @@
                 fullscreenButton.textContent = "⛶ Fullscreen";
             }
 
-            updateFullscreenBookLayout();
+            // Wait for the browser to finish applying/removing fullscreen first.
+            requestAnimationFrame(function() {
+                requestAnimationFrame(updateFullscreenBookLayout);
+            });
         });
 
     </script>
