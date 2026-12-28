@@ -17,6 +17,10 @@
 
     <style>
 
+        * {
+            box-sizing: border-box;
+        }
+
         /* ========================================
            GENERAL PAGE STYLING
         ======================================== */
@@ -429,7 +433,6 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            box-sizing: border-box;
         }
 
         .book-popup-content {
@@ -554,8 +557,15 @@
                 gap: 15px;
             }
 
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
             nav a {
-                margin: 0 8px;
+                margin: 0;
             }
 
             main {
@@ -914,8 +924,8 @@
 
                 const cover = card.querySelector(".book-cover img").src;
                 const title = card.querySelector("h3").textContent;
-                const description = card.querySelector("p").textContent;
-                const bookNumber = card.querySelector(".level").textContent;
+                const description = card.querySelector(".book-info p").textContent.trim();
+                const bookNumber = card.querySelector(".level").textContent.trim();
 
                 document.getElementById("popupCover").src = cover;
                 document.getElementById("popupTitle").textContent = title;
@@ -940,7 +950,6 @@
                     }
 
                 };
-
 
                 document.getElementById("popupDifficulty").textContent =
                     "Difficulty: " + bookInfo[title].difficulty;
