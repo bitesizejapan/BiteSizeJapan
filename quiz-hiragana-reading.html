@@ -14,6 +14,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Shared Header & Footer CSS -->
+    <link rel="stylesheet" href="header-footer.css">
+
     <style>
 
         * {
@@ -25,43 +28,6 @@
             font-family: 'Nunito', sans-serif;
             background: #f8f7fb;
             color: #333;
-        }
-
-        /* HEADER */
-
-        header {
-            background: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            color: #e88eae;
-            font-size: 25px;
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        nav {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #444;
-            font-weight: 700;
-            transition: color 0.2s;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #e88eae;
         }
 
         /* MAIN CONTENT */
@@ -350,44 +316,9 @@
             line-height: 1.7;
         }
 
-        /* FOOTER */
-
-        footer {
-            background: white;
-            text-align: center;
-            padding: 25px 15px;
-            color: #888;
-            font-size: 14px;
-            margin-top: 60px;
-        }
-
-        footer p {
-            margin: 5px 0;
-        }
-
-        footer a {
-            color: #c75f86;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
         /* MOBILE */
 
         @media (max-width: 600px) {
-
-            header {
-                justify-content: center;
-                text-align: center;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 15px;
-            }
 
             main {
                 margin: 30px auto;
@@ -416,22 +347,8 @@
 
 <body>
 
-    <!-- HEADER -->
-
-    <header>
-
-        <a href="index.html" class="logo">Bite Size Japan</a>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="study.html" class="active">Study</a>
-            <a href="about.html">About</a>
-        </nav>
-
-    </header>
+    <!-- SHARED HEADER -->
+    <div id="site-header"></div>
 
 
     <!-- MAIN -->
@@ -574,23 +491,69 @@
     </main>
 
 
-    <!-- FOOTER -->
-
-    <footer>
-
-        <p>
-            Making Japanese reading a little easier, one bite at a time.
-        </p>
-
-        <p>
-            © 2026 Bite Size Japan. All rights reserved.
-        </p>
-
-    </footer>
-
+    <!-- SHARED FOOTER -->
+    <div id="site-footer"></div>
 
 
     <script>
+
+        /* =====================================
+           SHARED HEADER & FOOTER
+        ===================================== */
+
+        // Load website header
+        fetch("header.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-header").innerHTML = data;
+
+                // Highlight the current page
+                const currentPage = window.location.pathname.split("/").pop();
+
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    const linkPage = link.getAttribute("href");
+
+                    // Highlight Study on all study-related pages
+                    if (
+                        linkPage === "study.html" &&
+                        (
+                            currentPage === "study.html" ||
+                            currentPage.startsWith("flashcards") ||
+                            currentPage.startsWith("quiz")
+                        )
+                    ) {
+                        link.classList.add("active");
+                    }
+
+                    // Highlight other pages normally
+                    else if (linkPage === currentPage) {
+                        link.classList.add("active");
+                    }
+
+                });
+            })
+            .catch(error => console.error("Header loading error:", error));
+
+
+        // Load website footer
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-footer").innerHTML = data;
+            })
+            .catch(error => console.error("Footer loading error:", error));
+
 
         /* =====================================
            VOCABULARY BANK
@@ -706,7 +669,6 @@
         let answered = false;
 
 
-
         /* =====================================
            HELPER FUNCTIONS
         ===================================== */
@@ -741,7 +703,6 @@
         }
 
 
-
         /* =====================================
            START QUIZ
         ===================================== */
@@ -770,7 +731,6 @@
             showQuestion();
 
         }
-
 
 
         /* =====================================
@@ -841,7 +801,6 @@
             });
 
         }
-
 
 
         /* =====================================
@@ -936,7 +895,6 @@
         }
 
 
-
         /* =====================================
            NEXT QUESTION
         ===================================== */
@@ -956,7 +914,6 @@
             }
 
         }
-
 
 
         /* =====================================
@@ -1004,7 +961,6 @@
         }
 
 
-
         /* =====================================
            BACK TO INSTRUCTIONS
         ===================================== */
@@ -1018,5 +974,4 @@
     </script>
 
 </body>
-
 </html>
