@@ -556,55 +556,64 @@
             function createFlipbook(startPage = 0) {
                 const layout = getReadingLayout();
                 const isSinglePage = layout === "single";
+                const pageToRestore = Math.max(0, Math.min(startPage, pdf.numPages - 1));
 
+                // Tear down the previous PageFlip instance before creating another.
                 if (pageFlip) {
                     pageFlip.destroy();
                     pageFlip = null;
                 }
 
-                // A narrower stage encourages PageFlip's portrait/single-page layout.
+                // PageFlip creates its own wrapper elements inside this container.
+                // Remove those old elements completely so a new instance starts cleanly.
+                flipbookContainer.innerHTML = "";
+
+                // A narrower stage gives single-page mode room to display one page.
                 flipbookContainer.style.maxWidth = isSinglePage ? "550px" : "1100px";
 
-                pageFlip = new St.PageFlip(flipbookContainer, {
-                    width: 400,
-                    height: 518,
-                    size: "stretch",
-                    minWidth: 280,
-                    maxWidth: 800,
-                    minHeight: 363,
-                    maxHeight: 1036,
-                    showCover: false,
-                    usePortrait: isSinglePage,
-                    mobileScrollSupport: false
-                });
+                // Wait for the container's new width to be applied before PageFlip
+                // measures it. This avoids the book collapsing during a layout change.
+                requestAnimationFrame(function() {
+                    pageFlip = new St.PageFlip(flipbookContainer, {
+                        width: 400,
+                        height: 518,
+                        size: "stretch",
+                        minWidth: 280,
+                        maxWidth: 800,
+                        minHeight: 363,
+                        maxHeight: 1036,
+                        showCover: false,
+                        usePortrait: isSinglePage,
+                        mobileScrollSupport: false
+                    });
 
-                // Clone the saved page elements so the book can be rebuilt
-                // whenever the reader changes between single and double page mode.
-                // IMPORTANT: cloneNode() does not copy the pixels drawn on a canvas,
-                // so copy each canvas image separately to prevent blank white pages.
-                const pagesForFlipbook = bookPages.map(function(page) {
-                    const clonedPage = page.cloneNode(true);
-                    const originalCanvas = page.querySelector("canvas");
-                    const clonedCanvas = clonedPage.querySelector("canvas");
+                    // Clone the saved PDF pages. Canvas pixels are not included by
+                    // cloneNode(), so copy the rendered image into each new canvas.
+                    const pagesForFlipbook = bookPages.map(function(page) {
+                        const clonedPage = page.cloneNode(true);
+                        const originalCanvas = page.querySelector("canvas");
+                        const clonedCanvas = clonedPage.querySelector("canvas");
 
-                    if (originalCanvas && clonedCanvas) {
-                        const clonedContext = clonedCanvas.getContext("2d");
-                        clonedContext.drawImage(originalCanvas, 0, 0);
-                    }
+                        if (originalCanvas && clonedCanvas) {
+                            const clonedContext = clonedCanvas.getContext("2d");
+                            clonedContext.drawImage(originalCanvas, 0, 0);
+                        }
 
-                    return clonedPage;
-                });
+                        return clonedPage;
+                    });
 
-                pageFlip.loadFromHTML(pagesForFlipbook);
-                pageFlip.turnToPage(Math.min(startPage, pdf.numPages - 1));
+                    pageFlip.loadFromHTML(pagesForFlipbook);
 
-                pageFlip.on("flip", function(event) {
-                    currentPageIndex = event.data;
+                    pageFlip.on("flip", function(event) {
+                        currentPageIndex = event.data;
+                        updatePageCounter(currentPageIndex);
+                    });
+
+                    // Restore the reader's position after the new book is loaded.
+                    pageFlip.turnToPage(pageToRestore);
+                    currentPageIndex = pageToRestore;
                     updatePageCounter(currentPageIndex);
                 });
-
-                currentPageIndex = Math.min(startPage, pdf.numPages - 1);
-                updatePageCounter(currentPageIndex);
             }
 
             // Create the initial layout.
