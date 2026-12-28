@@ -117,6 +117,36 @@
 
 
         /* ========================================
+           READING LAYOUT SELECTOR
+        ======================================== */
+
+        #layout-controls {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto 10px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #555;
+        }
+
+        #reading-layout {
+            padding: 9px 12px;
+            border: 1px solid #e8b4c9;
+            border-radius: 8px;
+            background: white;
+            color: #555;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+
+        /* ========================================
            FLIPBOOK
         ======================================== */
 
@@ -271,6 +301,11 @@
                 display: none;
             }
 
+            /* Mobile automatically uses single-page reading. */
+            #layout-controls {
+                display: none;
+            }
+
             #flipbook {
                 width: 95%;
                 margin: 15px auto 20px;
@@ -352,6 +387,16 @@
 
         <div id="reader-controls">
             <button id="fullscreen-button">⛶ Fullscreen</button>
+        </div>
+
+        <!-- Reading Layout Selector (hidden on mobile) -->
+
+        <div id="layout-controls">
+            <label for="reading-layout">Reading layout:</label>
+            <select id="reading-layout">
+                <option value="single">Single Page</option>
+                <option value="double" selected>Double Page</option>
+            </select>
         </div>
 
         <!-- Flipbook -->
@@ -474,48 +519,95 @@
 
 
             // ========================================
-            // CREATE THE FLIPBOOK
-            // ========================================
-
-            const pageFlip = new St.PageFlip(flipbookContainer, {
-
-                width: 400,
-                height: 518,
-
-                size: "stretch",
-
-                minWidth: 300,
-                maxWidth: 800,
-
-                minHeight: 388,
-                maxHeight: 1036,
-
-                showCover: false,
-                mobileScrollSupport: false
-
-            });
-
-            // Load all PDF pages into StPageFlip
-            pageFlip.loadFromHTML(bookPages);
-
-
-            // ========================================
-            // PAGE COUNTER
+            // CREATE AND CONFIGURE THE FLIPBOOK
             // ========================================
 
             const pageCounter = document.getElementById("page-counter");
+            const layoutSelector = document.getElementById("reading-layout");
+            const mobileLayout = window.matchMedia("(max-width: 600px)");
 
-            // Set the initial page number
-            pageCounter.textContent = "Page 1 of " + pdf.numPages;
+            let pageFlip = null;
+            let currentPageIndex = 0;
 
-            // Update the counter whenever a page turns
-            pageFlip.on("flip", function(event) {
+            // Mobile always uses one page at a time.
+            function getReadingLayout() {
+                if (mobileLayout.matches) {
+                    return "single";
+                }
 
-                const currentPage = event.data + 1;
+                return layoutSelector.value;
+            }
 
-                pageCounter.textContent =
-                    "Page " + currentPage + " of " + pdf.numPages;
+            function updatePageCounter(pageIndex) {
+                const layout = getReadingLayout();
+                const firstPage = pageIndex + 1;
 
+                if (layout === "double") {
+                    const lastPage = Math.min(firstPage + 1, pdf.numPages);
+
+                    pageCounter.textContent = firstPage === lastPage
+                        ? "Page " + firstPage + " of " + pdf.numPages
+                        : "Pages " + firstPage + "–" + lastPage + " of " + pdf.numPages;
+                } else {
+                    pageCounter.textContent = "Page " + firstPage + " of " + pdf.numPages;
+                }
+            }
+
+            function createFlipbook(startPage = 0) {
+                const layout = getReadingLayout();
+                const isSinglePage = layout === "single";
+
+                if (pageFlip) {
+                    pageFlip.destroy();
+                    pageFlip = null;
+                }
+
+                // A narrower stage encourages PageFlip's portrait/single-page layout.
+                flipbookContainer.style.maxWidth = isSinglePage ? "550px" : "1100px";
+
+                pageFlip = new St.PageFlip(flipbookContainer, {
+                    width: 400,
+                    height: 518,
+                    size: "stretch",
+                    minWidth: 280,
+                    maxWidth: 800,
+                    minHeight: 363,
+                    maxHeight: 1036,
+                    showCover: false,
+                    usePortrait: isSinglePage,
+                    mobileScrollSupport: false
+                });
+
+                // Clone the saved page elements so the book can be rebuilt
+                // whenever the reader changes between single and double page mode.
+                const pagesForFlipbook = bookPages.map(function(page) {
+                    return page.cloneNode(true);
+                });
+
+                pageFlip.loadFromHTML(pagesForFlipbook);
+                pageFlip.turnToPage(Math.min(startPage, pdf.numPages - 1));
+
+                pageFlip.on("flip", function(event) {
+                    currentPageIndex = event.data;
+                    updatePageCounter(currentPageIndex);
+                });
+
+                currentPageIndex = Math.min(startPage, pdf.numPages - 1);
+                updatePageCounter(currentPageIndex);
+            }
+
+            // Create the initial layout.
+            createFlipbook(0);
+
+            // Rebuild the book when the desktop layout selector changes.
+            layoutSelector.addEventListener("change", function() {
+                createFlipbook(currentPageIndex);
+            });
+
+            // If the browser is resized between mobile and desktop widths,
+            // switch automatically to the appropriate reading layout.
+            mobileLayout.addEventListener("change", function() {
+                createFlipbook(currentPageIndex);
             });
 
 
@@ -523,12 +615,10 @@
             // PAGE NAVIGATION BUTTONS
             // ========================================
 
-            // Previous page button
             document.getElementById("previous-button").onclick = function() {
                 pageFlip.flipPrev();
             };
 
-            // Next page button
             document.getElementById("next-button").onclick = function() {
                 pageFlip.flipNext();
             };
