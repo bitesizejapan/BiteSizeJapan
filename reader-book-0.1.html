@@ -580,8 +580,19 @@
 
                 // Clone the saved page elements so the book can be rebuilt
                 // whenever the reader changes between single and double page mode.
+                // IMPORTANT: cloneNode() does not copy the pixels drawn on a canvas,
+                // so copy each canvas image separately to prevent blank white pages.
                 const pagesForFlipbook = bookPages.map(function(page) {
-                    return page.cloneNode(true);
+                    const clonedPage = page.cloneNode(true);
+                    const originalCanvas = page.querySelector("canvas");
+                    const clonedCanvas = clonedPage.querySelector("canvas");
+
+                    if (originalCanvas && clonedCanvas) {
+                        const clonedContext = clonedCanvas.getContext("2d");
+                        clonedContext.drawImage(originalCanvas, 0, 0);
+                    }
+
+                    return clonedPage;
                 });
 
                 pageFlip.loadFromHTML(pagesForFlipbook);
