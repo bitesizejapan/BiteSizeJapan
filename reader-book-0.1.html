@@ -1,3 +1,5 @@
+? no:::
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -87,6 +89,28 @@
         #loading-message {
             color: #777;
             margin: 10px 0 25px;
+        }
+
+
+        /* ========================================
+           MY READING LINK
+        ======================================== */
+
+        .my-reading-link {
+            display: inline-block;
+            color: #c75f86;
+            background-color: #fce5ed;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .my-reading-link:hover {
+            background-color: #f5d3e0;
         }
 
 
@@ -403,6 +427,10 @@
 
     <main id="reader-stage">
 
+        <a href="my-reading.html" class="my-reading-link">
+            📚 My Reading
+        </a>
+
         <h1>Bite Size Japan Reader</h1>
 
         <p id="loading-message">Loading your book...</p>
@@ -472,6 +500,9 @@
     ======================================== -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- READING TRACKER -->
+    <script src="js/reading-tracker.js"></script>
 
     <script>
 
@@ -551,9 +582,11 @@
                 const layout = getReadingLayout();
                 const firstPage = pageIndex + 1;
 
+                let lastPage = firstPage;
+
                 if (layout === "double") {
 
-                    const lastPage = Math.min(firstPage + 1, pdf.numPages);
+                    lastPage = Math.min(firstPage + 1, pdf.numPages);
 
                     pageCounter.textContent = firstPage === lastPage
                         ? "Page " + firstPage + " of " + pdf.numPages
@@ -565,6 +598,16 @@
                         "Page " + firstPage + " of " + pdf.numPages;
 
                 }
+
+
+                // SAVE READING PROGRESS
+
+                ReadingTracker.updateProgress(
+                    "book-0-1",
+                    lastPage,
+                    pdf.numPages
+                );
+
             }
 
 
@@ -892,3 +935,4 @@
 </body>
 
 </html>
+```
