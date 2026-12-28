@@ -9,6 +9,8 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
+    <link rel="stylesheet" href="header-footer.css">
+
     <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,43 +26,6 @@
             font-family: 'Nunito', sans-serif;
             background: #f8f7fb;
             color: #444;
-        }
-
-        /* HEADER */
-
-        header {
-            background: white;
-            padding: 18px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            color: #e88eae;
-            font-size: 26px;
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        nav {
-            display: flex;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #555;
-            font-weight: 700;
-            transition: color 0.2s;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #e88eae;
         }
 
         /* MAIN CONTENT */
@@ -201,47 +166,9 @@
             color: #42627e;
         }
 
-        /* FOOTER */
-
-        footer {
-            background: white;
-            text-align: center;
-            padding: 25px 20px;
-            color: #888;
-            font-size: 14px;
-        }
-
-        footer p {
-            margin: 5px 0;
-        }
-
-        footer a {
-            color: #e88eae;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        footer a:hover {
-            color: #c75f86;
-        }
-
         /* MOBILE */
 
         @media (max-width: 650px) {
-
-            header {
-                flex-direction: column;
-                padding: 18px 20px;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 12px 18px;
-            }
-
-            nav a {
-                font-size: 14px;
-            }
 
             main {
                 padding: 35px 18px 50px;
@@ -268,22 +195,9 @@
 
 <body>
 
-    <!-- HEADER -->
+    <!-- SHARED HEADER -->
 
-    <header>
-
-        <a href="index.html" class="logo">Bite Size Japan</a>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="study.html" class="active">Study</a>
-            <a href="about.html">About</a>
-        </nav>
-
-    </header>
+    <div id="site-header"></div>
 
 
     <!-- MAIN CONTENT -->
@@ -485,21 +399,67 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- SHARED FOOTER -->
 
-    <footer>
+    <div id="site-footer"></div>
 
-        <p>Making Japanese reading a little easier, one bite at a time.</p>
 
-        <p>
-            <a href="about.html">About</a> ·
-            <a href="library.html">Library</a> ·
-            <a href="study.html">Study</a>
-        </p>
+    <!-- SHARED HEADER & FOOTER LOADER -->
 
-        <p>© 2026 Bite Size Japan. All rights reserved.</p>
+    <script>
+        // Load website header
+        fetch("header.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-header").innerHTML = data;
 
-    </footer>
+                // Highlight the current page
+                const currentPage = window.location.pathname.split("/").pop();
+
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    const linkPage = link.getAttribute("href");
+
+                    // Highlight Study on all study-related pages
+                    if (
+                        linkPage === "study.html" &&
+                        (
+                            currentPage === "study.html" ||
+                            currentPage.startsWith("flashcards") ||
+                            currentPage.startsWith("quiz")
+                        )
+                    ) {
+                        link.classList.add("active");
+                    }
+
+                    // Highlight other pages normally
+                    else if (linkPage === currentPage) {
+                        link.classList.add("active");
+                    }
+
+                });
+            })
+            .catch(error => console.error("Header loading error:", error));
+
+
+        // Load website footer
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-footer").innerHTML = data;
+            })
+            .catch(error => console.error("Footer loading error:", error));
+    </script>
 
 </body>
 </html>
