@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
+
+    <!-- Nunito Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f7fb;
+            color: #444;
+        }
+
+
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
+
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e88eae;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #c75f86;
+        }
+
+
+        /* ========================================
+           PAGE INTRODUCTION
+        ======================================== */
+
+        .page-intro {
+            text-align: center;
+            padding: 65px 20px 40px;
+        }
+
+        .page-intro h1 {
+            color: #c75f86;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .page-intro p {
+            color: #888;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+
+        /* ========================================
+           STUDY OPTIONS
+        ======================================== */
+
+        .study-section {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 10px 25px 65px;
+        }
+
+        .study-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .study-card {
+            background-color: white;
+            border: 1px solid #f0e3e9;
+            border-radius: 18px;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .study-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(180, 110, 140, 0.10);
+        }
+
+        .study-icon {
+            width: 85px;
+            height: 85px;
+            background-color: #fceaf1;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .study-card h2 {
+            color: #555;
+            font-size: 25px;
+            margin: 0 0 12px;
+        }
+
+        .study-card p {
+            color: #888;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0 0 25px;
+            max-width: 340px;
+            min-height: 76px;
+        }
+
+        .study-button {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+            background-color: #e88eae;
+            color: white;
+            padding: 13px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: background-color 0.2s ease;
+            margin-top: auto;
+        }
+
+        .study-button:hover {
+            background-color: #d87599;
+        }
+
+
+        /* ========================================
+           STUDY TIP
+        ======================================== */
+
+        .study-tip {
+            max-width: 900px;
+            margin: 0 auto 65px;
+            padding: 22px 25px;
+            background-color: #edf5fc;
+            border: 1px solid #dceaf6;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .study-tip h3 {
+            color: #6489a8;
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .study-tip p {
+            color: #7892a8;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+
+        /* ========================================
+           WEBSITE FOOTER
+        ======================================== */
+
+        .site-footer {
+            background-color: white;
+            margin-top: 30px;
+            border-top: 1px solid #f1dce4;
+        }
+
+        .footer-content {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #e88eae;
+        }
+
+        .footer-content p {
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #c75f86;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #e88eae;
+        }
+
+        .footer-bottom {
+            background-color: #fdf5f8;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .page-intro {
+                padding-top: 45px;
+            }
+
+            .page-intro h1 {
+                font-size: 30px;
+            }
+
+            .study-section {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .study-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .study-card {
+                padding: 30px 22px;
+            }
+
+            .study-tip {
+                margin-left: 18px;
+                margin-right: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
+
+    <header>
+
+        <div class="logo">Bite Size Japan</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="videos.html">Videos</a>
+            <a href="printables.html">Printables</a>
+            <a href="study.html" class="active">Study</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ========================================
+         PAGE INTRODUCTION
+    ======================================== -->
+
+    <section class="page-intro">
+
+        <h1>Study</h1>
+
+        <p>
+            Ready to practice your Japanese?
+            Explore our flashcards and quizzes to review what you've learned
+            and build your Japanese skills!
+        </p>
+
+    </section>
+
+
+    <!-- ========================================
+         STUDY OPTIONS
+    ======================================== -->
+
+    <section class="study-section">
+
+        <div class="study-grid">
+
+            <!-- FLASHCARDS -->
+
+            <div class="study-card">
+
+                <div class="study-icon">🗂️</div>
+
+                <h2>Flashcards</h2>
+
+                <p>
+                    Review hiragana, katakana, vocabulary, greetings,
+                    and grammar with interactive flashcard decks.
+                </p>
+
+                <a href="flashcards.html" class="study-button">
+                    Explore Flashcards
+                </a>
+
+            </div>
+
+
+            <!-- QUIZZES -->
+
+            <div class="study-card">
+
+                <div class="study-icon">✏️</div>
+
+                <h2>Quizzes</h2>
+
+                <p>
+                    Test your knowledge with Japanese writing practice,
+                    vocabulary questions, and reading comprehension quizzes.
+                </p>
+
+                <a href="quizzes.html" class="study-button">
+                    Explore Quizzes
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         STUDY TIP
+    ======================================== -->
+
+    <section class="study-tip">
+
+        <h3>💡 Study Tip</h3>
+
+        <p>
+            Try reviewing with flashcards first, then challenge yourself
+            with a quiz to see what you've learned!
+        </p>
+
+    </section>
+
+
+    <!-- ========================================
+         WEBSITE FOOTER
+    ======================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-logo">Bite Size Japan</div>
+
+            <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="library.html">Library</a>
+                <a href="videos.html">Videos</a>
+                <a href="printables.html">Printables</a>
+                <a href="study.html">Study</a>
+                <a href="about.html">About</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
