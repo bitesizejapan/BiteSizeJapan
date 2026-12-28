@@ -7,10 +7,8 @@
 
     <title>Reading | Bite Size Japan</title>
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
-    <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,9 +22,7 @@
             box-sizing: border-box;
         }
 
-        /* ========================================
-           GENERAL PAGE STYLING
-        ======================================== */
+        /* GENERAL PAGE STYLING */
 
         body {
             margin: 0;
@@ -37,9 +33,7 @@
         }
 
 
-        /* ========================================
-           HEADER & NAVIGATION
-        ======================================== */
+        /* HEADER & NAVIGATION */
 
         header {
             background-color: white;
@@ -68,9 +62,7 @@
         }
 
 
-        /* ========================================
-           READER AREA
-        ======================================== */
+        /* READER AREA */
 
         #reader-stage {
             max-width: 1240px;
@@ -90,41 +82,40 @@
         }
 
 
-        /* ========================================
-           MY READING LINK
-        ======================================== */
-
-        .my-reading-link {
-            display: inline-block;
-            color: #c75f86;
-            background-color: #fce5ed;
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            transition: 0.2s;
-        }
-
-        .my-reading-link:hover {
-            background-color: #f5d3e0;
-        }
-
-
-        /* ========================================
-           FULLSCREEN BUTTON
-        ======================================== */
+        /* READER CONTROLS */
 
         #reader-controls {
             width: 90%;
             max-width: 1100px;
             margin: 0 auto;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
         }
+
+
+        /* READING PROGRESS BUTTON */
+
+        .reading-progress-link {
+            display: inline-block;
+            color: #c75f86;
+            background-color: #fce5ed;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .reading-progress-link:hover {
+            background-color: #f5d3e0;
+        }
+
+
+        /* FULLSCREEN BUTTON */
 
         #fullscreen-button {
             background-color: #f3a6c8;
@@ -137,6 +128,7 @@
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s;
+            white-space: nowrap;
         }
 
         #fullscreen-button:hover {
@@ -144,9 +136,7 @@
         }
 
 
-        /* ========================================
-           READING LAYOUT SELECTOR
-        ======================================== */
+        /* READING LAYOUT SELECTOR */
 
         #layout-controls {
             display: flex;
@@ -172,9 +162,7 @@
         }
 
 
-        /* ========================================
-           FLIPBOOK
-        ======================================== */
+        /* FLIPBOOK */
 
         #flipbook {
             margin: 20px auto 25px;
@@ -198,9 +186,7 @@
         }
 
 
-        /* ========================================
-           PAGE NAVIGATION
-        ======================================== */
+        /* PAGE NAVIGATION */
 
         #page-controls {
             display: flex;
@@ -239,9 +225,7 @@
         }
 
 
-        /* ========================================
-           WEBSITE FOOTER
-        ======================================== */
+        /* WEBSITE FOOTER */
 
         .site-footer {
             background-color: white;
@@ -296,9 +280,7 @@
         }
 
 
-        /* ========================================
-           MOBILE LAYOUT
-        ======================================== */
+        /* MOBILE LAYOUT */
 
         @media (max-width: 600px) {
 
@@ -338,6 +320,11 @@
                 display: none;
             }
 
+            .reading-progress-link {
+                padding: 9px 14px;
+                font-size: 13px;
+            }
+
             #flipbook {
                 width: 95%;
                 margin: 15px auto 20px;
@@ -357,12 +344,11 @@
                 font-size: 14px;
                 min-width: 85px;
             }
+
         }
 
 
-        /* ========================================
-           FULLSCREEN BOOK LAYOUT
-        ======================================== */
+        /* FULLSCREEN BOOK LAYOUT */
 
         #flipbook:fullscreen {
             background-color: #f8f7fb;
@@ -399,9 +385,7 @@
 
 <body>
 
-    <!-- ========================================
-         WEBSITE HEADER
-    ======================================== -->
+    <!-- WEBSITE HEADER -->
 
     <header>
 
@@ -419,21 +403,19 @@
     </header>
 
 
-    <!-- ========================================
-         READER AREA
-    ======================================== -->
+    <!-- READER AREA -->
 
     <main id="reader-stage">
-
-        <a href="my-reading.html" class="my-reading-link">
-            📚 My Reading
-        </a>
 
         <h1>Bite Size Japan Reader</h1>
 
         <p id="loading-message">Loading your book...</p>
 
         <div id="reader-controls">
+
+            <a href="reading-progress.htm" class="reading-progress-link">
+                Reading Progress
+            </a>
 
             <div id="layout-controls">
                 <label for="reading-layout">Reading layout:</label>
@@ -463,9 +445,7 @@
     </main>
 
 
-    <!-- ========================================
-         WEBSITE FOOTER
-    ======================================== -->
+    <!-- WEBSITE FOOTER -->
 
     <footer class="site-footer">
 
@@ -493,28 +473,25 @@
     </footer>
 
 
-    <!-- ========================================
-         PDF.JS LIBRARY
-    ======================================== -->
+    <!-- PDF.JS LIBRARY -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
     <!-- READING TRACKER -->
+
     <script src="js/reading-tracker.js"></script>
 
     <script>
 
-        // Location of our PDF
+        // LOCATION OF OUR PDF
+
         const pdfUrl = "books/level-0/Level%200%20-%20Book%201.pdf";
 
-        // Set up PDF.js
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 
-        // ========================================
         // LOAD THE PDF
-        // ========================================
 
         pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
@@ -525,7 +502,6 @@
 
             const bookPages = [];
 
-            // Render every PDF page
             for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 
                 const page = await pdf.getPage(pageNumber);
@@ -549,12 +525,11 @@
 
                 pageElement.appendChild(canvas);
                 bookPages.push(pageElement);
+
             }
 
 
-            // ========================================
             // CREATE AND CONFIGURE THE FLIPBOOK
-            // ========================================
 
             const pageCounter = document.getElementById("page-counter");
             const layoutSelector = document.getElementById("reading-layout");
@@ -572,6 +547,7 @@
                 }
 
                 return layoutSelector.value;
+
             }
 
 
@@ -613,12 +589,13 @@
 
                 const layout = getReadingLayout();
                 const isSinglePage = layout === "single";
+
                 const pageToRestore = Math.max(
                     0,
                     Math.min(startPage, pdf.numPages - 1)
                 );
 
-                // Destroy the previous flipbook if one exists.
+
                 if (pageFlip) {
 
                     pageFlip.destroy();
@@ -632,10 +609,10 @@
                     flipbookContainer.id = "flipbook";
 
                     readerStage.insertBefore(flipbookContainer, pageControls);
+
                 }
 
 
-                // Set flipbook dimensions.
                 flipbookContainer.style.width = "90%";
                 flipbookContainer.style.height = "560px";
                 flipbookContainer.style.maxWidth = "1100px";
@@ -667,7 +644,6 @@
                     });
 
 
-                    // Clone pages and preserve canvas pixels.
                     const pagesForFlipbook = bookPages.map(function(page) {
 
                         const clonedPage = page.cloneNode(true);
@@ -713,11 +689,13 @@
             }
 
 
-            // Initial flipbook
+            // INITIAL FLIPBOOK
+
             createFlipbook(0);
 
 
-            // Change layout when selector changes
+            // CHANGE LAYOUT
+
             layoutSelector.addEventListener("change", function() {
 
                 createFlipbook(currentPageIndex);
@@ -725,7 +703,8 @@
             });
 
 
-            // Respond to mobile/desktop resizing
+            // RESPOND TO MOBILE/DESKTOP RESIZING
+
             mobileLayout.addEventListener("change", function() {
 
                 createFlipbook(currentPageIndex);
@@ -733,9 +712,7 @@
             });
 
 
-            // ========================================
             // PAGE NAVIGATION BUTTONS
-            // ========================================
 
             document.getElementById("previous-button").onclick = function() {
 
@@ -755,15 +732,12 @@
             };
 
 
-            // ========================================
             // LOADING MESSAGE
-            // ========================================
 
             document.getElementById("loading-message").textContent =
                 "Your book is ready!";
 
             console.log("Flipbook created successfully!");
-
 
         }).catch(function(error) {
 
@@ -775,9 +749,7 @@
         });
 
 
-        // ========================================
         // FULLSCREEN BUTTON
-        // ========================================
 
         const fullscreenButton = document.getElementById("fullscreen-button");
 
@@ -798,9 +770,7 @@
         });
 
 
-        // ========================================
         // FULLSCREEN BOOK SIZING
-        // ========================================
 
         function updateFullscreenBookLayout() {
 
@@ -903,9 +873,7 @@
         }
 
 
-        // ========================================
         // FULLSCREEN CHANGE EVENT
-        // ========================================
 
         document.addEventListener("fullscreenchange", function() {
 
