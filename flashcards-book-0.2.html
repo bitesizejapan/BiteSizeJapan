@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -304,16 +305,11 @@
 
 <body>
 
-    <!-- ========================================
-         SHARED WEBSITE HEADER
-    ======================================== -->
-
+    <!-- SHARED WEBSITE HEADER -->
     <div id="site-header"></div>
 
 
-    <!-- ========================================
-         FLASHCARD CONTENT
-    ======================================== -->
+    <!-- FLASHCARD CONTENT -->
 
     <main class="page-container">
 
@@ -425,16 +421,11 @@
     </main>
 
 
-    <!-- ========================================
-         SHARED WEBSITE FOOTER
-    ======================================== -->
-
+    <!-- SHARED WEBSITE FOOTER -->
     <div id="site-footer"></div>
 
 
-    <!-- ========================================
-         FLASHCARD JAVASCRIPT
-    ======================================== -->
+    <!-- FLASHCARD JAVASCRIPT -->
 
     <script>
 
@@ -618,9 +609,7 @@
     </script>
 
 
-    <!-- ========================================
-         LOAD SHARED HEADER & FOOTER
-    ======================================== -->
+    <!-- LOAD SHARED HEADER & FOOTER -->
 
     <script>
 
@@ -636,12 +625,27 @@
 
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
+                // Highlight the Study navigation link on study-related pages
                 const currentPage = window.location.pathname.split("/").pop();
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
 
-                    if (link.getAttribute("href") === currentPage) {
+                    const linkPage = link.getAttribute("href");
+
+                    // Highlight Study on all study-related pages
+                    if (
+                        linkPage === "study.html" &&
+                        (
+                            currentPage === "study.html" ||
+                            currentPage.startsWith("flashcards") ||
+                            currentPage.startsWith("quiz")
+                        )
+                    ) {
+                        link.classList.add("active");
+                    }
+
+                    // Highlight other pages normally
+                    else if (linkPage === currentPage) {
                         link.classList.add("active");
                     }
 
@@ -670,3 +674,4 @@
 
 </body>
 </html>
+```
