@@ -9,11 +9,20 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
+    <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Shared Header & Footer Styling -->
+    <link rel="stylesheet" href="header-footer.css">
+
     <style>
+
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
+
         * {
             box-sizing: border-box;
         }
@@ -25,35 +34,10 @@
             color: #444;
         }
 
-        /* HEADER */
 
-        header {
-            background-color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #555;
-            margin-left: 25px;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #c75f86;
-        }
-
-        /* PAGE */
+        /* ========================================
+           PAGE
+        ======================================== */
 
         .page-container {
             max-width: 1150px;
@@ -73,7 +57,10 @@
             margin-bottom: 30px;
         }
 
-        /* LANGUAGE SETTINGS */
+
+        /* ========================================
+           LANGUAGE SETTINGS
+        ======================================== */
 
         .settings {
             display: flex;
@@ -107,7 +94,10 @@
             color: #555;
         }
 
-        /* FLASHCARD */
+
+        /* ========================================
+           FLASHCARD
+        ======================================== */
 
         .card-area {
             width: 100%;
@@ -196,7 +186,10 @@
             margin-top: 25px;
         }
 
-        /* NAVIGATION */
+
+        /* ========================================
+           NAVIGATION
+        ======================================== */
 
         .navigation {
             display: flex;
@@ -234,7 +227,10 @@
             min-width: 75px;
         }
 
-        /* ACTION BUTTONS */
+
+        /* ========================================
+           ACTION BUTTONS
+        ======================================== */
 
         .action-buttons {
             display: flex;
@@ -268,82 +264,10 @@
             margin-top: 5px;
         }
 
-        /* FOOTER */
 
-        .site-footer {
-            background: white;
-            margin-top: 60px;
-            border-top: 1px solid #f1dce4;
-        }
-
-        .footer-content {
-            text-align: center;
-            padding: 35px 20px 25px;
-        }
-
-        .footer-logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-
-        .footer-content p {
-            color: #888;
-            font-size: 14px;
-            margin: 12px 0 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #c75f86;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .footer-links a:hover {
-            color: #e88eae;
-        }
-
-        .footer-bottom {
-            background: #fdf5f8;
-            text-align: center;
-            padding: 15px;
-        }
-
-        .footer-bottom p {
-            color: #999;
-            font-size: 12px;
-            margin: 0;
-        }
-
-        /* MOBILE HEADER */
-
-        @media (max-width: 600px) {
-
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-
-            nav a {
-                margin: 0;
-            }
-        }
-
-        /* SMALL SCREEN FLASHCARDS */
+        /* ========================================
+           SMALL SCREEN FLASHCARDS
+        ======================================== */
 
         @media (max-width: 700px) {
 
@@ -372,34 +296,39 @@
                 min-width: 95px;
                 padding: 11px 15px;
             }
+
         }
+
     </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">Bite Size Japan</div>
+    <!-- ========================================
+         SHARED WEBSITE HEADER
+    ======================================== -->
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="flashcards.html" class="active">Flashcards</a>
-            <a href="about.html">About</a>
-        </nav>
-    </header>
+    <div id="site-header"></div>
+
+
+    <!-- ========================================
+         FLASHCARD CONTENT
+    ======================================== -->
 
     <main class="page-container">
 
         <h1>Book 2 Flashcards</h1>
+
         <p class="subtitle">Practice your Japanese greetings!</p>
+
+
+        <!-- LANGUAGE SETTINGS -->
 
         <div class="settings">
 
             <div class="setting-group">
                 <label for="frontLanguage">Front of Card</label>
+
                 <select id="frontLanguage">
                     <option value="english">English</option>
                     <option value="japanese">Japanese</option>
@@ -409,6 +338,7 @@
 
             <div class="setting-group">
                 <label for="backLanguage">Back of Card</label>
+
                 <select id="backLanguage">
                     <option value="japanese">Japanese</option>
                     <option value="english">English</option>
@@ -418,6 +348,9 @@
 
         </div>
 
+
+        <!-- FLASHCARD -->
+
         <div class="card-area">
 
             <div class="flashcard" id="flashcard">
@@ -425,15 +358,23 @@
                 <div class="card-inner">
 
                     <div class="card-face card-front">
+
                         <div class="card-label" id="frontLabel">English</div>
+
                         <div class="card-word" id="frontWord">Morning</div>
+
                         <div class="card-hint">Click to reveal answer</div>
+
                     </div>
 
                     <div class="card-face card-back">
+
                         <div class="card-label" id="backLabel">Japanese</div>
+
                         <div class="card-word" id="backWord">朝</div>
+
                         <div class="card-hint">Click to return</div>
+
                     </div>
 
                 </div>
@@ -441,6 +382,9 @@
             </div>
 
         </div>
+
+
+        <!-- PREVIOUS AND NEXT -->
 
         <div class="navigation">
 
@@ -456,6 +400,9 @@
 
         </div>
 
+
+        <!-- SHUFFLE AND RESTART -->
+
         <div class="action-buttons">
 
             <button type="button" class="action-button" id="shuffleButton">
@@ -468,34 +415,26 @@
 
         </div>
 
+
+        <!-- STUDY TIP -->
+
         <div class="tip">
             💡 Click the card to reveal the answer!
         </div>
 
     </main>
 
-    <footer class="site-footer">
 
-        <div class="footer-content">
-            <div class="footer-logo">Bite Size Japan</div>
+    <!-- ========================================
+         SHARED WEBSITE FOOTER
+    ======================================== -->
 
-            <p>Making Japanese reading a little easier, one bite at a time.</p>
+    <div id="site-footer"></div>
 
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="library.html">Library</a>
-                <a href="videos.html">Videos</a>
-                <a href="printables.html">Printables</a>
-                <a href="flashcards.html">Flashcards</a>
-                <a href="about.html">About</a>
-            </div>
-        </div>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-        </div>
-
-    </footer>
+    <!-- ========================================
+         FLASHCARD JAVASCRIPT
+    ======================================== -->
 
     <script>
 
@@ -534,9 +473,11 @@
             }
         ];
 
+
         let cards = [...originalCards];
         let currentIndex = 0;
         let isFlipped = false;
+
 
         // PAGE ELEMENTS
 
@@ -552,6 +493,7 @@
         const backLanguage = document.getElementById("backLanguage");
 
         const progress = document.getElementById("progress");
+
 
         // DISPLAY CURRENT CARD
 
@@ -572,6 +514,7 @@
                 `${currentIndex + 1} / ${cards.length}`;
         }
 
+
         // RESET CARD TO FRONT WITHOUT ANIMATION
 
         function resetCardToFront() {
@@ -586,6 +529,7 @@
             flashcard.classList.remove("no-transition");
         }
 
+
         // FLIP CARD
 
         function flipCard() {
@@ -594,6 +538,7 @@
 
             flashcard.classList.toggle("flipped", isFlipped);
         }
+
 
         // NEXT AND PREVIOUS
 
@@ -605,6 +550,7 @@
             resetCardToFront();
             updateCard();
         }
+
 
         // SHUFFLE
 
@@ -623,6 +569,7 @@
             updateCard();
         }
 
+
         // RESTART
 
         function restartCards() {
@@ -634,6 +581,7 @@
             updateCard();
         }
 
+
         // UPDATE LANGUAGE DROPDOWNS
 
         function updateLanguages() {
@@ -641,6 +589,7 @@
             resetCardToFront();
             updateCard();
         }
+
 
         // CONNECT BUTTONS AND DROPDOWNS
 
@@ -661,9 +610,61 @@
         frontLanguage.addEventListener("change", updateLanguages);
         backLanguage.addEventListener("change", updateLanguages);
 
+
         // INITIALIZE PAGE
 
         updateCard();
+
+    </script>
+
+
+    <!-- ========================================
+         LOAD SHARED HEADER & FOOTER
+    ======================================== -->
+
+    <script>
+
+        // Load website header
+        fetch("header.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+
+                document.getElementById("site-header").innerHTML = data;
+
+                // Highlight the current page
+                const currentPage = window.location.pathname.split("/").pop();
+
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    if (link.getAttribute("href") === currentPage) {
+                        link.classList.add("active");
+                    }
+
+                });
+
+            })
+            .catch(error => console.error("Header loading error:", error));
+
+
+        // Load website footer
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+
+                document.getElementById("site-footer").innerHTML = data;
+
+            })
+            .catch(error => console.error("Footer loading error:", error));
 
     </script>
 
