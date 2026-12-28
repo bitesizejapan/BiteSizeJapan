@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -1406,8 +1407,11 @@
 
     </script>
 
+
     <!-- SHARED HEADER AND FOOTER LOADER -->
+
     <script>
+
         // Load website header
         fetch("header.html")
             .then(response => {
@@ -1417,18 +1421,38 @@
                 return response.text();
             })
             .then(data => {
+
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
+                // Highlight the Study navigation link on study-related pages
                 const currentPage = window.location.pathname.split("/").pop();
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
-                    if (link.getAttribute("href") === currentPage) {
+
+                    const linkPage = link.getAttribute("href");
+
+                    // Highlight Study on all study-related pages
+                    if (
+                        linkPage === "study.html" &&
+                        (
+                            currentPage === "study.html" ||
+                            currentPage.startsWith("flashcards") ||
+                            currentPage.startsWith("quiz")
+                        )
+                    ) {
                         link.classList.add("active");
                     }
+
+                    // Highlight other pages normally
+                    else if (linkPage === currentPage) {
+                        link.classList.add("active");
+                    }
+
                 });
+
             })
             .catch(error => console.error("Header loading error:", error));
+
 
         // Load website footer
         fetch("footer.html")
@@ -1439,10 +1463,14 @@
                 return response.text();
             })
             .then(data => {
+
                 document.getElementById("site-footer").innerHTML = data;
+
             })
             .catch(error => console.error("Footer loading error:", error));
+
     </script>
 
 </body>
 </html>
+```
