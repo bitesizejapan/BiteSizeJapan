@@ -302,7 +302,7 @@
                 display: none;
             }
 
-            /* Mobile automatically uses single-page reading. */
+            /* Mobile uses double-page reading; keep the selector hidden. */
             #layout-controls {
                 display: none;
             }
@@ -544,10 +544,11 @@
             let currentPageIndex = 0;
             let rebuildRequest = 0;
 
-            // Mobile always uses one page at a time.
+            // Mobile uses the default Double Page layout. The layout selector
+            // stays hidden on mobile, so the selected desktop option is not needed.
             function getReadingLayout() {
                 if (mobileLayout.matches) {
-                    return "single";
+                    return "double";
                 }
 
                 return layoutSelector.value;
@@ -614,7 +615,9 @@
                         // width is less than twice minWidth. Raising minWidth in
                         // Single Page mode deliberately triggers that same
                         // responsive breakpoint even on a wide desktop screen.
-                        minWidth: isSinglePage ? 700 : 280,
+                        // Keep the two-page spread active on narrow mobile screens.
+                        // A low mobile minWidth prevents PageFlip's portrait breakpoint.
+                        minWidth: isSinglePage ? 700 : (mobileLayout.matches ? 100 : 280),
                         maxWidth: 800,
                         minHeight: 363,
                         maxHeight: 1036,
@@ -737,9 +740,10 @@
             if (!isFullscreen) {
                 // Restore the normal reader sizing when fullscreen closes.
                 const settings = pageFlip.getSettings();
-                const single = window.matchMedia("(max-width: 600px)").matches ||
+                const isMobile = window.matchMedia("(max-width: 600px)").matches;
+                const single = !isMobile &&
                     document.getElementById("reading-layout").value === "single";
-                settings.minWidth = single ? 700 : 280;
+                settings.minWidth = single ? 700 : (isMobile ? 100 : 280);
                 settings.maxWidth = 800;
                 settings.maxHeight = 1036;
                 const wrapper = flipbook.querySelector(".stf__wrapper");
@@ -753,7 +757,7 @@
 
             const isMobile = window.matchMedia("(max-width: 600px)").matches;
             const selectedLayout = isMobile
-                ? "single"
+                ? "double"
                 : document.getElementById("reading-layout").value;
             const isSinglePage = selectedLayout === "single";
 
@@ -775,7 +779,7 @@
             const settings = pageFlip.getSettings();
             settings.minWidth = isSinglePage
                 ? Math.ceil(flipbook.clientWidth / 2) + 1
-                : 280;
+                : (isMobile ? 100 : 280);
             settings.maxWidth = fittedPageWidth;
             settings.maxHeight = fittedPageHeight;
 
