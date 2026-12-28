@@ -9,7 +9,6 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
-    <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,9 +21,11 @@
         body {
             margin: 0;
             font-family: 'Nunito', sans-serif;
-            background-color: #f8f7fb;
+            background: #f8f7fb;
             color: #444;
         }
+
+        /* HEADER */
 
         header {
             background-color: white;
@@ -52,197 +53,306 @@
             color: #c75f86;
         }
 
+        /* PAGE */
+
         .page-container {
-            max-width: 900px;
-            margin: 50px auto;
+            max-width: 1150px;
+            margin: 45px auto;
             padding: 0 20px;
             text-align: center;
         }
 
         h1 {
             color: #c75f86;
-            font-size: 34px;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
         }
 
         .subtitle {
-            color: #777;
+            color: #888;
+            margin-top: 0;
             margin-bottom: 30px;
         }
 
-        .settings {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-            margin-bottom: 25px;
-        }
+        /* LANGUAGE SETTINGS */
 
-        .dropdowns {
+        .settings {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 25px;
             flex-wrap: wrap;
-            margin-bottom: 18px;
+            margin-bottom: 30px;
         }
 
-        .dropdown-group {
+        .setting-group {
             display: flex;
             flex-direction: column;
             gap: 7px;
             text-align: left;
         }
 
-        label {
-            font-weight: 700;
-            color: #555;
+        .setting-group label {
+            font-weight: 800;
+            color: #c75f86;
+            font-size: 14px;
         }
 
         select {
-            padding: 10px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            padding: 11px 15px;
+            border: 1px solid #e8cbd7;
+            border-radius: 10px;
+            background: white;
             font-family: inherit;
             font-size: 15px;
-            background: white;
-            cursor: pointer;
+            min-width: 165px;
+            color: #555;
         }
 
-        .checkboxes {
+        /* DECK OPTIONS */
+
+        .deck-options {
             display: flex;
             justify-content: center;
+            gap: 25px;
             flex-wrap: wrap;
-            gap: 20px;
+            margin: 0 0 35px;
         }
 
-        .checkboxes label {
-            font-weight: 600;
+        .deck-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        .checkboxes input {
+        .deck-options input {
             accent-color: #e88eae;
-            margin-right: 6px;
+            width: 17px;
+            height: 17px;
             cursor: pointer;
         }
 
-        .flashcard-container {
-            perspective: 1000px;
+        /* FLASHCARD */
+
+        .card-area {
             width: 100%;
-            max-width: 420px;
-            height: 280px;
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
             margin: 0 auto 25px;
         }
 
         .flashcard {
+            width: min(600px, 90vw);
+            height: 360px;
+            cursor: pointer;
+            perspective: 1200px;
+        }
+
+        .card-inner {
             width: 100%;
             height: 100%;
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.6s;
-            cursor: pointer;
+            transition: transform 0.6s ease;
         }
 
-        .flashcard.flipped {
+        .flashcard.flipped .card-inner {
             transform: rotateY(180deg);
+        }
+
+        .flashcard.no-transition .card-inner {
+            transition: none;
         }
 
         .card-face {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            inset: 0;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            border-radius: 20px;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
-            padding: 20px;
+            justify-content: center;
+            padding: 30px;
+            border-radius: 22px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 8px 25px rgba(190, 125, 155, 0.15);
         }
 
         .card-front {
             background: white;
-            border: 3px solid #f3c6d6;
+            border: 3px solid #f1cbd9;
         }
 
         .card-back {
-            background: #fceaf1;
-            border: 3px solid #e88eae;
+            background: #edf5fc;
+            border: 3px solid #c9dff2;
             transform: rotateY(180deg);
         }
 
-        .card-character {
-            font-size: 90px;
-            font-weight: 700;
-            color: #c75f86;
-            line-height: 1.2;
-        }
-
         .card-label {
-            font-size: 15px;
-            color: #999;
-            margin-top: 12px;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
+            color: #c75f86;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             margin-bottom: 20px;
         }
 
+        .card-back .card-label {
+            color: #6995bd;
+        }
+
+        .card-word {
+            font-size: clamp(45px, 9vw, 90px);
+            font-weight: 800;
+            color: #444;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
+        .card-back .card-word {
+            color: #527da5;
+        }
+
+        .card-hint {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 25px;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 15px 0 25px;
+        }
+
         button {
-            border: none;
-            padding: 11px 22px;
-            border-radius: 25px;
             font-family: inherit;
-            font-size: 15px;
-            font-weight: 700;
             cursor: pointer;
-            transition: 0.2s;
+            border: none;
+            transition: 0.2s ease;
         }
 
-        button:hover {
-            transform: translateY(-2px);
-        }
-
-        .primary-button {
+        .nav-button {
             background: #e88eae;
             color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 800;
+            min-width: 115px;
         }
 
-        .secondary-button {
-            background: white;
-            color: #c75f86;
-            border: 1px solid #e88eae;
+        .nav-button:hover {
+            background: #c75f86;
+            transform: translateY(-2px);
         }
 
         .progress {
             color: #888;
+            font-weight: 800;
+            min-width: 75px;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .action-button {
+            background: white;
+            border: 1px solid #e8cbd7;
+            color: #c75f86;
+            padding: 10px 22px;
+            border-radius: 20px;
             font-size: 14px;
-            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .action-button:hover {
+            background: #fceaf1;
         }
 
         .tip {
+            display: inline-block;
             background: #edf5fc;
-            padding: 15px;
+            color: #6689a9;
+            padding: 12px 20px;
             border-radius: 12px;
-            color: #66809a;
-            margin-top: 30px;
+            font-size: 14px;
+            margin-top: 5px;
         }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #999;
-            font-size: 13px;
+        /* FOOTER */
+
+        .site-footer {
+            background: white;
             margin-top: 60px;
+            border-top: 1px solid #f1dce4;
         }
+
+        .footer-content {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e88eae;
+        }
+
+        .footer-content p {
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #c75f86;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #e88eae;
+        }
+
+        .footer-bottom {
+            background: #fdf5f8;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* MOBILE HEADER */
 
         @media (max-width: 600px) {
+
             header {
                 flex-direction: column;
                 gap: 15px;
@@ -258,33 +368,48 @@
             nav a {
                 margin: 0;
             }
+        }
+
+        /* SMALL SCREEN FLASHCARDS */
+
+        @media (max-width: 700px) {
 
             .page-container {
                 margin-top: 30px;
             }
 
-            h1 {
-                font-size: 28px;
+            .flashcard {
+                width: 90vw;
+                height: 320px;
             }
 
-            .flashcard-container {
-                height: 250px;
+            .card-face {
+                padding: 20px;
             }
 
-            .card-character {
-                font-size: 75px;
+            .card-word {
+                font-size: clamp(40px, 12vw, 70px);
             }
 
-            .settings {
-                padding: 18px 12px;
+            .navigation {
+                gap: 8px;
+            }
+
+            .nav-button {
+                min-width: 95px;
+                padding: 11px 15px;
+            }
+
+            .deck-options {
+                gap: 15px;
             }
         }
+
     </style>
 </head>
 
 <body>
 
-    <!-- Header -->
     <header>
         <div class="logo">Bite Size Japan</div>
 
@@ -298,7 +423,6 @@
         </nav>
     </header>
 
-    <!-- Main Content -->
     <main class="page-container">
 
         <h1>Katakana Flashcards</h1>
@@ -307,96 +431,120 @@
             Practice katakana, voiced sounds, and blended sounds!
         </p>
 
-        <!-- Settings -->
-        <section class="settings">
+        <!-- LANGUAGE SETTINGS -->
 
-            <div class="dropdowns">
+        <div class="settings">
 
-                <div class="dropdown-group">
-                    <label for="frontLanguage">Front of Card</label>
+            <div class="setting-group">
+                <label for="frontLanguage">Front of Card</label>
 
-                    <select id="frontLanguage">
-                        <option value="romaji">Romaji</option>
-                        <option value="kana">Katakana</option>
-                    </select>
-                </div>
-
-                <div class="dropdown-group">
-                    <label for="backLanguage">Back of Card</label>
-
-                    <select id="backLanguage">
-                        <option value="kana">Katakana</option>
-                        <option value="romaji">Romaji</option>
-                    </select>
-                </div>
-
+                <select id="frontLanguage">
+                    <option value="romaji">Romaji</option>
+                    <option value="katakana">Katakana</option>
+                </select>
             </div>
 
-            <div class="checkboxes">
+            <div class="setting-group">
+                <label for="backLanguage">Back of Card</label>
 
-                <label>
-                    <input type="checkbox" id="includeVoiced">
-                    Include voiced sounds
-                </label>
-
-                <label>
-                    <input type="checkbox" id="includeBlended">
-                    Include blended sounds
-                </label>
-
+                <select id="backLanguage">
+                    <option value="katakana">Katakana</option>
+                    <option value="romaji">Romaji</option>
+                </select>
             </div>
 
-        </section>
+        </div>
 
-        <!-- Flashcard -->
-        <div class="flashcard-container">
+        <!-- DECK OPTIONS -->
 
-            <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="deck-options">
 
-                <div class="card-face card-front">
-                    <div class="card-character" id="frontText">a</div>
-                    <div class="card-label">Click to reveal</div>
-                </div>
+            <label>
+                <input type="checkbox" id="includeVoiced">
+                Include voiced sounds
+            </label>
 
-                <div class="card-face card-back">
-                    <div class="card-character" id="backText">ア</div>
-                    <div class="card-label">Answer</div>
+            <label>
+                <input type="checkbox" id="includeBlended">
+                Include blended sounds
+            </label>
+
+        </div>
+
+        <!-- FLASHCARD -->
+
+        <div class="card-area">
+
+            <div class="flashcard" id="flashcard">
+
+                <div class="card-inner">
+
+                    <div class="card-face card-front">
+
+                        <div class="card-label" id="frontLabel">
+                            Romaji
+                        </div>
+
+                        <div class="card-word" id="frontWord">
+                            a
+                        </div>
+
+                        <div class="card-hint">
+                            Click to reveal answer
+                        </div>
+
+                    </div>
+
+                    <div class="card-face card-back">
+
+                        <div class="card-label" id="backLabel">
+                            Katakana
+                        </div>
+
+                        <div class="card-word" id="backWord">
+                            ア
+                        </div>
+
+                        <div class="card-hint">
+                            Click to return
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
 
         </div>
 
-        <!-- Progress -->
-        <div class="progress" id="progress">
-            Card 1 of 46
-        </div>
+        <!-- NAVIGATION -->
 
-        <!-- Controls -->
-        <div class="controls">
+        <div class="navigation">
 
-            <button class="secondary-button" onclick="previousCard()">
-                Previous
+            <button type="button" class="nav-button" id="previousButton">
+                ← Previous
             </button>
 
-            <button class="primary-button" onclick="flipCard()">
-                Flip Card
-            </button>
+            <span class="progress" id="progress">
+                1 / 46
+            </span>
 
-            <button class="secondary-button" onclick="nextCard()">
-                Next
+            <button type="button" class="nav-button" id="nextButton">
+                Next →
             </button>
 
         </div>
 
-        <div class="controls">
+        <!-- ACTION BUTTONS -->
 
-            <button class="secondary-button" onclick="shuffleCards()">
-                Shuffle
+        <div class="action-buttons">
+
+            <button type="button" class="action-button" id="shuffleButton">
+                🔀 Shuffle
             </button>
 
-            <button class="secondary-button" onclick="restartCards()">
-                Restart
+            <button type="button" class="action-button" id="restartButton">
+                ↻ Restart
             </button>
 
         </div>
@@ -407,315 +555,337 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer>
-        Making Japanese reading a little easier, one bite at a time.
-        <br><br>
-        © 2026 Bite Size Japan. All rights reserved.
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                Bite Size Japan
+            </div>
+
+            <p>
+                Making Japanese reading a little easier, one bite at a time.
+            </p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="library.html">Library</a>
+                <a href="videos.html">Videos</a>
+                <a href="printables.html">Printables</a>
+                <a href="flashcards.html">Flashcards</a>
+                <a href="about.html">About</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
+        </div>
+
     </footer>
 
     <script>
 
-        // =====================================
-        // KATAKANA FLASHCARD DATA
-        // =====================================
+        // KATAKANA VOCABULARY
 
         const originalCards = [
 
-            // Basic Katakana (46)
+            // BASIC KATAKANA
 
-            { romaji: "a", kana: "ア", type: "basic" },
-            { romaji: "i", kana: "イ", type: "basic" },
-            { romaji: "u", kana: "ウ", type: "basic" },
-            { romaji: "e", kana: "エ", type: "basic" },
-            { romaji: "o", kana: "オ", type: "basic" },
+            { katakana: "ア", romaji: "a", type: "basic" },
+            { katakana: "イ", romaji: "i", type: "basic" },
+            { katakana: "ウ", romaji: "u", type: "basic" },
+            { katakana: "エ", romaji: "e", type: "basic" },
+            { katakana: "オ", romaji: "o", type: "basic" },
 
-            { romaji: "ka", kana: "カ", type: "basic" },
-            { romaji: "ki", kana: "キ", type: "basic" },
-            { romaji: "ku", kana: "ク", type: "basic" },
-            { romaji: "ke", kana: "ケ", type: "basic" },
-            { romaji: "ko", kana: "コ", type: "basic" },
+            { katakana: "カ", romaji: "ka", type: "basic" },
+            { katakana: "キ", romaji: "ki", type: "basic" },
+            { katakana: "ク", romaji: "ku", type: "basic" },
+            { katakana: "ケ", romaji: "ke", type: "basic" },
+            { katakana: "コ", romaji: "ko", type: "basic" },
 
-            { romaji: "sa", kana: "サ", type: "basic" },
-            { romaji: "shi", kana: "シ", type: "basic" },
-            { romaji: "su", kana: "ス", type: "basic" },
-            { romaji: "se", kana: "セ", type: "basic" },
-            { romaji: "so", kana: "ソ", type: "basic" },
+            { katakana: "サ", romaji: "sa", type: "basic" },
+            { katakana: "シ", romaji: "shi", type: "basic" },
+            { katakana: "ス", romaji: "su", type: "basic" },
+            { katakana: "セ", romaji: "se", type: "basic" },
+            { katakana: "ソ", romaji: "so", type: "basic" },
 
-            { romaji: "ta", kana: "タ", type: "basic" },
-            { romaji: "chi", kana: "チ", type: "basic" },
-            { romaji: "tsu", kana: "ツ", type: "basic" },
-            { romaji: "te", kana: "テ", type: "basic" },
-            { romaji: "to", kana: "ト", type: "basic" },
+            { katakana: "タ", romaji: "ta", type: "basic" },
+            { katakana: "チ", romaji: "chi", type: "basic" },
+            { katakana: "ツ", romaji: "tsu", type: "basic" },
+            { katakana: "テ", romaji: "te", type: "basic" },
+            { katakana: "ト", romaji: "to", type: "basic" },
 
-            { romaji: "na", kana: "ナ", type: "basic" },
-            { romaji: "ni", kana: "ニ", type: "basic" },
-            { romaji: "nu", kana: "ヌ", type: "basic" },
-            { romaji: "ne", kana: "ネ", type: "basic" },
-            { romaji: "no", kana: "ノ", type: "basic" },
+            { katakana: "ナ", romaji: "na", type: "basic" },
+            { katakana: "ニ", romaji: "ni", type: "basic" },
+            { katakana: "ヌ", romaji: "nu", type: "basic" },
+            { katakana: "ネ", romaji: "ne", type: "basic" },
+            { katakana: "ノ", romaji: "no", type: "basic" },
 
-            { romaji: "ha", kana: "ハ", type: "basic" },
-            { romaji: "hi", kana: "ヒ", type: "basic" },
-            { romaji: "fu", kana: "フ", type: "basic" },
-            { romaji: "he", kana: "ヘ", type: "basic" },
-            { romaji: "ho", kana: "ホ", type: "basic" },
+            { katakana: "ハ", romaji: "ha", type: "basic" },
+            { katakana: "ヒ", romaji: "hi", type: "basic" },
+            { katakana: "フ", romaji: "fu", type: "basic" },
+            { katakana: "ヘ", romaji: "he", type: "basic" },
+            { katakana: "ホ", romaji: "ho", type: "basic" },
 
-            { romaji: "ma", kana: "マ", type: "basic" },
-            { romaji: "mi", kana: "ミ", type: "basic" },
-            { romaji: "mu", kana: "ム", type: "basic" },
-            { romaji: "me", kana: "メ", type: "basic" },
-            { romaji: "mo", kana: "モ", type: "basic" },
+            { katakana: "マ", romaji: "ma", type: "basic" },
+            { katakana: "ミ", romaji: "mi", type: "basic" },
+            { katakana: "ム", romaji: "mu", type: "basic" },
+            { katakana: "メ", romaji: "me", type: "basic" },
+            { katakana: "モ", romaji: "mo", type: "basic" },
 
-            { romaji: "ya", kana: "ヤ", type: "basic" },
-            { romaji: "yu", kana: "ユ", type: "basic" },
-            { romaji: "yo", kana: "ヨ", type: "basic" },
+            { katakana: "ヤ", romaji: "ya", type: "basic" },
+            { katakana: "ユ", romaji: "yu", type: "basic" },
+            { katakana: "ヨ", romaji: "yo", type: "basic" },
 
-            { romaji: "ra", kana: "ラ", type: "basic" },
-            { romaji: "ri", kana: "リ", type: "basic" },
-            { romaji: "ru", kana: "ル", type: "basic" },
-            { romaji: "re", kana: "レ", type: "basic" },
-            { romaji: "ro", kana: "ロ", type: "basic" },
+            { katakana: "ラ", romaji: "ra", type: "basic" },
+            { katakana: "リ", romaji: "ri", type: "basic" },
+            { katakana: "ル", romaji: "ru", type: "basic" },
+            { katakana: "レ", romaji: "re", type: "basic" },
+            { katakana: "ロ", romaji: "ro", type: "basic" },
 
-            { romaji: "wa", kana: "ワ", type: "basic" },
-            { romaji: "wo", kana: "ヲ", type: "basic" },
-            { romaji: "n", kana: "ン", type: "basic" },
-
-
-            // Voiced Katakana (25)
-
-            { romaji: "ga", kana: "ガ", type: "voiced" },
-            { romaji: "gi", kana: "ギ", type: "voiced" },
-            { romaji: "gu", kana: "グ", type: "voiced" },
-            { romaji: "ge", kana: "ゲ", type: "voiced" },
-            { romaji: "go", kana: "ゴ", type: "voiced" },
-
-            { romaji: "za", kana: "ザ", type: "voiced" },
-            { romaji: "ji", kana: "ジ", type: "voiced" },
-            { romaji: "zu", kana: "ズ", type: "voiced" },
-            { romaji: "ze", kana: "ゼ", type: "voiced" },
-            { romaji: "zo", kana: "ゾ", type: "voiced" },
-
-            { romaji: "da", kana: "ダ", type: "voiced" },
-            { romaji: "ji", kana: "ヂ", type: "voiced" },
-            { romaji: "zu", kana: "ヅ", type: "voiced" },
-            { romaji: "de", kana: "デ", type: "voiced" },
-            { romaji: "do", kana: "ド", type: "voiced" },
-
-            { romaji: "ba", kana: "バ", type: "voiced" },
-            { romaji: "bi", kana: "ビ", type: "voiced" },
-            { romaji: "bu", kana: "ブ", type: "voiced" },
-            { romaji: "be", kana: "ベ", type: "voiced" },
-            { romaji: "bo", kana: "ボ", type: "voiced" },
-
-            { romaji: "pa", kana: "パ", type: "voiced" },
-            { romaji: "pi", kana: "ピ", type: "voiced" },
-            { romaji: "pu", kana: "プ", type: "voiced" },
-            { romaji: "pe", kana: "ペ", type: "voiced" },
-            { romaji: "po", kana: "ポ", type: "voiced" },
+            { katakana: "ワ", romaji: "wa", type: "basic" },
+            { katakana: "ヲ", romaji: "wo", type: "basic" },
+            { katakana: "ン", romaji: "n", type: "basic" },
 
 
-            // Blended Katakana (33)
+            // VOICED SOUNDS: G ROW
 
-            { romaji: "kya", kana: "キャ", type: "blended" },
-            { romaji: "kyu", kana: "キュ", type: "blended" },
-            { romaji: "kyo", kana: "キョ", type: "blended" },
+            { katakana: "ガ", romaji: "ga", type: "voiced" },
+            { katakana: "ギ", romaji: "gi", type: "voiced" },
+            { katakana: "グ", romaji: "gu", type: "voiced" },
+            { katakana: "ゲ", romaji: "ge", type: "voiced" },
+            { katakana: "ゴ", romaji: "go", type: "voiced" },
 
-            { romaji: "sha", kana: "シャ", type: "blended" },
-            { romaji: "shu", kana: "シュ", type: "blended" },
-            { romaji: "sho", kana: "ショ", type: "blended" },
 
-            { romaji: "cha", kana: "チャ", type: "blended" },
-            { romaji: "chu", kana: "チュ", type: "blended" },
-            { romaji: "cho", kana: "チョ", type: "blended" },
+            // VOICED SOUNDS: Z ROW
 
-            { romaji: "nya", kana: "ニャ", type: "blended" },
-            { romaji: "nyu", kana: "ニュ", type: "blended" },
-            { romaji: "nyo", kana: "ニョ", type: "blended" },
+            { katakana: "ザ", romaji: "za", type: "voiced" },
+            { katakana: "ジ", romaji: "ji", type: "voiced" },
+            { katakana: "ズ", romaji: "zu", type: "voiced" },
+            { katakana: "ゼ", romaji: "ze", type: "voiced" },
+            { katakana: "ゾ", romaji: "zo", type: "voiced" },
 
-            { romaji: "hya", kana: "ヒャ", type: "blended" },
-            { romaji: "hyu", kana: "ヒュ", type: "blended" },
-            { romaji: "hyo", kana: "ヒョ", type: "blended" },
 
-            { romaji: "mya", kana: "ミャ", type: "blended" },
-            { romaji: "myu", kana: "ミュ", type: "blended" },
-            { romaji: "myo", kana: "ミョ", type: "blended" },
+            // VOICED SOUNDS: D ROW
 
-            { romaji: "rya", kana: "リャ", type: "blended" },
-            { romaji: "ryu", kana: "リュ", type: "blended" },
-            { romaji: "ryo", kana: "リョ", type: "blended" },
+            { katakana: "ダ", romaji: "da", type: "voiced" },
+            { katakana: "ヂ", romaji: "ji", type: "voiced" },
+            { katakana: "ヅ", romaji: "zu", type: "voiced" },
+            { katakana: "デ", romaji: "de", type: "voiced" },
+            { katakana: "ド", romaji: "do", type: "voiced" },
 
-            { romaji: "gya", kana: "ギャ", type: "blended" },
-            { romaji: "gyu", kana: "ギュ", type: "blended" },
-            { romaji: "gyo", kana: "ギョ", type: "blended" },
 
-            { romaji: "ja", kana: "ジャ", type: "blended" },
-            { romaji: "ju", kana: "ジュ", type: "blended" },
-            { romaji: "jo", kana: "ジョ", type: "blended" },
+            // VOICED SOUNDS: B ROW
 
-            { romaji: "bya", kana: "ビャ", type: "blended" },
-            { romaji: "byu", kana: "ビュ", type: "blended" },
-            { romaji: "byo", kana: "ビョ", type: "blended" },
+            { katakana: "バ", romaji: "ba", type: "voiced" },
+            { katakana: "ビ", romaji: "bi", type: "voiced" },
+            { katakana: "ブ", romaji: "bu", type: "voiced" },
+            { katakana: "ベ", romaji: "be", type: "voiced" },
+            { katakana: "ボ", romaji: "bo", type: "voiced" },
 
-            { romaji: "pya", kana: "ピャ", type: "blended" },
-            { romaji: "pyu", kana: "ピュ", type: "blended" },
-            { romaji: "pyo", kana: "ピョ", type: "blended" }
+
+            // HANDAKUTEN: P ROW
+
+            { katakana: "パ", romaji: "pa", type: "voiced" },
+            { katakana: "ピ", romaji: "pi", type: "voiced" },
+            { katakana: "プ", romaji: "pu", type: "voiced" },
+            { katakana: "ペ", romaji: "pe", type: "voiced" },
+            { katakana: "ポ", romaji: "po", type: "voiced" },
+
+
+            // BLENDED SOUNDS: K ROW
+
+            { katakana: "キャ", romaji: "kya", type: "blended" },
+            { katakana: "キュ", romaji: "kyu", type: "blended" },
+            { katakana: "キョ", romaji: "kyo", type: "blended" },
+
+
+            // BLENDED SOUNDS: SH ROW
+
+            { katakana: "シャ", romaji: "sha", type: "blended" },
+            { katakana: "シュ", romaji: "shu", type: "blended" },
+            { katakana: "ショ", romaji: "sho", type: "blended" },
+
+
+            // BLENDED SOUNDS: CH ROW
+
+            { katakana: "チャ", romaji: "cha", type: "blended" },
+            { katakana: "チュ", romaji: "chu", type: "blended" },
+            { katakana: "チョ", romaji: "cho", type: "blended" },
+
+
+            // BLENDED SOUNDS: N ROW
+
+            { katakana: "ニャ", romaji: "nya", type: "blended" },
+            { katakana: "ニュ", romaji: "nyu", type: "blended" },
+            { katakana: "ニョ", romaji: "nyo", type: "blended" },
+
+
+            // BLENDED SOUNDS: H ROW
+
+            { katakana: "ヒャ", romaji: "hya", type: "blended" },
+            { katakana: "ヒュ", romaji: "hyu", type: "blended" },
+            { katakana: "ヒョ", romaji: "hyo", type: "blended" },
+
+
+            // BLENDED SOUNDS: M ROW
+
+            { katakana: "ミャ", romaji: "mya", type: "blended" },
+            { katakana: "ミュ", romaji: "myu", type: "blended" },
+            { katakana: "ミョ", romaji: "myo", type: "blended" },
+
+
+            // BLENDED SOUNDS: R ROW
+
+            { katakana: "リャ", romaji: "rya", type: "blended" },
+            { katakana: "リュ", romaji: "ryu", type: "blended" },
+            { katakana: "リョ", romaji: "ryo", type: "blended" },
+
+
+            // BLENDED SOUNDS: G ROW
+
+            { katakana: "ギャ", romaji: "gya", type: "blended" },
+            { katakana: "ギュ", romaji: "gyu", type: "blended" },
+            { katakana: "ギョ", romaji: "gyo", type: "blended" },
+
+
+            // BLENDED SOUNDS: J ROW
+
+            { katakana: "ジャ", romaji: "ja", type: "blended" },
+            { katakana: "ジュ", romaji: "ju", type: "blended" },
+            { katakana: "ジョ", romaji: "jo", type: "blended" },
+
+
+            // BLENDED SOUNDS: B ROW
+
+            { katakana: "ビャ", romaji: "bya", type: "blended" },
+            { katakana: "ビュ", romaji: "byu", type: "blended" },
+            { katakana: "ビョ", romaji: "byo", type: "blended" },
+
+
+            // BLENDED SOUNDS: P ROW
+
+            { katakana: "ピャ", romaji: "pya", type: "blended" },
+            { katakana: "ピュ", romaji: "pyu", type: "blended" },
+            { katakana: "ピョ", romaji: "pyo", type: "blended" }
 
         ];
 
-
-        // =====================================
-        // FLASHCARD VARIABLES
-        // =====================================
-
         let cards = [];
         let currentIndex = 0;
+        let isFlipped = false;
 
+        // PAGE ELEMENTS
 
-        // =====================================
-        // GET SELECTED CARDS
-        // =====================================
+        const flashcard = document.getElementById("flashcard");
+
+        const frontWord = document.getElementById("frontWord");
+        const backWord = document.getElementById("backWord");
+
+        const frontLabel = document.getElementById("frontLabel");
+        const backLabel = document.getElementById("backLabel");
+
+        const frontLanguage = document.getElementById("frontLanguage");
+        const backLanguage = document.getElementById("backLanguage");
+
+        const progress = document.getElementById("progress");
+
+        const includeVoiced = document.getElementById("includeVoiced");
+        const includeBlended = document.getElementById("includeBlended");
+
+        // FILTER FLASHCARDS
 
         function getSelectedCards() {
 
-            const includeVoiced =
-                document.getElementById("includeVoiced").checked;
-
-            const includeBlended =
-                document.getElementById("includeBlended").checked;
-
             return originalCards.filter(card => {
 
-                if (card.type === "basic") {
-                    return true;
+                if (card.type === "voiced" && !includeVoiced.checked) {
+                    return false;
                 }
 
-                if (card.type === "voiced") {
-                    return includeVoiced;
+                if (card.type === "blended" && !includeBlended.checked) {
+                    return false;
                 }
 
-                if (card.type === "blended") {
-                    return includeBlended;
-                }
-
-                return false;
+                return true;
 
             });
 
         }
 
-
-        // =====================================
         // UPDATE DECK
-        // =====================================
 
         function updateDeck() {
 
             cards = getSelectedCards();
-
             currentIndex = 0;
 
             resetCardToFront();
-
             updateCard();
 
         }
 
-
-        // =====================================
-        // UPDATE CARD DISPLAY
-        // =====================================
+        // DISPLAY CURRENT CARD
 
         function updateCard() {
 
             const card = cards[currentIndex];
 
-            const frontLanguage =
-                document.getElementById("frontLanguage").value;
+            frontWord.textContent = card[frontLanguage.value];
+            backWord.textContent = card[backLanguage.value];
 
-            const backLanguage =
-                document.getElementById("backLanguage").value;
+            frontLabel.textContent =
+                frontLanguage.options[frontLanguage.selectedIndex].text;
 
-            const frontText =
-                frontLanguage === "romaji" ? card.romaji : card.kana;
+            backLabel.textContent =
+                backLanguage.options[backLanguage.selectedIndex].text;
 
-            const backText =
-                backLanguage === "romaji" ? card.romaji : card.kana;
-
-            document.getElementById("frontText").textContent = frontText;
-
-            document.getElementById("backText").textContent = backText;
-
-            document.getElementById("progress").textContent =
-                `Card ${currentIndex + 1} of ${cards.length}`;
+            progress.textContent =
+                `${currentIndex + 1} / ${cards.length}`;
 
         }
 
-
-        // =====================================
-        // RESET CARD TO FRONT
-        // =====================================
+        // RESET CARD TO FRONT WITHOUT ANIMATION
 
         function resetCardToFront() {
 
-            document.getElementById("flashcard")
-                .classList.remove("flipped");
+            flashcard.classList.add("no-transition");
+            flashcard.classList.remove("flipped");
+
+            isFlipped = false;
+
+            void flashcard.offsetWidth;
+
+            flashcard.classList.remove("no-transition");
 
         }
 
-
-        // =====================================
         // FLIP CARD
-        // =====================================
 
         function flipCard() {
 
-            document.getElementById("flashcard")
-                .classList.toggle("flipped");
+            isFlipped = !isFlipped;
+
+            flashcard.classList.toggle("flipped", isFlipped);
 
         }
 
+        // NEXT AND PREVIOUS
 
-        // =====================================
-        // NEXT CARD
-        // =====================================
+        function changeCard(direction) {
 
-        function nextCard() {
-
-            currentIndex++;
-
-            if (currentIndex >= cards.length) {
-                currentIndex = 0;
-            }
+            currentIndex =
+                (currentIndex + direction + cards.length) % cards.length;
 
             resetCardToFront();
-
             updateCard();
 
         }
 
-
-        // =====================================
-        // PREVIOUS CARD
-        // =====================================
-
-        function previousCard() {
-
-            currentIndex--;
-
-            if (currentIndex < 0) {
-                currentIndex = cards.length - 1;
-            }
-
-            resetCardToFront();
-
-            updateCard();
-
-        }
-
-
-        // =====================================
-        // SHUFFLE CARDS
-        // =====================================
+        // SHUFFLE
 
         function shuffleCards() {
 
@@ -730,56 +900,54 @@
             currentIndex = 0;
 
             resetCardToFront();
-
             updateCard();
 
         }
 
-
-        // =====================================
-        // RESTART CARDS
-        // =====================================
+        // RESTART
 
         function restartCards() {
 
-            updateDeck();
+            cards = getSelectedCards();
+            currentIndex = 0;
+
+            resetCardToFront();
+            updateCard();
 
         }
 
-
-        // =====================================
-        // UPDATE LANGUAGE
-        // =====================================
+        // UPDATE LANGUAGE DROPDOWNS
 
         function updateLanguages() {
 
             resetCardToFront();
-
             updateCard();
 
         }
 
+        // CONNECT BUTTONS AND DROPDOWNS
 
-        // =====================================
-        // EVENT LISTENERS
-        // =====================================
+        flashcard.addEventListener("click", flipCard);
 
-        document.getElementById("includeVoiced")
-            .addEventListener("change", updateDeck);
+        document.getElementById("previousButton")
+            .addEventListener("click", () => changeCard(-1));
 
-        document.getElementById("includeBlended")
-            .addEventListener("change", updateDeck);
+        document.getElementById("nextButton")
+            .addEventListener("click", () => changeCard(1));
 
-        document.getElementById("frontLanguage")
-            .addEventListener("change", updateLanguages);
+        document.getElementById("shuffleButton")
+            .addEventListener("click", shuffleCards);
 
-        document.getElementById("backLanguage")
-            .addEventListener("change", updateLanguages);
+        document.getElementById("restartButton")
+            .addEventListener("click", restartCards);
 
+        frontLanguage.addEventListener("change", updateLanguages);
+        backLanguage.addEventListener("change", updateLanguages);
 
-        // =====================================
-        // INITIALIZE FLASHCARDS
-        // =====================================
+        includeVoiced.addEventListener("change", updateDeck);
+        includeBlended.addEventListener("change", updateDeck);
+
+        // INITIALIZE PAGE
 
         updateDeck();
 
