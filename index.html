@@ -16,6 +16,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: 'Nunito', sans-serif;
@@ -145,19 +149,28 @@
         /* MOBILE */
 
         @media (max-width: 600px) {
+
             header {
                 flex-direction: column;
                 gap: 15px;
             }
 
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
             nav a {
-                margin: 0 8px;
+                margin: 0;
             }
 
             .hero h1 {
                 font-size: 36px;
             }
         }
+
     </style>
 </head>
 
