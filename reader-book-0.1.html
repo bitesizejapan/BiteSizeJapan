@@ -574,11 +574,14 @@
                 }
 
 
-                // SAVE READING PROGRESS
-
+               // Save reading progress
+                const lastVisiblePage = layout === "double"
+                    ? Math.min(firstPage + 1, pdf.numPages)
+                    : firstPage;
+                
                 ReadingTracker.updateProgress(
-                    "book-0-1",
-                    lastPage,
+                    "book-0-2",
+                    lastVisiblePage,
                     pdf.numPages
                 );
 
