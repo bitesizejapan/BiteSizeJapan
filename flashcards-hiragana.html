@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Hiragana Flashcards | Bite Size Japan</title>
+    <title>Katakana Flashcards | Bite Size Japan</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
@@ -425,10 +425,10 @@
 
     <main class="page-container">
 
-        <h1>Hiragana Flashcards</h1>
+        <h1>Katakana Flashcards</h1>
 
         <p class="subtitle">
-            Practice hiragana, voiced sounds, and blended sounds!
+            Practice katakana, voiced sounds, and blended sounds!
         </p>
 
         <!-- LANGUAGE SETTINGS -->
@@ -440,7 +440,7 @@
 
                 <select id="frontLanguage">
                     <option value="romaji">Romaji</option>
-                    <option value="hiragana">Hiragana</option>
+                    <option value="katakana">Katakana</option>
                 </select>
             </div>
 
@@ -448,7 +448,7 @@
                 <label for="backLanguage">Back of Card</label>
 
                 <select id="backLanguage">
-                    <option value="hiragana">Hiragana</option>
+                    <option value="katakana">Katakana</option>
                     <option value="romaji">Romaji</option>
                 </select>
             </div>
@@ -498,11 +498,11 @@
                     <div class="card-face card-back">
 
                         <div class="card-label" id="backLabel">
-                            Hiragana
+                            Katakana
                         </div>
 
                         <div class="card-word" id="backWord">
-                            あ
+                            ア
                         </div>
 
                         <div class="card-hint">
@@ -588,189 +588,189 @@
 
     <script>
 
-        // HIRAGANA VOCABULARY
+        // KATAKANA VOCABULARY
 
         const originalCards = [
 
-            // BASIC HIRAGANA
+            // BASIC KATAKANA
 
-            { hiragana: "あ", romaji: "a", type: "basic" },
-            { hiragana: "い", romaji: "i", type: "basic" },
-            { hiragana: "う", romaji: "u", type: "basic" },
-            { hiragana: "え", romaji: "e", type: "basic" },
-            { hiragana: "お", romaji: "o", type: "basic" },
+            { katakana: "ア", romaji: "a", type: "basic" },
+            { katakana: "イ", romaji: "i", type: "basic" },
+            { katakana: "ウ", romaji: "u", type: "basic" },
+            { katakana: "エ", romaji: "e", type: "basic" },
+            { katakana: "オ", romaji: "o", type: "basic" },
 
-            { hiragana: "か", romaji: "ka", type: "basic" },
-            { hiragana: "き", romaji: "ki", type: "basic" },
-            { hiragana: "く", romaji: "ku", type: "basic" },
-            { hiragana: "け", romaji: "ke", type: "basic" },
-            { hiragana: "こ", romaji: "ko", type: "basic" },
+            { katakana: "カ", romaji: "ka", type: "basic" },
+            { katakana: "キ", romaji: "ki", type: "basic" },
+            { katakana: "ク", romaji: "ku", type: "basic" },
+            { katakana: "ケ", romaji: "ke", type: "basic" },
+            { katakana: "コ", romaji: "ko", type: "basic" },
 
-            { hiragana: "さ", romaji: "sa", type: "basic" },
-            { hiragana: "し", romaji: "shi", type: "basic" },
-            { hiragana: "す", romaji: "su", type: "basic" },
-            { hiragana: "せ", romaji: "se", type: "basic" },
-            { hiragana: "そ", romaji: "so", type: "basic" },
+            { katakana: "サ", romaji: "sa", type: "basic" },
+            { katakana: "シ", romaji: "shi", type: "basic" },
+            { katakana: "ス", romaji: "su", type: "basic" },
+            { katakana: "セ", romaji: "se", type: "basic" },
+            { katakana: "ソ", romaji: "so", type: "basic" },
 
-            { hiragana: "た", romaji: "ta", type: "basic" },
-            { hiragana: "ち", romaji: "chi", type: "basic" },
-            { hiragana: "つ", romaji: "tsu", type: "basic" },
-            { hiragana: "て", romaji: "te", type: "basic" },
-            { hiragana: "と", romaji: "to", type: "basic" },
+            { katakana: "タ", romaji: "ta", type: "basic" },
+            { katakana: "チ", romaji: "chi", type: "basic" },
+            { katakana: "ツ", romaji: "tsu", type: "basic" },
+            { katakana: "テ", romaji: "te", type: "basic" },
+            { katakana: "ト", romaji: "to", type: "basic" },
 
-            { hiragana: "な", romaji: "na", type: "basic" },
-            { hiragana: "に", romaji: "ni", type: "basic" },
-            { hiragana: "ぬ", romaji: "nu", type: "basic" },
-            { hiragana: "ね", romaji: "ne", type: "basic" },
-            { hiragana: "の", romaji: "no", type: "basic" },
+            { katakana: "ナ", romaji: "na", type: "basic" },
+            { katakana: "ニ", romaji: "ni", type: "basic" },
+            { katakana: "ヌ", romaji: "nu", type: "basic" },
+            { katakana: "ネ", romaji: "ne", type: "basic" },
+            { katakana: "ノ", romaji: "no", type: "basic" },
 
-            { hiragana: "は", romaji: "ha", type: "basic" },
-            { hiragana: "ひ", romaji: "hi", type: "basic" },
-            { hiragana: "ふ", romaji: "fu", type: "basic" },
-            { hiragana: "へ", romaji: "he", type: "basic" },
-            { hiragana: "ほ", romaji: "ho", type: "basic" },
+            { katakana: "ハ", romaji: "ha", type: "basic" },
+            { katakana: "ヒ", romaji: "hi", type: "basic" },
+            { katakana: "フ", romaji: "fu", type: "basic" },
+            { katakana: "ヘ", romaji: "he", type: "basic" },
+            { katakana: "ホ", romaji: "ho", type: "basic" },
 
-            { hiragana: "ま", romaji: "ma", type: "basic" },
-            { hiragana: "み", romaji: "mi", type: "basic" },
-            { hiragana: "む", romaji: "mu", type: "basic" },
-            { hiragana: "め", romaji: "me", type: "basic" },
-            { hiragana: "も", romaji: "mo", type: "basic" },
+            { katakana: "マ", romaji: "ma", type: "basic" },
+            { katakana: "ミ", romaji: "mi", type: "basic" },
+            { katakana: "ム", romaji: "mu", type: "basic" },
+            { katakana: "メ", romaji: "me", type: "basic" },
+            { katakana: "モ", romaji: "mo", type: "basic" },
 
-            { hiragana: "や", romaji: "ya", type: "basic" },
-            { hiragana: "ゆ", romaji: "yu", type: "basic" },
-            { hiragana: "よ", romaji: "yo", type: "basic" },
+            { katakana: "ヤ", romaji: "ya", type: "basic" },
+            { katakana: "ユ", romaji: "yu", type: "basic" },
+            { katakana: "ヨ", romaji: "yo", type: "basic" },
 
-            { hiragana: "ら", romaji: "ra", type: "basic" },
-            { hiragana: "り", romaji: "ri", type: "basic" },
-            { hiragana: "る", romaji: "ru", type: "basic" },
-            { hiragana: "れ", romaji: "re", type: "basic" },
-            { hiragana: "ろ", romaji: "ro", type: "basic" },
+            { katakana: "ラ", romaji: "ra", type: "basic" },
+            { katakana: "リ", romaji: "ri", type: "basic" },
+            { katakana: "ル", romaji: "ru", type: "basic" },
+            { katakana: "レ", romaji: "re", type: "basic" },
+            { katakana: "ロ", romaji: "ro", type: "basic" },
 
-            { hiragana: "わ", romaji: "wa", type: "basic" },
-            { hiragana: "を", romaji: "wo", type: "basic" },
-            { hiragana: "ん", romaji: "n", type: "basic" },
+            { katakana: "ワ", romaji: "wa", type: "basic" },
+            { katakana: "ヲ", romaji: "wo", type: "basic" },
+            { katakana: "ン", romaji: "n", type: "basic" },
 
 
             // VOICED SOUNDS: G ROW
 
-            { hiragana: "が", romaji: "ga", type: "voiced" },
-            { hiragana: "ぎ", romaji: "gi", type: "voiced" },
-            { hiragana: "ぐ", romaji: "gu", type: "voiced" },
-            { hiragana: "げ", romaji: "ge", type: "voiced" },
-            { hiragana: "ご", romaji: "go", type: "voiced" },
+            { katakana: "ガ", romaji: "ga", type: "voiced" },
+            { katakana: "ギ", romaji: "gi", type: "voiced" },
+            { katakana: "グ", romaji: "gu", type: "voiced" },
+            { katakana: "ゲ", romaji: "ge", type: "voiced" },
+            { katakana: "ゴ", romaji: "go", type: "voiced" },
 
 
             // VOICED SOUNDS: Z ROW
 
-            { hiragana: "ざ", romaji: "za", type: "voiced" },
-            { hiragana: "じ", romaji: "ji", type: "voiced" },
-            { hiragana: "ず", romaji: "zu", type: "voiced" },
-            { hiragana: "ぜ", romaji: "ze", type: "voiced" },
-            { hiragana: "ぞ", romaji: "zo", type: "voiced" },
+            { katakana: "ザ", romaji: "za", type: "voiced" },
+            { katakana: "ジ", romaji: "ji", type: "voiced" },
+            { katakana: "ズ", romaji: "zu", type: "voiced" },
+            { katakana: "ゼ", romaji: "ze", type: "voiced" },
+            { katakana: "ゾ", romaji: "zo", type: "voiced" },
 
 
             // VOICED SOUNDS: D ROW
 
-            { hiragana: "だ", romaji: "da", type: "voiced" },
-            { hiragana: "ぢ", romaji: "ji", type: "voiced" },
-            { hiragana: "づ", romaji: "zu", type: "voiced" },
-            { hiragana: "で", romaji: "de", type: "voiced" },
-            { hiragana: "ど", romaji: "do", type: "voiced" },
+            { katakana: "ダ", romaji: "da", type: "voiced" },
+            { katakana: "ヂ", romaji: "ji", type: "voiced" },
+            { katakana: "ヅ", romaji: "zu", type: "voiced" },
+            { katakana: "デ", romaji: "de", type: "voiced" },
+            { katakana: "ド", romaji: "do", type: "voiced" },
 
 
             // VOICED SOUNDS: B ROW
 
-            { hiragana: "ば", romaji: "ba", type: "voiced" },
-            { hiragana: "び", romaji: "bi", type: "voiced" },
-            { hiragana: "ぶ", romaji: "bu", type: "voiced" },
-            { hiragana: "べ", romaji: "be", type: "voiced" },
-            { hiragana: "ぼ", romaji: "bo", type: "voiced" },
+            { katakana: "バ", romaji: "ba", type: "voiced" },
+            { katakana: "ビ", romaji: "bi", type: "voiced" },
+            { katakana: "ブ", romaji: "bu", type: "voiced" },
+            { katakana: "ベ", romaji: "be", type: "voiced" },
+            { katakana: "ボ", romaji: "bo", type: "voiced" },
 
 
             // HANDAKUTEN: P ROW
 
-            { hiragana: "ぱ", romaji: "pa", type: "voiced" },
-            { hiragana: "ぴ", romaji: "pi", type: "voiced" },
-            { hiragana: "ぷ", romaji: "pu", type: "voiced" },
-            { hiragana: "ぺ", romaji: "pe", type: "voiced" },
-            { hiragana: "ぽ", romaji: "po", type: "voiced" },
+            { katakana: "パ", romaji: "pa", type: "voiced" },
+            { katakana: "ピ", romaji: "pi", type: "voiced" },
+            { katakana: "プ", romaji: "pu", type: "voiced" },
+            { katakana: "ペ", romaji: "pe", type: "voiced" },
+            { katakana: "ポ", romaji: "po", type: "voiced" },
 
 
             // BLENDED SOUNDS: K ROW
 
-            { hiragana: "きゃ", romaji: "kya", type: "blended" },
-            { hiragana: "きゅ", romaji: "kyu", type: "blended" },
-            { hiragana: "きょ", romaji: "kyo", type: "blended" },
+            { katakana: "キャ", romaji: "kya", type: "blended" },
+            { katakana: "キュ", romaji: "kyu", type: "blended" },
+            { katakana: "キョ", romaji: "kyo", type: "blended" },
 
 
             // BLENDED SOUNDS: SH ROW
 
-            { hiragana: "しゃ", romaji: "sha", type: "blended" },
-            { hiragana: "しゅ", romaji: "shu", type: "blended" },
-            { hiragana: "しょ", romaji: "sho", type: "blended" },
+            { katakana: "シャ", romaji: "sha", type: "blended" },
+            { katakana: "シュ", romaji: "shu", type: "blended" },
+            { katakana: "ショ", romaji: "sho", type: "blended" },
 
 
             // BLENDED SOUNDS: CH ROW
 
-            { hiragana: "ちゃ", romaji: "cha", type: "blended" },
-            { hiragana: "ちゅ", romaji: "chu", type: "blended" },
-            { hiragana: "ちょ", romaji: "cho", type: "blended" },
+            { katakana: "チャ", romaji: "cha", type: "blended" },
+            { katakana: "チュ", romaji: "chu", type: "blended" },
+            { katakana: "チョ", romaji: "cho", type: "blended" },
 
 
             // BLENDED SOUNDS: N ROW
 
-            { hiragana: "にゃ", romaji: "nya", type: "blended" },
-            { hiragana: "にゅ", romaji: "nyu", type: "blended" },
-            { hiragana: "にょ", romaji: "nyo", type: "blended" },
+            { katakana: "ニャ", romaji: "nya", type: "blended" },
+            { katakana: "ニュ", romaji: "nyu", type: "blended" },
+            { katakana: "ニョ", romaji: "nyo", type: "blended" },
 
 
             // BLENDED SOUNDS: H ROW
 
-            { hiragana: "ひゃ", romaji: "hya", type: "blended" },
-            { hiragana: "ひゅ", romaji: "hyu", type: "blended" },
-            { hiragana: "ひょ", romaji: "hyo", type: "blended" },
+            { katakana: "ヒャ", romaji: "hya", type: "blended" },
+            { katakana: "ヒュ", romaji: "hyu", type: "blended" },
+            { katakana: "ヒョ", romaji: "hyo", type: "blended" },
 
 
             // BLENDED SOUNDS: M ROW
 
-            { hiragana: "みゃ", romaji: "mya", type: "blended" },
-            { hiragana: "みゅ", romaji: "myu", type: "blended" },
-            { hiragana: "みょ", romaji: "myo", type: "blended" },
+            { katakana: "ミャ", romaji: "mya", type: "blended" },
+            { katakana: "ミュ", romaji: "myu", type: "blended" },
+            { katakana: "ミョ", romaji: "myo", type: "blended" },
 
 
             // BLENDED SOUNDS: R ROW
 
-            { hiragana: "りゃ", romaji: "rya", type: "blended" },
-            { hiragana: "りゅ", romaji: "ryu", type: "blended" },
-            { hiragana: "りょ", romaji: "ryo", type: "blended" },
+            { katakana: "リャ", romaji: "rya", type: "blended" },
+            { katakana: "リュ", romaji: "ryu", type: "blended" },
+            { katakana: "リョ", romaji: "ryo", type: "blended" },
 
 
             // BLENDED SOUNDS: G ROW
 
-            { hiragana: "ぎゃ", romaji: "gya", type: "blended" },
-            { hiragana: "ぎゅ", romaji: "gyu", type: "blended" },
-            { hiragana: "ぎょ", romaji: "gyo", type: "blended" },
+            { katakana: "ギャ", romaji: "gya", type: "blended" },
+            { katakana: "ギュ", romaji: "gyu", type: "blended" },
+            { katakana: "ギョ", romaji: "gyo", type: "blended" },
 
 
             // BLENDED SOUNDS: J ROW
 
-            { hiragana: "じゃ", romaji: "ja", type: "blended" },
-            { hiragana: "じゅ", romaji: "ju", type: "blended" },
-            { hiragana: "じょ", romaji: "jo", type: "blended" },
+            { katakana: "ジャ", romaji: "ja", type: "blended" },
+            { katakana: "ジュ", romaji: "ju", type: "blended" },
+            { katakana: "ジョ", romaji: "jo", type: "blended" },
 
 
             // BLENDED SOUNDS: B ROW
 
-            { hiragana: "びゃ", romaji: "bya", type: "blended" },
-            { hiragana: "びゅ", romaji: "byu", type: "blended" },
-            { hiragana: "びょ", romaji: "byo", type: "blended" },
+            { katakana: "ビャ", romaji: "bya", type: "blended" },
+            { katakana: "ビュ", romaji: "byu", type: "blended" },
+            { katakana: "ビョ", romaji: "byo", type: "blended" },
 
 
             // BLENDED SOUNDS: P ROW
 
-            { hiragana: "ぴゃ", romaji: "pya", type: "blended" },
-            { hiragana: "ぴゅ", romaji: "pyu", type: "blended" },
-            { hiragana: "ぴょ", romaji: "pyo", type: "blended" }
+            { katakana: "ピャ", romaji: "pya", type: "blended" },
+            { katakana: "ピュ", romaji: "pyu", type: "blended" },
+            { katakana: "ピョ", romaji: "pyo", type: "blended" }
 
         ];
 
