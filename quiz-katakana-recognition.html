@@ -240,8 +240,13 @@ main {
     cursor: pointer;
 }
 
+.small-action:hover {
+    background: #f7d9e5;
+}
+
 .advanced-category {
     margin-top: 20px;
+    transition: opacity 0.2s;
 }
 
 .advanced-category h4 {
@@ -263,6 +268,7 @@ main {
     border: 1px solid #f0dce5;
     border-radius: 9px;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .row-option:hover {
@@ -273,11 +279,33 @@ main {
     accent-color: #e88eae;
     width: 17px;
     height: 17px;
+    flex-shrink: 0;
 }
 
 .row-option span {
     font-size: 14px;
     font-weight: 700;
+}
+
+/* DISABLED ADVANCED CATEGORIES */
+
+.advanced-category.disabled {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.advanced-category.disabled .row-option {
+    background: #f5f5f5;
+    border-color: #e5e5e5;
+    cursor: not-allowed;
+}
+
+.advanced-category.disabled .row-option:hover {
+    background: #f5f5f5;
+}
+
+.advanced-category.disabled input {
+    cursor: not-allowed;
 }
 
 .advanced-note {
@@ -637,8 +665,8 @@ footer a:hover {
         </p>
 
         <div class="advanced-actions">
-            <button class="small-action" onclick="selectAllRows()">Select All</button>
-            <button class="small-action" onclick="deselectAllRows()">Deselect All</button>
+            <button class="small-action" onclick="selectAllRows()" type="button">Select All</button>
+            <button class="small-action" onclick="deselectAllRows()" type="button">Deselect All</button>
         </div>
 
         <div id="advanced-rows"></div>
@@ -647,6 +675,7 @@ footer a:hover {
             Advanced Settings lets you choose individual rows.
             When you select specific rows, those selections
             determine which characters are included in your quiz.
+            Categories that aren't enabled above will be grayed out.
         </div>
 
     </div>
@@ -973,6 +1002,7 @@ function buildAdvancedSettings() {
 
         const section = document.createElement("div");
         section.className = "advanced-category";
+        section.dataset.group = groupKey;
 
         const heading = document.createElement("h4");
         heading.textContent = group.title;
@@ -1015,9 +1045,44 @@ function buildAdvancedSettings() {
 
     });
 
+    updateAdvancedAvailability();
     saveAdvancedSettings();
 
 }
+
+
+/* =====================================
+   ENABLE / DISABLE ADVANCED CATEGORIES
+===================================== */
+
+function updateAdvancedAvailability() {
+
+    const categorySettings = {
+        basic: true,
+        voiced: document.getElementById("include-voiced").checked,
+        blended: document.getElementById("include-blended").checked,
+        foreign: document.getElementById("include-foreign").checked
+    };
+
+    document.querySelectorAll(".advanced-category").forEach(section => {
+
+        const groupKey = section.dataset.group;
+        const enabled = categorySettings[groupKey];
+
+        section.classList.toggle("disabled", !enabled);
+
+        section.querySelectorAll("input").forEach(checkbox => {
+            checkbox.disabled = !enabled;
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   ADVANCED SETTINGS CONTROLS
+===================================== */
 
 function toggleAdvanced() {
 
@@ -1032,8 +1097,12 @@ function toggleAdvanced() {
 
 function selectAllRows() {
 
-    Object.keys(advancedSelections).forEach(key => {
-        advancedSelections[key] = true;
+    Object.entries(katakanaGroups).forEach(([groupKey, group]) => {
+
+        Object.keys(group.rows).forEach(rowKey => {
+            advancedSelections[`${groupKey}-${rowKey}`] = true;
+        });
+
     });
 
     saveAdvancedSettings();
@@ -1098,66 +1167,40 @@ function getAvailableKatakana() {
 
     const advancedOpen = document.getElementById("advanced-panel").classList.contains("open");
 
+    const categorySettings = {
+        basic: true,
+        voiced: document.getElementById("include-voiced").checked,
+        blended: document.getElementById("include-blended").checked,
+        foreign: document.getElementById("include-foreign").checked
+    };
+
     let selected = [];
 
-    if (advancedOpen) {
+    Object.entries(katakanaGroups).forEach(([groupKey, group]) => {
 
-        Object.entries(katakanaGroups).forEach(([groupKey, group]) => {
+        // Skip categories that aren't enabled.
+        if (!categorySettings[groupKey]) {
+            return;
+        }
 
-            Object.entries(group.rows).forEach(([rowKey, row]) => {
+        Object.entries(group.rows).forEach(([rowKey, row]) => {
 
-                const id = `${groupKey}-${rowKey}`;
+            const id = `${groupKey}-${rowKey}`;
 
-                if (advancedSelections[id]) {
+            // Use individual selections only when Advanced Settings is open.
+            const rowSelected = !advancedOpen || advancedSelections[id];
 
-                    row.characters.forEach(([character, answer]) => {
-                        selected.push({ character, answer });
-                    });
+            if (rowSelected) {
 
-                }
+                row.characters.forEach(([character, answer]) => {
+                    selected.push({ character, answer });
+                });
 
-            });
+            }
 
         });
 
-    } else {
-
-        const basic = katakanaGroups.basic;
-        const voiced = document.getElementById("include-voiced").checked;
-        const blended = document.getElementById("include-blended").checked;
-        const foreign = document.getElementById("include-foreign").checked;
-
-        Object.values(basic.rows).forEach(row => {
-            row.characters.forEach(([character, answer]) => {
-                selected.push({ character, answer });
-            });
-        });
-
-        if (voiced) {
-            Object.values(katakanaGroups.voiced.rows).forEach(row => {
-                row.characters.forEach(([character, answer]) => {
-                    selected.push({ character, answer });
-                });
-            });
-        }
-
-        if (blended) {
-            Object.values(katakanaGroups.blended.rows).forEach(row => {
-                row.characters.forEach(([character, answer]) => {
-                    selected.push({ character, answer });
-                });
-            });
-        }
-
-        if (foreign) {
-            Object.values(katakanaGroups.foreign.rows).forEach(row => {
-                row.characters.forEach(([character, answer]) => {
-                    selected.push({ character, answer });
-                });
-            });
-        }
-
-    }
+    });
 
     return selected;
 
@@ -1190,7 +1233,7 @@ function startQuiz() {
 
     if (available.length < 10) {
 
-        alert("Please select at least 10 different sounds to create a quiz.");
+        alert("Please select at least 10 different sounds to create a quiz. Try enabling more categories or selecting more rows in Advanced Settings.");
 
         return;
 
@@ -1419,6 +1462,17 @@ function returnToSettings() {
     document.getElementById("start-screen").style.display = "block";
 
 }
+
+
+/* =====================================
+   CATEGORY CHECKBOX LISTENERS
+===================================== */
+
+document.getElementById("include-voiced").addEventListener("change", updateAdvancedAvailability);
+
+document.getElementById("include-blended").addEventListener("change", updateAdvancedAvailability);
+
+document.getElementById("include-foreign").addEventListener("change", updateAdvancedAvailability);
 
 
 /* =====================================
