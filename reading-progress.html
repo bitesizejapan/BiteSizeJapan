@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Reading Progree | Bite Size Japan</title>
+    <title>Reading Progress | Bite Size Japan</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
@@ -76,6 +76,65 @@
         .page-heading p {
             color: #888;
             margin: 0;
+        }
+
+        /* BACKUP BUTTONS */
+
+        .backup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .backup-button {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 20px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .export-button {
+            background: #e88eae;
+            color: white;
+        }
+
+        .export-button:hover {
+            background: #d9789b;
+        }
+
+        .import-button {
+            background: #fce8ef;
+            color: #c75f86;
+        }
+
+        .import-button:hover {
+            background: #f7d5e1;
+        }
+
+        .backup-status {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 20px;
+            color: #777;
+        }
+
+        .backup-status.success {
+            color: #438765;
+        }
+
+        .backup-status.error {
+            color: #c75f86;
+        }
+
+        #import-file {
+            display: none;
         }
 
         /* STATISTICS */
@@ -343,6 +402,15 @@
                 height: 125px;
             }
 
+            .backup-buttons {
+                gap: 9px;
+            }
+
+            .backup-button {
+                font-size: 13px;
+                padding: 10px 15px;
+            }
+
         }
 
         @media (max-width: 380px) {
@@ -391,6 +459,29 @@
             <h1>✅ Reading Progress</h1>
 
             <p>Keep track of your Japanese reading journey!</p>
+
+            <!-- BACKUP BUTTONS -->
+
+            <div class="backup-buttons">
+
+                <button class="backup-button export-button" onclick="exportProgress()">
+                    ↓ Export My Progress
+                </button>
+
+                <button class="backup-button import-button" onclick="document.getElementById('import-file').click()">
+                    ↑ Import My Progress
+                </button>
+
+                <input
+                    type="file"
+                    id="import-file"
+                    accept=".json,application/json"
+                    onchange="importProgress(event)"
+                >
+
+            </div>
+
+            <div class="backup-status" id="backup-status" aria-live="polite"></div>
 
         </div>
 
@@ -515,6 +606,212 @@
         ];
 
 
+        // BACKUP FUNCTIONS
+
+        const storageKey = "biteSizeJapanReading";
+
+        function showBackupStatus(message, type) {
+
+            const status = document.getElementById("backup-status");
+
+            status.textContent = message;
+            status.className = "backup-status " + (type || "");
+
+        }
+
+
+        function exportProgress() {
+
+            try {
+
+                const savedBooks = ReadingTracker.getAll();
+
+                const backup = {
+                    app: "Bite Size Japan",
+                    formatVersion: 1,
+                    exportedAt: new Date().toISOString(),
+                    progress: savedBooks
+                };
+
+                const file = new Blob(
+                    [JSON.stringify(backup, null, 2)],
+                    { type: "application/json" }
+                );
+
+                const url = URL.createObjectURL(file);
+
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "BiteSizeJapan-Progress.json";
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                URL.revokeObjectURL(url);
+
+                showBackupStatus(
+                    "Your progress backup has been downloaded!",
+                    "success"
+                );
+
+            } catch (error) {
+
+                showBackupStatus(
+                    "Something went wrong while exporting your progress.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        function importProgress(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function() {
+
+                try {
+
+                    const backup = JSON.parse(reader.result);
+
+                    if (
+                        backup.app !== "Bite Size Japan" ||
+                        backup.formatVersion !== 1 ||
+                        !backup.progress ||
+                        typeof backup.progress !== "object" ||
+                        Array.isArray(backup.progress)
+                    ) {
+                        throw new Error("Invalid backup file");
+                    }
+
+                    const currentBooks = ReadingTracker.getAll();
+                    const importedBooks = backup.progress;
+
+                    // Only accept books known to this website.
+                    const validIds = availableBooks.map(book => book.id);
+
+                    validIds.forEach(function(bookId) {
+
+                        const imported = importedBooks[bookId];
+
+                        if (!imported || typeof imported !== "object") {
+                            return;
+                        }
+
+                        const current = currentBooks[bookId] || {};
+
+                        const importedPage = Math.max(
+                            1,
+                            Number(imported.currentPage) || 1
+                        );
+
+                        const currentPage = Math.max(
+                            1,
+                            Number(current.currentPage) || 1
+                        );
+
+                        const totalPages = availableBooks.find(
+                            book => book.id === bookId
+                        ).totalPages;
+
+                        const completed =
+                            current.completed === true ||
+                            imported.completed === true ||
+                            importedPage >= totalPages ||
+                            currentPage >= totalPages;
+
+                        currentBooks[bookId] = {
+
+                            started:
+                                current.started === true ||
+                                imported.started === true ||
+                                true,
+
+                            completed: completed,
+
+                            currentPage: completed
+                                ? totalPages
+                                : Math.min(
+                                    Math.max(currentPage, importedPage),
+                                    totalPages
+                                ),
+
+                            totalPages: totalPages,
+
+                            lastRead:
+                                [current.lastRead, imported.lastRead]
+                                    .filter(Boolean)
+                                    .sort()
+                                    .pop() || null,
+
+                            completedDate:
+                                current.completedDate ||
+                                imported.completedDate ||
+                                null
+
+                        };
+
+                    });
+
+                    // Save merged progress
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(currentBooks)
+                    );
+
+                    // Refresh the page
+
+                    displayReadingProgress();
+
+                    showBackupStatus(
+                        "Your reading progress has been successfully imported!",
+                        "success"
+                    );
+
+                } catch (error) {
+
+                    showBackupStatus(
+                        "This file doesn't appear to be a valid Bite Size Japan progress backup.",
+                        "error"
+                    );
+
+                }
+
+                // Allow importing the same file again later.
+
+                event.target.value = "";
+
+            };
+
+            reader.onerror = function() {
+
+                showBackupStatus(
+                    "Unable to read that file. Please try again.",
+                    "error"
+                );
+
+                event.target.value = "";
+
+            };
+
+            reader.readAsText(file);
+
+        }
+
+
+        // BOOK CARD CREATION
+
         function createBookCard(book, progress, completed) {
 
             const currentPage = completed
@@ -572,6 +869,8 @@
 
         }
 
+
+        // DISPLAY READING PROGRESS
 
         function displayReadingProgress() {
 
@@ -700,7 +999,7 @@
         }
 
 
-        // Load saved progress
+        // LOAD SAVED PROGRESS
 
         displayReadingProgress();
 
