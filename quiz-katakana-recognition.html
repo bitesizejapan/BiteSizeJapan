@@ -679,4 +679,594 @@
                 <div class="results-details" id="results-details"></div>
 
 
-                <button class="primary-button" onclick="start
+                <button class="primary-button" onclick="startQuiz()">
+                    Try Again
+                </button>
+
+                <button class="secondary-button" onclick="returnToSettings()">
+                    Change Quiz Settings
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="study-tip">
+
+            <strong>Study Tip!</strong>
+
+            <br>
+
+            Need a little more practice?
+            Visit our Katakana Flashcards before trying again!
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Making Japanese reading a little easier, one bite at a time.</p>
+
+        <p>
+            <a href="about.html">About</a> ·
+            <a href="library.html">Library</a> ·
+            <a href="study.html">Study</a>
+        </p>
+
+        <p>© 2026 Bite Size Japan. All rights reserved.</p>
+
+    </footer>
+
+
+    <!-- QUIZ JAVASCRIPT -->
+
+    <script>
+
+        /* KATAKANA QUESTION BANK */
+
+        const basicKatakana = [
+
+            { character: "ア", answer: "a" },
+            { character: "イ", answer: "i" },
+            { character: "ウ", answer: "u" },
+            { character: "エ", answer: "e" },
+            { character: "オ", answer: "o" },
+
+            { character: "カ", answer: "ka" },
+            { character: "キ", answer: "ki" },
+            { character: "ク", answer: "ku" },
+            { character: "ケ", answer: "ke" },
+            { character: "コ", answer: "ko" },
+
+            { character: "サ", answer: "sa" },
+            { character: "シ", answer: "shi" },
+            { character: "ス", answer: "su" },
+            { character: "セ", answer: "se" },
+            { character: "ソ", answer: "so" },
+
+            { character: "タ", answer: "ta" },
+            { character: "チ", answer: "chi" },
+            { character: "ツ", answer: "tsu" },
+            { character: "テ", answer: "te" },
+            { character: "ト", answer: "to" },
+
+            { character: "ナ", answer: "na" },
+            { character: "ニ", answer: "ni" },
+            { character: "ヌ", answer: "nu" },
+            { character: "ネ", answer: "ne" },
+            { character: "ノ", answer: "no" },
+
+            { character: "ハ", answer: "ha" },
+            { character: "ヒ", answer: "hi" },
+            { character: "フ", answer: "fu" },
+            { character: "ヘ", answer: "he" },
+            { character: "ホ", answer: "ho" },
+
+            { character: "マ", answer: "ma" },
+            { character: "ミ", answer: "mi" },
+            { character: "ム", answer: "mu" },
+            { character: "メ", answer: "me" },
+            { character: "モ", answer: "mo" },
+
+            { character: "ヤ", answer: "ya" },
+            { character: "ユ", answer: "yu" },
+            { character: "ヨ", answer: "yo" },
+
+            { character: "ラ", answer: "ra" },
+            { character: "リ", answer: "ri" },
+            { character: "ル", answer: "ru" },
+            { character: "レ", answer: "re" },
+            { character: "ロ", answer: "ro" },
+
+            { character: "ワ", answer: "wa" },
+            { character: "ヲ", answer: "wo" },
+            { character: "ン", answer: "n" }
+
+        ];
+
+
+        /* VOICED AND SEMI-VOICED SOUNDS */
+
+        const voicedKatakana = [
+
+            { character: "ガ", answer: "ga" },
+            { character: "ギ", answer: "gi" },
+            { character: "グ", answer: "gu" },
+            { character: "ゲ", answer: "ge" },
+            { character: "ゴ", answer: "go" },
+
+            { character: "ザ", answer: "za" },
+            { character: "ジ", answer: "ji" },
+            { character: "ズ", answer: "zu" },
+            { character: "ゼ", answer: "ze" },
+            { character: "ゾ", answer: "zo" },
+
+            { character: "ダ", answer: "da" },
+            { character: "ヂ", answer: "ji" },
+            { character: "ヅ", answer: "zu" },
+            { character: "デ", answer: "de" },
+            { character: "ド", answer: "do" },
+
+            { character: "バ", answer: "ba" },
+            { character: "ビ", answer: "bi" },
+            { character: "ブ", answer: "bu" },
+            { character: "ベ", answer: "be" },
+            { character: "ボ", answer: "bo" },
+
+            { character: "パ", answer: "pa" },
+            { character: "ピ", answer: "pi" },
+            { character: "プ", answer: "pu" },
+            { character: "ペ", answer: "pe" },
+            { character: "ポ", answer: "po" }
+
+        ];
+
+
+        /* BLENDED SOUNDS */
+
+        const blendedKatakana = [
+
+            { character: "キャ", answer: "kya" },
+            { character: "キュ", answer: "kyu" },
+            { character: "キョ", answer: "kyo" },
+
+            { character: "シャ", answer: "sha" },
+            { character: "シュ", answer: "shu" },
+            { character: "ショ", answer: "sho" },
+
+            { character: "チャ", answer: "cha" },
+            { character: "チュ", answer: "chu" },
+            { character: "チョ", answer: "cho" },
+
+            { character: "ニャ", answer: "nya" },
+            { character: "ニュ", answer: "nyu" },
+            { character: "ニョ", answer: "nyo" },
+
+            { character: "ヒャ", answer: "hya" },
+            { character: "ヒュ", answer: "hyu" },
+            { character: "ヒョ", answer: "hyo" },
+
+            { character: "ミャ", answer: "mya" },
+            { character: "ミュ", answer: "myu" },
+            { character: "ミョ", answer: "myo" },
+
+            { character: "リャ", answer: "rya" },
+            { character: "リュ", answer: "ryu" },
+            { character: "リョ", answer: "ryo" },
+
+            { character: "ギャ", answer: "gya" },
+            { character: "ギュ", answer: "gyu" },
+            { character: "ギョ", answer: "gyo" },
+
+            { character: "ジャ", answer: "ja" },
+            { character: "ジュ", answer: "ju" },
+            { character: "ジョ", answer: "jo" },
+
+            { character: "ヂャ", answer: "ja" },
+            { character: "ヂュ", answer: "ju" },
+            { character: "ヂョ", answer: "jo" },
+
+            { character: "ビャ", answer: "bya" },
+            { character: "ビュ", answer: "byu" },
+            { character: "ビョ", answer: "byo" },
+
+            { character: "ピャ", answer: "pya" },
+            { character: "ピュ", answer: "pyu" },
+            { character: "ピョ", answer: "pyo" }
+
+        ];
+
+
+        /* QUIZ VARIABLES */
+
+        let questions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let quizMode = "katakana";
+
+
+        /* RANDOMIZE ARRAY */
+
+        function shuffleArray(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+
+        }
+
+
+        /* GET SELECTED MODE */
+
+        function getSelectedMode() {
+
+            return document.querySelector(
+                'input[name="quiz-mode"]:checked'
+            ).value;
+
+        }
+
+
+        /* GET AVAILABLE KATAKANA */
+
+        function getAvailableKatakana() {
+
+            let availableKatakana = [...basicKatakana];
+
+            if (document.getElementById("include-voiced").checked) {
+                availableKatakana.push(...voicedKatakana);
+            }
+
+            if (document.getElementById("include-blended").checked) {
+                availableKatakana.push(...blendedKatakana);
+            }
+
+            return availableKatakana;
+
+        }
+
+
+        /* START QUIZ */
+
+        function startQuiz() {
+
+            quizMode = getSelectedMode();
+
+            let availableKatakana = getAvailableKatakana();
+
+
+            /*
+                In Show Romaji mode, remove duplicate
+                pronunciations so each question has
+                only one possible katakana answer.
+            */
+
+            if (quizMode === "romaji") {
+
+                const uniquePronunciations = new Map();
+
+                shuffleArray(availableKatakana).forEach(item => {
+
+                    if (!uniquePronunciations.has(item.answer)) {
+
+                        uniquePronunciations.set(item.answer, item);
+
+                    }
+
+                });
+
+                availableKatakana = [...uniquePronunciations.values()];
+
+            }
+
+
+            questions = shuffleArray(availableKatakana).slice(0, 10);
+
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById("start-screen").style.display = "none";
+            document.getElementById("results-screen").style.display = "none";
+            document.getElementById("quiz-screen").style.display = "block";
+
+            showQuestion();
+
+        }
+
+
+        /* SHOW QUESTION */
+
+        function showQuestion() {
+
+            answered = false;
+
+            const question = questions[currentQuestion];
+
+            document.getElementById("question-counter").textContent =
+                `Question ${currentQuestion + 1} of 10`;
+
+            document.getElementById("score-counter").textContent =
+                `Score: ${score}`;
+
+            document.getElementById("progress-fill").style.width =
+                `${(currentQuestion / 10) * 100}%`;
+
+
+            const questionDisplay = document.getElementById("question-character");
+
+            const questionLabel = document.getElementById("question-label");
+
+            const questionInstruction = document.getElementById("question-instruction");
+
+
+            if (quizMode === "katakana") {
+
+                questionDisplay.textContent = question.character;
+
+                questionLabel.textContent =
+                    "What sound does this character make?";
+
+                questionInstruction.textContent =
+                    "Choose the correct romaji answer.";
+
+            } else {
+
+                questionDisplay.textContent = question.answer;
+
+                questionLabel.textContent =
+                    "Which katakana character makes this sound?";
+
+                questionInstruction.textContent =
+                    "Choose the matching katakana character.";
+
+            }
+
+
+            document.getElementById("feedback").style.display = "none";
+
+            document.getElementById("next-button").style.display = "none";
+
+
+            /* CREATE ANSWER OPTIONS */
+
+            const answerOptions = getAnswerOptions(question);
+
+            const shuffledAnswers = shuffleArray(answerOptions);
+
+            const answerGrid = document.getElementById("answer-grid");
+
+            answerGrid.innerHTML = "";
+
+
+            shuffledAnswers.forEach(answer => {
+
+                const button = document.createElement("button");
+
+                button.className = "answer-button";
+
+                button.textContent = answer;
+
+                button.onclick = () => selectAnswer(button, answer);
+
+                answerGrid.appendChild(button);
+
+            });
+
+        }
+
+
+        /* GET ANSWER OPTIONS */
+
+        function getAnswerOptions(question) {
+
+            const availableKatakana = getAvailableKatakana();
+
+            let correctAnswer;
+
+            let possibleAnswers;
+
+
+            if (quizMode === "katakana") {
+
+                correctAnswer = question.answer;
+
+                possibleAnswers = [
+                    ...new Set(availableKatakana.map(item => item.answer))
+                ];
+
+            } else {
+
+                correctAnswer = question.character;
+
+                possibleAnswers = [
+                    ...new Set(availableKatakana.map(item => item.character))
+                ];
+
+            }
+
+
+            const wrongAnswers = shuffleArray(
+                possibleAnswers.filter(answer => answer !== correctAnswer)
+            ).slice(0, 3);
+
+
+            return [
+                correctAnswer,
+                ...wrongAnswers
+            ];
+
+        }
+
+
+        /* SELECT ANSWER */
+
+        function selectAnswer(button, selectedAnswer) {
+
+            if (answered) return;
+
+            answered = true;
+
+            const question = questions[currentQuestion];
+
+            const correctAnswer = quizMode === "katakana"
+                ? question.answer
+                : question.character;
+
+            const buttons = document.querySelectorAll(".answer-button");
+
+
+            buttons.forEach(answerButton => {
+
+                answerButton.disabled = true;
+
+                if (answerButton.textContent === correctAnswer) {
+                    answerButton.classList.add("correct");
+                }
+
+            });
+
+
+            const feedback = document.getElementById("feedback");
+
+
+            if (selectedAnswer === correctAnswer) {
+
+                score++;
+
+                feedback.textContent = "Correct! Great job!";
+
+                feedback.className = "feedback correct-feedback";
+
+            } else {
+
+                button.classList.add("incorrect");
+
+                if (quizMode === "katakana") {
+
+                    feedback.textContent =
+                        `Not quite! ${question.character} makes the "${question.answer}" sound.`;
+
+                } else {
+
+                    feedback.textContent =
+                        `Not quite! The "${question.answer}" sound is ${question.character}.`;
+
+                }
+
+                feedback.className = "feedback incorrect-feedback";
+
+            }
+
+
+            feedback.style.display = "block";
+
+            document.getElementById("score-counter").textContent =
+                `Score: ${score}`;
+
+            document.getElementById("next-button").style.display = "block";
+
+
+            if (currentQuestion === 9) {
+
+                document.getElementById("next-button").textContent =
+                    "See Results";
+
+            } else {
+
+                document.getElementById("next-button").textContent =
+                    "Next Question";
+
+            }
+
+        }
+
+
+        /* NEXT QUESTION */
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                showQuestion();
+
+            } else {
+
+                showResults();
+
+            }
+
+        }
+
+
+        /* RESULTS */
+
+        function showResults() {
+
+            document.getElementById("quiz-screen").style.display = "none";
+
+            document.getElementById("results-screen").style.display = "block";
+
+            document.getElementById("final-score").textContent =
+                `${score}/10`;
+
+
+            let message = "";
+
+            if (score === 10) {
+
+                message = "Perfect score! You know your katakana really well!";
+
+            } else if (score >= 8) {
+
+                message = "Great work! You're getting really comfortable with katakana!";
+
+            } else if (score >= 6) {
+
+                message = "Nice effort! A little more practice will help!";
+
+            } else {
+
+                message = "Keep practicing! Your katakana skills will improve with time!";
+
+            }
+
+
+            document.getElementById("results-message").textContent = message;
+
+            document.getElementById("results-details").textContent =
+                `You answered ${score} out of 10 questions correctly.`;
+
+        }
+
+
+        /* RETURN TO SETTINGS */
+
+        function returnToSettings() {
+
+            document.getElementById("results-screen").style.display = "none";
+
+            document.getElementById("start-screen").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>
