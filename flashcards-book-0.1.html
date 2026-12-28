@@ -25,6 +25,8 @@
             color: #444;
         }
 
+        /* HEADER */
+
         header {
             background: white;
             padding: 20px 8%;
@@ -51,6 +53,8 @@
         nav a.active {
             color: #c75f86;
         }
+
+        /* PAGE */
 
         .page-container {
             max-width: 1150px;
@@ -132,8 +136,6 @@
         .flashcard.flipped .card-inner {
             transform: rotateY(180deg);
         }
-
-        /* Instantly resets the card when navigating */
 
         .flashcard.no-transition .card-inner {
             transition: none;
@@ -321,14 +323,13 @@
             margin: 0;
         }
 
-        /* MOBILE */
+        /* MOBILE HEADER */
 
-        @media (max-width: 700px) {
+        @media (max-width: 600px) {
 
             header {
                 flex-direction: column;
                 gap: 15px;
-                padding: 20px 10px;
             }
 
             nav {
@@ -339,9 +340,13 @@
             }
 
             nav a {
-                margin: 0 5px;
-                font-size: 13px;
+                margin: 0;
             }
+        }
+
+        /* SMALL SCREEN FLASHCARDS */
+
+        @media (max-width: 700px) {
 
             .page-container {
                 margin-top: 30px;
@@ -582,7 +587,6 @@
 
             isFlipped = false;
 
-            // Force the browser to apply the reset before restoring animation.
             void flashcard.offsetWidth;
 
             flashcard.classList.remove("no-transition");
