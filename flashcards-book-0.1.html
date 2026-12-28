@@ -9,11 +9,17 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png?v=2">
 
+    <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
+
         * {
             box-sizing: border-box;
         }
@@ -25,10 +31,13 @@
             color: #444;
         }
 
-        /* HEADER */
+
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
 
         header {
-            background: white;
+            background-color: white;
             padding: 20px 8%;
             display: flex;
             justify-content: space-between;
@@ -46,7 +55,6 @@
             text-decoration: none;
             color: #555;
             margin-left: 25px;
-            font-weight: 600;
         }
 
         nav a:hover,
@@ -54,7 +62,10 @@
             color: #c75f86;
         }
 
-        /* PAGE */
+
+        /* ========================================
+           PAGE CONTAINER
+        ======================================== */
 
         .page-container {
             max-width: 1150px;
@@ -74,7 +85,10 @@
             margin-bottom: 30px;
         }
 
-        /* LANGUAGE SETTINGS */
+
+        /* ========================================
+           LANGUAGE SETTINGS
+        ======================================== */
 
         .settings {
             display: flex;
@@ -108,7 +122,10 @@
             color: #555;
         }
 
-        /* FLASHCARD */
+
+        /* ========================================
+           FLASHCARD
+        ======================================== */
 
         .card-area {
             width: 100%;
@@ -197,7 +214,10 @@
             margin-top: 25px;
         }
 
-        /* NAVIGATION BUTTONS */
+
+        /* ========================================
+           NAVIGATION BUTTONS
+        ======================================== */
 
         .navigation {
             display: flex;
@@ -235,7 +255,10 @@
             min-width: 75px;
         }
 
-        /* SHUFFLE AND RESTART */
+
+        /* ========================================
+           SHUFFLE AND RESTART
+        ======================================== */
 
         .action-buttons {
             display: flex;
@@ -269,7 +292,10 @@
             margin-top: 5px;
         }
 
-        /* FOOTER */
+
+        /* ========================================
+           WEBSITE FOOTER
+        ======================================== */
 
         .site-footer {
             background: white;
@@ -323,7 +349,10 @@
             margin: 0;
         }
 
-        /* MOBILE HEADER */
+
+        /* ========================================
+           MOBILE HEADER
+        ======================================== */
 
         @media (max-width: 600px) {
 
@@ -342,9 +371,13 @@
             nav a {
                 margin: 0;
             }
+
         }
 
-        /* SMALL SCREEN FLASHCARDS */
+
+        /* ========================================
+           SMALL SCREEN FLASHCARDS
+        ======================================== */
 
         @media (max-width: 700px) {
 
@@ -373,13 +406,21 @@
                 min-width: 95px;
                 padding: 11px 15px;
             }
+
         }
+
     </style>
+
 </head>
 
 <body>
 
+    <!-- ========================================
+         WEBSITE HEADER
+    ======================================== -->
+
     <header>
+
         <div class="logo">Bite Size Japan</div>
 
         <nav>
@@ -390,17 +431,28 @@
             <a href="flashcards.html" class="active">Flashcards</a>
             <a href="about.html">About</a>
         </nav>
+
     </header>
+
+
+    <!-- ========================================
+         FLASHCARD CONTENT
+    ======================================== -->
 
     <main class="page-container">
 
         <h1>Book 1 Flashcards</h1>
+
         <p class="subtitle">Practice your Japanese vocabulary!</p>
+
+
+        <!-- LANGUAGE SETTINGS -->
 
         <div class="settings">
 
             <div class="setting-group">
                 <label for="frontLanguage">Front of Card</label>
+
                 <select id="frontLanguage">
                     <option value="english">English</option>
                     <option value="japanese">Japanese</option>
@@ -410,6 +462,7 @@
 
             <div class="setting-group">
                 <label for="backLanguage">Back of Card</label>
+
                 <select id="backLanguage">
                     <option value="japanese">Japanese</option>
                     <option value="english">English</option>
@@ -419,6 +472,9 @@
 
         </div>
 
+
+        <!-- FLASHCARD -->
+
         <div class="card-area">
 
             <div class="flashcard" id="flashcard">
@@ -426,15 +482,23 @@
                 <div class="card-inner">
 
                     <div class="card-face card-front">
+
                         <div class="card-label" id="frontLabel">English</div>
+
                         <div class="card-word" id="frontWord">This</div>
+
                         <div class="card-hint">Click to reveal answer</div>
+
                     </div>
 
                     <div class="card-face card-back">
+
                         <div class="card-label" id="backLabel">Japanese</div>
+
                         <div class="card-word" id="backWord">これ</div>
+
                         <div class="card-hint">Click to return</div>
+
                     </div>
 
                 </div>
@@ -442,6 +506,9 @@
             </div>
 
         </div>
+
+
+        <!-- PREVIOUS AND NEXT -->
 
         <div class="navigation">
 
@@ -457,6 +524,9 @@
 
         </div>
 
+
+        <!-- SHUFFLE AND RESTART -->
+
         <div class="action-buttons">
 
             <button type="button" class="action-button" id="shuffleButton">
@@ -469,15 +539,24 @@
 
         </div>
 
+
+        <!-- STUDY TIP -->
+
         <div class="tip">
             💡 Click the card to reveal the answer!
         </div>
 
     </main>
 
+
+    <!-- ========================================
+         WEBSITE FOOTER
+    ======================================== -->
+
     <footer class="site-footer">
 
         <div class="footer-content">
+
             <div class="footer-logo">Bite Size Japan</div>
 
             <p>Making Japanese reading a little easier, one bite at a time.</p>
@@ -490,6 +569,7 @@
                 <a href="flashcards.html">Flashcards</a>
                 <a href="about.html">About</a>
             </div>
+
         </div>
 
         <div class="footer-bottom">
@@ -497,6 +577,11 @@
         </div>
 
     </footer>
+
+
+    <!-- ========================================
+         FLASHCARD JAVASCRIPT
+    ======================================== -->
 
     <script>
 
@@ -540,9 +625,11 @@
             }
         ];
 
+
         let cards = [...originalCards];
         let currentIndex = 0;
         let isFlipped = false;
+
 
         // PAGE ELEMENTS
 
@@ -558,6 +645,7 @@
         const backLanguage = document.getElementById("backLanguage");
 
         const progress = document.getElementById("progress");
+
 
         // DISPLAY CURRENT CARD
 
@@ -578,6 +666,7 @@
                 `${currentIndex + 1} / ${cards.length}`;
         }
 
+
         // RESET CARD TO FRONT WITHOUT ANIMATION
 
         function resetCardToFront() {
@@ -592,6 +681,7 @@
             flashcard.classList.remove("no-transition");
         }
 
+
         // FLIP CARD
 
         function flipCard() {
@@ -600,6 +690,7 @@
 
             flashcard.classList.toggle("flipped", isFlipped);
         }
+
 
         // NEXT AND PREVIOUS
 
@@ -611,6 +702,7 @@
             resetCardToFront();
             updateCard();
         }
+
 
         // SHUFFLE
 
@@ -629,6 +721,7 @@
             updateCard();
         }
 
+
         // RESTART
 
         function restartCards() {
@@ -640,6 +733,7 @@
             updateCard();
         }
 
+
         // UPDATE LANGUAGE DROPDOWNS
 
         function updateLanguages() {
@@ -647,6 +741,7 @@
             resetCardToFront();
             updateCard();
         }
+
 
         // CONNECT BUTTONS AND DROPDOWNS
 
@@ -667,6 +762,7 @@
         frontLanguage.addEventListener("change", updateLanguages);
         backLanguage.addEventListener("change", updateLanguages);
 
+
         // INITIALIZE PAGE
 
         updateCard();
@@ -674,4 +770,5 @@
     </script>
 
 </body>
+
 </html>
