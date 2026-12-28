@@ -1,4 +1,3 @@
-'''
 <!DOCTYPE html>
 <html lang="en">
 
@@ -578,9 +577,9 @@
                 // container's actual width-to-height ratio. A max-width alone was
                 // not enough: the container could remain wide enough for a spread.
                 // Give single-page mode a genuinely portrait-shaped container.
-                flipbookContainer.style.width = isSinglePage ? "400px" : "90%";
-                flipbookContainer.style.height = isSinglePage ? "518px" : "560px";
-                flipbookContainer.style.maxWidth = isSinglePage ? "95%" : "1100px";
+                flipbookContainer.style.width = "90%";
+                flipbookContainer.style.height = "560px";
+                flipbookContainer.style.maxWidth = "1100px";
                 flipbookContainer.style.margin = "20px auto 25px";
 
                 // Ignore an older pending rebuild if the user changes the selector
@@ -595,16 +594,17 @@
                     pageFlip = new St.PageFlip(flipbookContainer, {
                         width: 400,
                         height: 518,
-                        // Fixed sizing in Single Page mode prevents PageFlip from
-                        // expanding the reader into a two-page spread.
-                        // Double Page keeps the existing responsive stretch sizing.
-                        size: isSinglePage ? "fixed" : "stretch",
-                        minWidth: 280,
+                        size: "stretch",
+                        // PageFlip switches to portrait when its measured block
+                        // width is less than twice minWidth. Raising minWidth in
+                        // Single Page mode deliberately triggers that same
+                        // responsive breakpoint even on a wide desktop screen.
+                        minWidth: isSinglePage ? 700 : 280,
                         maxWidth: 800,
                         minHeight: 363,
                         maxHeight: 1036,
                         showCover: false,
-                        usePortrait: true,
+                        usePortrait: isSinglePage,
                         mobileScrollSupport: false
                     });
 
@@ -624,13 +624,6 @@
                     });
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
-
-                    // Apply the requested orientation after PageFlip has measured
-                    // the correctly-sized container and loaded its pages.
-                    pageFlip.updateOrientation(isSinglePage ? "portrait" : "landscape");
-
-                    console.log("Requested reader layout:", layout);
-                    console.log("PageFlip orientation:", pageFlip.getOrientation());
 
                     pageFlip.on("flip", function(event) {
                         currentPageIndex = event.data;
