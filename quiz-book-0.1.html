@@ -1,0 +1,759 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book 1 Quiz | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" href="./images/logo.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="header-footer.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f7fb;
+            color: #444;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 850px;
+            margin: 45px auto 60px;
+            min-height: 550px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            color: #c75f86;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #777;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .intro-content {
+            text-align: center;
+        }
+
+        .quiz-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .intro-content h2 {
+            color: #c75f86;
+            margin-top: 5px;
+            margin-bottom: 12px;
+        }
+
+        .intro-content p {
+            line-height: 1.7;
+            color: #666;
+        }
+
+        .quiz-details {
+            background: #fdf5f8;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .quiz-details p {
+            margin: 8px 0;
+        }
+
+        .primary-button,
+        .secondary-button {
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-button {
+            background: #e88eae;
+            color: white;
+            border: none;
+        }
+
+        .primary-button:hover {
+            background: #d8799c;
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            background: white;
+            color: #c75f86;
+            border: 2px solid #e88eae;
+        }
+
+        .secondary-button:hover {
+            background: #fdf5f8;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #c75f86;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* QUIZ PROGRESS */
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .question-count {
+            font-weight: 800;
+            color: #c75f86;
+        }
+
+        .category-label {
+            background: #fdf0f5;
+            color: #c75f86;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #f1e6eb;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #e88eae;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        /* QUESTIONS */
+
+        .question-text {
+            font-size: 23px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.5;
+            margin: 25px 0 30px;
+            color: #444;
+        }
+
+        .japanese-text {
+            font-size: 30px;
+            color: #c75f86;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .answer-button {
+            background: white;
+            border: 2px solid #f0dce4;
+            border-radius: 12px;
+            padding: 17px 14px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            color: #555;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 60px;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            border-color: #e88eae;
+            background: #fdf7fa;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        .answer-button.correct {
+            border-color: #65b88a;
+            background: #effaf3;
+            color: #39845a;
+        }
+
+        .answer-button.incorrect {
+            border-color: #e28b8b;
+            background: #fff1f1;
+            color: #bd5555;
+        }
+
+        /* FEEDBACK */
+
+        .feedback-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct-feedback {
+            background: #effaf3;
+            border: 1px solid #b8e2c8;
+        }
+
+        .feedback-box.incorrect-feedback {
+            background: #fff1f1;
+            border: 1px solid #edc2c2;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .correct-feedback .feedback-title {
+            color: #39845a;
+        }
+
+        .incorrect-feedback .feedback-title {
+            color: #bd5555;
+        }
+
+        .feedback-explanation {
+            color: #555;
+            margin: 5px 0 0;
+        }
+
+        .next-button-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .next-button-container.show {
+            display: block;
+        }
+
+        /* RESULTS */
+
+        .results-content {
+            text-align: center;
+        }
+
+        .results-content h2 {
+            color: #c75f86;
+            font-size: 28px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #fdf0f5;
+            border: 8px solid #e88eae;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 25px auto;
+        }
+
+        .score-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #c75f86;
+            line-height: 1.1;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: #888;
+            font-weight: 700;
+        }
+
+        .results-message {
+            color: #666;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .results-summary {
+            background: #fdf5f8;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 25px 0;
+        }
+
+        .results-summary p {
+            margin: 7px 0;
+        }
+
+        @media (max-width: 600px) {
+            .page-container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .quiz-card {
+                padding: 22px 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .question-text {
+                font-size: 20px;
+            }
+
+            .japanese-text {
+                font-size: 26px;
+            }
+
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-button {
+                min-height: 54px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="page-container">
+
+        <div class="page-heading">
+            <h1>Book 1 Quiz</h1>
+            <p>Level 0 · Book 1: First Meeting</p>
+        </div>
+
+        <div class="quiz-card">
+
+            <!-- INTRO SCREEN -->
+            <section id="intro-screen" class="screen active">
+
+                <div class="intro-content">
+
+                    <div class="quiz-icon">📖</div>
+
+                    <h2>Ready to Test Your Knowledge?</h2>
+
+                    <p>
+                        See how much you remember from
+                        <strong>First Meeting</strong>!
+                        This quiz covers vocabulary, Japanese reading,
+                        grammar, and story comprehension.
+                    </p>
+
+                    <div class="quiz-details">
+
+                        <p>📝 <strong>10 questions</strong> per attempt</p>
+                        <p>🎲 Questions are randomly selected</p>
+                        <p>💡 Learn from explanations after each answer</p>
+                        <p>🏆 Earn up to 10 points</p>
+
+                    </div>
+
+                    <button class="primary-button" onclick="startQuiz()">
+                        Start Quiz
+                    </button>
+
+                    <br>
+
+                    <a href="quizzes.html" class="back-link">
+                        ← Back to Quizzes
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUESTION SCREEN -->
+            <section id="question-screen" class="screen">
+
+                <div class="quiz-top">
+
+                    <span class="question-count" id="question-count">
+                        Question 1 of 10
+                    </span>
+
+                    <span class="category-label" id="category-label">
+                        Vocabulary
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-text" id="question-text"></div>
+
+                <div class="answer-grid" id="answer-grid"></div>
+
+                <div class="feedback-box" id="feedback-box">
+
+                    <div class="feedback-title" id="feedback-title"></div>
+
+                    <p class="feedback-explanation" id="feedback-explanation"></p>
+
+                </div>
+
+                <div class="next-button-container" id="next-button-container">
+
+                    <button class="primary-button" id="next-button" onclick="nextQuestion()">
+                        Next Question
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS SCREEN -->
+            <section id="results-screen" class="screen">
+
+                <div class="results-content">
+
+                    <div class="quiz-icon">🎉</div>
+
+                    <h2>Quiz Complete!</h2>
+
+                    <div class="score-circle">
+
+                        <span class="score-number" id="final-score">
+                            0/10
+                        </span>
+
+                        <span class="score-label">YOUR SCORE</span>
+
+                    </div>
+
+                    <p class="results-message" id="results-message"></p>
+
+                    <div class="results-summary">
+
+                        <p>
+                            <strong>Correct answers:</strong>
+                            <span id="correct-count">0</span>
+                        </p>
+
+                        <p>
+                            <strong>Incorrect answers:</strong>
+                            <span id="incorrect-count">0</span>
+                        </p>
+
+                    </div>
+
+                    <div class="button-row">
+
+                        <button class="primary-button" onclick="startQuiz()">
+                            Try Again
+                        </button>
+
+                        <a href="quizzes.html" class="secondary-button" style="text-decoration:none;">
+                            Back to Quizzes
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+
+    <script>
+
+        // ==========================================
+        // QUESTION BANK
+        // ==========================================
+
+        const questionBank = [
+
+            // VOCABULARY - 4 QUESTIONS
+
+            {
+                category: "Vocabulary",
+                question: 'What does <span class="japanese-text">これ</span> mean?',
+                answers: ["This", "That", "I / Me", "You"],
+                correct: "This",
+                explanation: "これ (kore) means 'this'."
+            },
+
+            {
+                category: "Vocabulary",
+                question: 'What does <span class="japanese-text">わたし</span> mean?',
+                answers: ["You", "I / Me", "This", "Person"],
+                correct: "I / Me",
+                explanation: "わたし (watashi) means 'I' or 'me'."
+            },
+
+            {
+                category: "Vocabulary",
+                question: 'What does <span class="japanese-text">アメリカ人</span> mean?',
+                answers: ["Japanese person", "American person", "English person", "Student"],
+                correct: "American person",
+                explanation: "アメリカ人 (amerika-jin) means 'American person'. The suffix 人 (じん) is used for a person's nationality."
+            },
+
+            {
+                category: "Vocabulary",
+                question: 'What does <span class="japanese-text">日本人</span> mean?',
+                answers: ["American person", "Teacher", "Japanese person", "Friend"],
+                correct: "Japanese person",
+                explanation: "日本人 (にほんじん) means 'Japanese person'."
+            },
+
+
+            // JAPANESE READING - 4 QUESTIONS
+
+            {
+                category: "Japanese Reading",
+                question: 'What does <span class="japanese-text">これはデイブです。</span> mean?',
+                answers: [
+                    "I am Dave.",
+                    "This is Dave.",
+                    "Dave is American.",
+                    "This is Sara."
+                ],
+                correct: "This is Dave.",
+                explanation: "これはデイブです means 'This is Dave.'"
+            },
+
+            {
+                category: "Japanese Reading",
+                question: 'What does <span class="japanese-text">これはサラです。</span> mean?',
+                answers: [
+                    "This is Sara.",
+                    "I am Sara.",
+                    "Sara is Japanese.",
+                    "This is Dave."
+                ],
+                correct: "This is Sara.",
+                explanation: "これはサラです means 'This is Sara.'"
+            },
+
+            {
+                category: "Japanese Reading",
+                question: 'What does <span class="japanese-text">こんにちは</span> mean?',
+                answers: [
+                    "Good Morning",
+                    "Good Evening",
+                    "Good Afternoon / Hello",
+                    "Goodbye"
+                ],
+                correct: "Good Afternoon / Hello",
+                explanation: "こんにちは (konnichiwa) is a common greeting meaning 'Hello' or 'Good Afternoon'."
+            },
+
+            {
+                category: "Japanese Reading",
+                question: 'What does <span class="japanese-text">はじめまして</span> mean?',
+                answers: [
+                    "Thank you",
+                    "Nice to meet you",
+                    "Good Morning",
+                    "Goodbye"
+                ],
+                correct: "Nice to meet you",
+                explanation: "はじめまして (hajimemashite) is used when meeting someone for the first time."
+            },
+
+
+            // GRAMMAR - 4 QUESTIONS
+
+            {
+                category: "Grammar",
+                question: 'Complete the sentence: <span class="japanese-text">デイブは ______ です。</span>',
+                answers: [
+                    "日本人",
+                    "アメリカ人",
+                    "これ",
+                    "わたし"
+                ],
+                correct: "アメリカ人",
+                explanation: "デイブはアメリカ人です means 'Dave is American.'"
+            },
+
+            {
+                category: "Grammar",
+                question: 'Complete the sentence: <span class="japanese-text">サラは ______ です。</span>',
+                answers: [
+                    "アメリカ人",
+                    "これ",
+                    "日本人",
+                    "デイブ"
+                ],
+                correct: "日本人",
+                explanation: "サラは日本人です means 'Sara is Japanese.'"
+            },
+
+            {
+                category: "Grammar",
+                question: 'Which word completes this self-introduction? <span class="japanese-text">______ はデイブです。</span>',
+                answers: [
+                    "これ",
+                    "わたし",
+                    "日本人",
+                    "こんにちは"
+                ],
+                correct: "わたし",
+                explanation: "わたしはデイブです means 'I am Dave.'"
+            },
+
+            {
+                category: "Grammar",
+                question: 'In the sentence <span class="japanese-text">デイブはアメリカ人です。</span>, what does <span class="japanese-text">です</span> do?',
+                answers: [
+                    "Names the person",
+                    "Means American",
+                    "Completes the polite sentence",
+                    "Means this"
+                ],
+                correct: "Completes the polite sentence",
+                explanation: "です is a polite sentence ending. In this sentence, it helps express 'Dave is American.'"
+            },
+
+
+            // STORY COMPREHENSION - 3 QUESTIONS
+
+            {
+                category: "Story Comprehension",
+                question: "What nationality is Dave?",
+                answers: [
+                    "Japanese",
+                    "American",
+                    "Canadian",
+                    "British"
+                ],
+                correct: "American",
+                explanation: "The book introduces Dave as an American."
+            },
+
+            {
+                category: "Story Comprehension",
+                question: "What nationality is Sara?",
+                answers: [
+                    "American",
+                    "Japanese",
+                    "Canadian",
+                    "Australian"
+                ],
+                correct: "Japanese",
+                explanation: "The book introduces Sara as Japanese."
+            },
+
+            {
+                category: "Story Comprehension",
+                question: "Which phrase does the book use after 'Nice to meet you'?",
+                answers: [
+                    "こんにちは",
+                    "わたし",
+                    "よろしくおねがいします",
+                    "これ"
+                ],
+                correct: "よろしくおねがいします",
+                explanation: "よろしくおねがいします is a polite expression used when meeting someone. The book translates it as 'Please treat me well.'"
+            }
+
+        ];
+
+
+        // ==========================================
+        // QUIZ VARIABLES
+        // ==========================================
+
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        const totalQuestions = 10;
+
+
+        // ==========================================
+        // HELPER: SHUFFLE ARRAY
+        // ==========================================
+
+        function
