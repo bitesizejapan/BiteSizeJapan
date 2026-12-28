@@ -1,3 +1,4 @@
+'''
 <!DOCTYPE html>
 <html lang="en">
 
@@ -594,13 +595,16 @@
                     pageFlip = new St.PageFlip(flipbookContainer, {
                         width: 400,
                         height: 518,
-                        size: "stretch",
+                        // Fixed sizing in Single Page mode prevents PageFlip from
+                        // expanding the reader into a two-page spread.
+                        // Double Page keeps the existing responsive stretch sizing.
+                        size: isSinglePage ? "fixed" : "stretch",
                         minWidth: 280,
                         maxWidth: 800,
                         minHeight: 363,
                         maxHeight: 1036,
                         showCover: false,
-                        usePortrait: isSinglePage,
+                        usePortrait: true,
                         mobileScrollSupport: false
                     });
 
@@ -621,11 +625,12 @@
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
 
-                    // Explicitly force the requested display orientation.
-                    // usePortrait only allows portrait mode; it does not force it.
-                    pageFlip.updateOrientation(
-                        isSinglePage ? "portrait" : "landscape"
-                    );
+                    // Apply the requested orientation after PageFlip has measured
+                    // the correctly-sized container and loaded its pages.
+                    pageFlip.updateOrientation(isSinglePage ? "portrait" : "landscape");
+
+                    console.log("Requested reader layout:", layout);
+                    console.log("PageFlip orientation:", pageFlip.getOrientation());
 
                     pageFlip.on("flip", function(event) {
                         currentPageIndex = event.data;
