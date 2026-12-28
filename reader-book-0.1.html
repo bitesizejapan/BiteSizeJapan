@@ -1,3 +1,5 @@
+'''
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -334,9 +336,18 @@
 
         #flipbook:fullscreen {
             background-color: #f8f7fb;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            margin: 0 !important;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-sizing: border-box;
+        }
+
+        #flipbook:fullscreen .stf__wrapper {
+            margin: auto !important;
         }
 
         #flipbook:fullscreen .stf__item {
@@ -565,6 +576,7 @@
                 if (pageFlip) {
                     pageFlip.destroy();
                     pageFlip = null;
+                    window.pageFlipInstance = null;
 
                     const readerStage = document.getElementById("reader-stage");
                     const pageControls = document.getElementById("page-controls");
@@ -624,6 +636,7 @@
                     });
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
+                    window.pageFlipInstance = pageFlip;
 
                     pageFlip.on("flip", function(event) {
                         currentPageIndex = event.data;
@@ -708,19 +721,50 @@
         });
 
 
-        // Update button text when fullscreen changes
+        // Keep the selected reading layout when entering or leaving fullscreen.
+        // Single Page uses the same narrow-width breakpoint that made desktop
+        // single-page mode work. In fullscreen, calculate that breakpoint from
+        // the actual screen width so a wide monitor cannot switch it back to a spread.
+        function updateFullscreenBookLayout() {
+            const flipbook = document.getElementById("flipbook");
+
+            if (!flipbook || !window.pageFlipInstance) return;
+
+            const isFullscreen = document.fullscreenElement === flipbook;
+            const isMobile = window.matchMedia("(max-width: 600px)").matches;
+            const selectedLayout = isMobile
+                ? "single"
+                : document.getElementById("reading-layout").value;
+            const isSinglePage = selectedLayout === "single";
+
+            // Wait until the browser has applied the fullscreen dimensions.
+            requestAnimationFrame(function() {
+                const settings = window.pageFlipInstance.getSettings();
+
+                if (isFullscreen) {
+                    // Force the responsive portrait breakpoint even on very wide screens.
+                    settings.minWidth = isSinglePage
+                        ? Math.ceil(flipbook.clientWidth / 2) + 1
+                        : 280;
+                } else {
+                    // Restore the same settings used by the normal reader.
+                    settings.minWidth = isSinglePage ? 700 : 280;
+                }
+
+                window.pageFlipInstance.update();
+            });
+        }
+
+        // Update button text and recalculate the PageFlip breakpoint when
+        // fullscreen is entered or exited.
         document.addEventListener("fullscreenchange", function() {
-
             if (document.fullscreenElement) {
-
                 fullscreenButton.textContent = "✕ Exit Fullscreen";
-
             } else {
-
                 fullscreenButton.textContent = "⛶ Fullscreen";
-
             }
 
+            updateFullscreenBookLayout();
         });
 
     </script>
