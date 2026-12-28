@@ -14,7 +14,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Shared Header & Footer Styling -->
+    <link rel="stylesheet" href="header-footer.css">
+
     <style>
+
+        /* ========================================
+           GENERAL PAGE STYLING
+        ======================================== */
 
         * {
             box-sizing: border-box;
@@ -27,35 +34,10 @@
             color: #333;
         }
 
-        /* HEADER */
 
-        header {
-            background-color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #555;
-            margin-left: 25px;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #c75f86;
-        }
-
-        /* ABOUT INTRO */
+        /* ========================================
+           ABOUT INTRO
+        ======================================== */
 
         .about-hero {
             text-align: center;
@@ -83,7 +65,10 @@
             line-height: 1.8;
         }
 
-        /* ABOUT CONTENT */
+
+        /* ========================================
+           ABOUT CONTENT
+        ======================================== */
 
         .about-content {
             max-width: 850px;
@@ -112,7 +97,10 @@
             margin: 0;
         }
 
-        /* SOCIALS */
+
+        /* ========================================
+           SOCIAL MEDIA
+        ======================================== */
 
         .social-section {
             text-align: center;
@@ -153,79 +141,12 @@
             font-size: 12px;
         }
 
-        /* FOOTER */
 
-        .site-footer {
-            background-color: white;
-            margin-top: 60px;
-            border-top: 1px solid #f1dce4;
-        }
-
-        .footer-content {
-            text-align: center;
-            padding: 35px 20px 25px;
-        }
-
-        .footer-logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-
-        .footer-content p {
-            color: #888;
-            font-size: 14px;
-            margin: 12px 0 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #c75f86;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .footer-links a:hover {
-            color: #e88eae;
-        }
-
-        .footer-bottom {
-            background-color: #fdf5f8;
-            text-align: center;
-            padding: 15px;
-        }
-
-        .footer-bottom p {
-            color: #999;
-            font-size: 12px;
-            margin: 0;
-        }
-
-        /* MOBILE */
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
 
         @media (max-width: 600px) {
-
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-
-            nav a {
-                margin: 0;
-            }
 
             .about-hero {
                 padding-top: 40px;
@@ -246,23 +167,16 @@
 
 <body>
 
-    <!-- HEADER -->
+    <!-- ========================================
+         SHARED WEBSITE HEADER
+    ======================================== -->
 
-    <header>
-        <div class="logo">Bite Size Japan</div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="flashcards.html">Flashcards</a>
-            <a href="about.html" class="active">About</a>
-        </nav>
-    </header>
+    <div id="site-header"></div>
 
 
-    <!-- ABOUT INTRO -->
+    <!-- ========================================
+         ABOUT INTRO
+    ======================================== -->
 
     <section class="about-hero">
 
@@ -283,7 +197,9 @@
     </section>
 
 
-    <!-- ABOUT CONTENT -->
+    <!-- ========================================
+         ABOUT CONTENT
+    ======================================== -->
 
     <main class="about-content">
 
@@ -353,32 +269,62 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- ========================================
+         SHARED WEBSITE FOOTER
+    ======================================== -->
 
-    <footer class="site-footer">
+    <div id="site-footer"></div>
 
-        <div class="footer-content">
 
-            <div class="footer-logo">Bite Size Japan</div>
+    <!-- ========================================
+         LOAD SHARED HEADER & FOOTER
+    ======================================== -->
 
-            <p>Making Japanese reading a little easier, one bite at a time.</p>
+    <script>
 
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="library.html">Library</a>
-                <a href="videos.html">Videos</a>
-                <a href="printables.html">Printables</a>
-                <a href="flashcards.html">Flashcards</a>
-                <a href="about.html">About</a>
-            </div>
+        // Load website header
+        fetch("header.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+                return response.text();
+            })
+            .then(data => {
 
-        </div>
+                document.getElementById("site-header").innerHTML = data;
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-        </div>
+                // Highlight the current page
+                const currentPage = window.location.pathname.split("/").pop();
 
-    </footer>
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    if (link.getAttribute("href") === currentPage) {
+                        link.classList.add("active");
+                    }
+
+                });
+
+            })
+            .catch(error => console.error("Header loading error:", error));
+
+
+        // Load website footer
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+
+                document.getElementById("site-footer").innerHTML = data;
+
+            })
+            .catch(error => console.error("Footer loading error:", error));
+
+    </script>
 
 </body>
 </html>
