@@ -600,7 +600,9 @@
                         minHeight: 363,
                         maxHeight: 1036,
                         showCover: false,
-                        usePortrait: isSinglePage,
+                        // Allow both orientations; we explicitly select the mode
+                        // after the pages have been loaded below.
+                        usePortrait: true,
                         mobileScrollSupport: false
                     });
 
@@ -620,6 +622,12 @@
                     });
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
+
+                    // usePortrait only permits portrait mode; it does not force it.
+                    // Explicitly tell PageFlip which orientation this layout needs.
+                    // This is the key difference between allowing single-page mode
+                    // and actually displaying one page at a time.
+                    pageFlip.updateOrientation(isSinglePage ? "portrait" : "landscape");
 
                     pageFlip.on("flip", function(event) {
                         currentPageIndex = event.data;
