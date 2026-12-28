@@ -13,6 +13,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Shared Header & Footer -->
+    <link rel="stylesheet" href="header-footer.css">
+
     <style>
 
         * {
@@ -27,36 +30,9 @@
         }
 
 
-        /* HEADER & NAVIGATION */
-
-        header {
-            background-color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #555;
-            margin-left: 25px;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #c75f86;
-        }
-
-
-        /* MAIN CONTENT */
+        /* ========================================
+           MAIN CONTENT
+        ======================================== */
 
         main {
             padding: 40px 8% 60px;
@@ -73,7 +49,9 @@
         }
 
 
-        /* READING PROGRESS BUTTON */
+        /* ========================================
+           READING PROGRESS BUTTON
+        ======================================== */
 
         .reading-progress-container {
             width: 100%;
@@ -102,7 +80,9 @@
         }
 
 
-        /* NEW RELEASES SECTION */
+        /* ========================================
+           NEW RELEASES SECTION
+        ======================================== */
 
         .new-releases {
             width: 90%;
@@ -178,7 +158,9 @@
         }
 
 
-        /* READ BADGE */
+        /* ========================================
+           READ BADGE
+        ======================================== */
 
         .read-badge {
             display: inline-flex;
@@ -212,7 +194,9 @@
         }
 
 
-        /* READ BOOK BUTTON */
+        /* ========================================
+           READ BOOK BUTTON
+        ======================================== */
 
         .read-button {
             display: inline-block;
@@ -234,7 +218,9 @@
         }
 
 
-        /* LEVEL NAVIGATION */
+        /* ========================================
+           LEVEL NAVIGATION
+        ======================================== */
 
         .level-navigation {
             display: flex;
@@ -275,7 +261,9 @@
         }
 
 
-        /* SEARCH BAR */
+        /* ========================================
+           SEARCH BAR
+        ======================================== */
 
         .library-search {
             display: flex;
@@ -326,7 +314,9 @@
         }
 
 
-        /* BOOK LIBRARY */
+        /* ========================================
+           BOOK LIBRARY
+        ======================================== */
 
         .book-library {
             display: block;
@@ -341,7 +331,9 @@
         }
 
 
-        /* BOOK CAROUSEL */
+        /* ========================================
+           BOOK CAROUSEL
+        ======================================== */
 
         .book-carousel {
             display: flex;
@@ -370,7 +362,9 @@
         }
 
 
-        /* BOOK CARDS */
+        /* ========================================
+           BOOK CARDS
+        ======================================== */
 
         .book-card {
             background-color: white;
@@ -401,7 +395,9 @@
         }
 
 
-        /* BOOK INFORMATION */
+        /* ========================================
+           BOOK INFORMATION
+        ======================================== */
 
         .book-info {
             padding: 15px;
@@ -434,7 +430,9 @@
         }
 
 
-        /* LEVEL BADGE */
+        /* ========================================
+           LEVEL BADGE
+        ======================================== */
 
         .level {
             display: inline-block;
@@ -449,7 +447,9 @@
         }
 
 
-        /* BOOK INFO POPUP */
+        /* ========================================
+           BOOK INFO POPUP
+        ======================================== */
 
         .book-popup {
             display: none;
@@ -519,80 +519,11 @@
         }
 
 
-        /* FOOTER */
-
-        .site-footer {
-            background-color: white;
-            margin-top: 60px;
-            border-top: 1px solid #f1dce4;
-        }
-
-        .footer-content {
-            text-align: center;
-            padding: 35px 20px 25px;
-        }
-
-        .footer-logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #e88eae;
-        }
-
-        .footer-content p {
-            color: #888;
-            font-size: 14px;
-            margin: 12px 0 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #c75f86;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .footer-links a:hover {
-            color: #e88eae;
-        }
-
-        .footer-bottom {
-            background-color: #fdf5f8;
-            text-align: center;
-            padding: 15px;
-        }
-
-        .footer-bottom p {
-            color: #999;
-            font-size: 12px;
-            margin: 0;
-        }
-
-
-        /* MOBILE */
+        /* ========================================
+           MOBILE
+        ======================================== */
 
         @media (max-width: 600px) {
-
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-
-            nav a {
-                margin: 0;
-            }
 
             main {
                 padding: 30px 4%;
@@ -645,25 +576,17 @@
 
 <body>
 
-    <!-- HEADER -->
 
-    <header>
+    <!-- ========================================
+         SHARED HEADER
+    ======================================== -->
 
-        <div class="logo">Bite Size Japan</div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html" class="active">Library</a>
-            <a href="videos.html">Videos</a>
-            <a href="printables.html">Printables</a>
-            <a href="flashcards.html">Flashcards</a>
-            <a href="about.html">About</a>
-        </nav>
-
-    </header>
+    <div id="site-header"></div>
 
 
-    <!-- LIBRARY CONTENT -->
+    <!-- ========================================
+         LIBRARY CONTENT
+    ======================================== -->
 
     <main>
 
@@ -841,35 +764,16 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- ========================================
+         SHARED FOOTER
+    ======================================== -->
 
-    <footer class="site-footer">
-
-        <div class="footer-content">
-
-            <div class="footer-logo">Bite Size Japan</div>
-
-            <p>Making Japanese reading a little easier, one bite at a time.</p>
-
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="library.html">Library</a>
-                <a href="videos.html">Videos</a>
-                <a href="printables.html">Printables</a>
-                <a href="flashcards.html">Flashcards</a>
-                <a href="about.html">About</a>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bite Size Japan. All rights reserved.</p>
-        </div>
-
-    </footer>
+    <div id="site-footer"></div>
 
 
-    <!-- BOOK INFO POPUP -->
+    <!-- ========================================
+         BOOK INFO POPUP
+    ======================================== -->
 
     <div id="bookPopup" class="book-popup">
 
@@ -902,12 +806,16 @@
     </div>
 
 
-    <!-- READING TRACKER -->
+    <!-- ========================================
+         READING TRACKER
+    ======================================== -->
 
     <script src="js/reading-tracker.js"></script>
 
 
-    <!-- LIBRARY JAVASCRIPT -->
+    <!-- ========================================
+         LIBRARY JAVASCRIPT
+    ======================================== -->
 
     <script>
 
@@ -1110,6 +1018,55 @@
         // INITIALIZE BADGES
 
         updateReadBadges();
+
+    </script>
+
+
+    <!-- ========================================
+         LOAD SHARED HEADER & FOOTER
+    ======================================== -->
+
+    <script>
+
+        // Load website header
+        fetch("header.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-header").innerHTML = data;
+
+                // Highlight the current page
+                const currentPage = window.location.pathname.split("/").pop();
+
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    const linkPage = link.getAttribute("href");
+
+                    if (linkPage === currentPage) {
+                        link.classList.add("active");
+                    }
+
+                });
+            })
+            .catch(error => console.error("Header loading error:", error));
+
+
+        // Load website footer
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-footer").innerHTML = data;
+            })
+            .catch(error => console.error("Footer loading error:", error));
 
     </script>
 
