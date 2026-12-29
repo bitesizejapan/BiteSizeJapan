@@ -1,32 +1,16 @@
-/* ========================================
-   BITE SIZE JAPAN - READING TRACKER
-   Uses localStorage to save reading progress
-======================================== */
-
+```javascript
 const ReadingTracker = {
-
     storageKey: "biteSizeJapanReading",
 
-    // Get all saved reading information
     getAll() {
-
         try {
-            return JSON.parse(
-                localStorage.getItem(this.storageKey)
-            ) || {};
-
+            return JSON.parse(localStorage.getItem(this.storageKey)) || {};
         } catch (error) {
-
             return {};
-
         }
-
     },
 
-
-    // Get information for one book
     getBook(bookId) {
-
         const books = this.getAll();
 
         return books[bookId] || {
@@ -35,13 +19,9 @@ const ReadingTracker = {
             currentPage: 1,
             totalPages: 0
         };
-
     },
 
-
-    // Save reading progress
     updateProgress(bookId, currentPage, totalPages) {
-
         const books = this.getAll();
 
         const book = books[bookId] || {
@@ -54,53 +34,46 @@ const ReadingTracker = {
         book.totalPages = totalPages;
         book.lastRead = new Date().toISOString();
 
-        // Automatically mark the book as completed
+        // Update completion status
         if (currentPage >= totalPages) {
+            if (!book.completed) {
+                book.completedDate = new Date().toISOString();
+            }
+
             book.completed = true;
-            book.completedDate = new Date().toISOString();
+        } else {
+            book.completed = false;
+            book.completedDate = null;
         }
 
         books[bookId] = book;
 
-        localStorage.setItem(
-            this.storageKey,
-            JSON.stringify(books)
-        );
-
+        localStorage.setItem(this.storageKey, JSON.stringify(books));
     },
 
-
-    // Manually mark a book as completed
     markCompleted(bookId, totalPages) {
-
         const books = this.getAll();
 
-        books[bookId] = {
-            ...books[bookId],
+        const book = books[bookId] || {
             started: true,
-            completed: true,
-            currentPage: totalPages,
-            totalPages: totalPages,
-            completedDate: new Date().toISOString()
+            completed: false
         };
 
-        localStorage.setItem(
-            this.storageKey,
-            JSON.stringify(books)
-        );
+        book.started = true;
+        book.completed = true;
+        book.currentPage = totalPages;
+        book.totalPages = totalPages;
+        book.completedDate = new Date().toISOString();
 
+        books[bookId] = book;
+
+        localStorage.setItem(this.storageKey, JSON.stringify(books));
     },
 
-
-    // Count completed books
     getCompletedCount() {
-
         const books = this.getAll();
 
-        return Object.values(books).filter(
-            book => book.completed
-        ).length;
-
+        return Object.values(books).filter(book => book.completed).length;
     }
-
 };
+```
