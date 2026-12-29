@@ -66,7 +66,9 @@
             display: block;
         }
 
-        /* INTRO SCREEN */
+        /* ========================================
+           INTRO SCREEN
+        ======================================== */
 
         .intro-text {
             text-align: center;
@@ -115,7 +117,9 @@
             display: block;
         }
 
-        /* BUTTONS */
+        /* ========================================
+           BUTTONS
+        ======================================== */
 
         button {
             font-family: inherit;
@@ -153,7 +157,9 @@
             background: #f0dce5;
         }
 
-        /* QUESTION SCREEN */
+        /* ========================================
+           QUESTION SCREEN
+        ======================================== */
 
         .progress-area {
             margin-bottom: 25px;
@@ -247,7 +253,9 @@
             cursor: default;
         }
 
-        /* TYPED ANSWERS */
+        /* ========================================
+           TYPED ANSWERS
+        ======================================== */
 
         .answer-input {
             display: block;
@@ -283,7 +291,9 @@
             text-decoration: underline;
         }
 
-        /* KEYBOARD */
+        /* ========================================
+           COLLAPSIBLE KEYBOARD
+        ======================================== */
 
         .keyboard-toggle {
             display: block;
@@ -315,6 +325,8 @@
             display: none;
         }
 
+        /* KEYBOARD TABS */
+
         .keyboard-tabs {
             display: flex;
             justify-content: center;
@@ -337,6 +349,8 @@
             color: white;
         }
 
+        /* KANA KEYS */
+
         .kana-keyboard {
             display: grid;
             grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -345,7 +359,8 @@
 
         .kana-key {
             min-width: 0;
-            padding: 9px 2px;
+            min-height: 38px;
+            padding: 8px 2px;
             background: #fff7fa;
             border: 1px solid #f0dce5;
             border-radius: 7px;
@@ -365,26 +380,41 @@
             pointer-events: none;
         }
 
+        /* KEYBOARD TOOLS */
+
         .keyboard-tools {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 7px;
+            margin-top: 12px;
         }
 
         .keyboard-tool {
-            flex: 1;
-            padding: 10px;
+            min-width: 0;
+            min-height: 42px;
+            padding: 9px 5px;
             border-radius: 8px;
             background: #f5e8ee;
             color: #b85e80;
             font-weight: 800;
+            font-size: 13px;
         }
 
         .keyboard-tool:hover {
             background: #f0dce5;
         }
 
-        /* FEEDBACK */
+        /* LARGER BACKSPACE BUTTON */
+
+        .backspace-button {
+            font-size: 25px;
+            line-height: 1;
+            min-height: 46px;
+        }
+
+        /* ========================================
+           FEEDBACK
+        ======================================== */
 
         .feedback {
             display: none;
@@ -417,7 +447,9 @@
             display: none;
         }
 
-        /* RESULTS SCREEN */
+        /* ========================================
+           RESULTS SCREEN
+        ======================================== */
 
         .results-title {
             text-align: center;
@@ -466,7 +498,9 @@
             background: #fff0f5;
         }
 
-        /* RESPONSIVE */
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
 
         @media (max-width: 600px) {
 
@@ -496,8 +530,47 @@
             }
 
             .kana-key {
-                padding: 9px 1px;
+                min-height: 40px;
+                padding: 8px 1px;
                 font-size: 15px;
+            }
+
+            /* More room for keyboard tools */
+
+            .keyboard-tools {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .keyboard-tool {
+                min-height: 46px;
+                font-size: 13px;
+                padding: 10px 4px;
+            }
+
+            /* Make backspace especially easy to see and tap */
+
+            .backspace-button {
+                min-height: 52px;
+                font-size: 32px;
+                grid-column: span 1;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .kana-keyboard {
+                gap: 2px;
+            }
+
+            .kana-key {
+                font-size: 13px;
+                min-height: 36px;
+            }
+
+            .keyboard-tool {
+                font-size: 12px;
             }
 
         }
@@ -520,7 +593,10 @@
 
         <div class="quiz-card">
 
-            <!-- INTRO SCREEN -->
+            <!-- ========================================
+                 INTRO SCREEN
+            ======================================== -->
+
             <section id="intro-screen" class="screen active">
 
                 <h2 style="text-align:center;">Ready to practice?</h2>
@@ -537,36 +613,45 @@
                 <div class="category-options">
 
                     <label class="category-option">
+
                         <input type="checkbox" id="category-kanji" checked>
 
                         <span>
                             <strong>Kanji Recognition</strong>
+
                             <span class="category-description">
                                 Choose the correct kanji for each color.
                             </span>
                         </span>
+
                     </label>
 
                     <label class="category-option">
+
                         <input type="checkbox" id="category-kana" checked>
 
                         <span>
                             <strong>Hiragana & Katakana</strong>
+
                             <span class="category-description">
                                 Read and type Japanese kana.
                             </span>
                         </span>
+
                     </label>
 
                     <label class="category-option">
+
                         <input type="checkbox" id="category-romaji" checked>
 
                         <span>
                             <strong>Romaji</strong>
+
                             <span class="category-description">
                                 Practice reading and typing the romaji.
                             </span>
                         </span>
+
                     </label>
 
                 </div>
@@ -578,18 +663,33 @@
             </section>
 
 
-            <!-- QUESTION SCREEN -->
+            <!-- ========================================
+                 QUESTION SCREEN
+            ======================================== -->
+
             <section id="question-screen" class="screen">
 
                 <div class="progress-area">
 
                     <div class="progress-label">
-                        <span id="question-counter">Question 1 of 10</span>
-                        <span id="score-counter">Score: 0</span>
+
+                        <span id="question-counter">
+                            Question 1 of 10
+                        </span>
+
+                        <span id="score-counter">
+                            Score: 0
+                        </span>
+
                     </div>
 
                     <div class="progress-track">
-                        <div id="progress-fill" class="progress-fill"></div>
+
+                        <div
+                            id="progress-fill"
+                            class="progress-fill">
+                        </div>
+
                     </div>
 
                 </div>
@@ -610,10 +710,15 @@
             </section>
 
 
-            <!-- RESULTS SCREEN -->
+            <!-- ========================================
+                 RESULTS SCREEN
+            ======================================== -->
+
             <section id="results-screen" class="screen">
 
-                <h2 class="results-title">Quiz Complete!</h2>
+                <h2 class="results-title">
+                    Quiz Complete!
+                </h2>
 
                 <div id="final-score" class="results-score">
                     0/10
@@ -623,8 +728,12 @@
 
                 <div class="results-actions">
 
-                    <button class="primary-button" onclick="startQuiz()">
+                    <button
+                        class="primary-button"
+                        onclick="startQuiz()">
+
                         Try Again
+
                     </button>
 
                     <a
@@ -817,7 +926,9 @@
                 document.getElementById("category-romaji").checked;
 
 
-            /* KANJI QUESTIONS */
+            /* ========================================
+               KANJI QUESTIONS
+            ======================================== */
 
             if (useKanji) {
 
@@ -844,11 +955,15 @@
             }
 
 
-            /* KANA QUESTIONS */
+            /* ========================================
+               KANA QUESTIONS
+            ======================================== */
 
             if (useKana) {
 
                 vocabulary.forEach(word => {
+
+                    /* HIRAGANA TYPING */
 
                     questionBank.push({
 
@@ -865,6 +980,9 @@
                         hint: word.romaji
 
                     });
+
+
+                    /* KATAKANA TYPING */
 
                     questionBank.push({
 
@@ -885,6 +1003,8 @@
                 });
 
 
+                /* KANA RECOGNITION */
+
                 vocabulary.forEach(word => {
 
                     questionBank.push({
@@ -904,7 +1024,12 @@
                 });
 
 
-                /* PICTURE QUESTIONS */
+                /* ========================================
+                   PICTURE RECOGNITION
+
+                   Answers use Japanese writing:
+                   Kanji, Hiragana, or Katakana.
+                ======================================== */
 
                 vocabulary.forEach(word => {
 
@@ -912,15 +1037,15 @@
 
                         category: "Picture Recognition",
 
-                        prompt: "What color is this?",
+                        prompt: "Choose the Japanese word for this color.",
 
                         type: "multiple",
 
-                        answer: word.english,
+                        answer: getRandomJapaneseForm(word),
 
                         image: word.image,
 
-                        choices: getChoices(word, "english")
+                        choices: getJapaneseChoices(word)
 
                     });
 
@@ -929,7 +1054,9 @@
             }
 
 
-            /* ROMAJI QUESTIONS */
+            /* ========================================
+               ROMAJI QUESTIONS
+            ======================================== */
 
             if (useRomaji) {
 
@@ -981,7 +1108,55 @@
 
 
         /* ========================================
-           GENERATE MULTIPLE CHOICE OPTIONS
+           GET RANDOM JAPANESE WRITING FORM
+
+           Kanji when available.
+           Otherwise, hiragana or katakana.
+        ======================================== */
+
+        function getRandomJapaneseForm(word) {
+
+            const forms = [
+                word.kanji,
+                word.hiragana,
+                word.katakana
+            ].filter(Boolean);
+
+            return forms[
+                Math.floor(Math.random() * forms.length)
+            ];
+
+        }
+
+
+        /* ========================================
+           JAPANESE PICTURE ANSWER CHOICES
+        ======================================== */
+
+        function getJapaneseChoices(correctWord) {
+
+            const correctAnswer =
+                getRandomJapaneseForm(correctWord);
+
+            const otherAnswers = vocabulary
+
+                .filter(word => word !== correctWord)
+
+                .map(word => getRandomJapaneseForm(word));
+
+            const wrongAnswers =
+                shuffleArray(otherAnswers).slice(0, 3);
+
+            return shuffleArray([
+                correctAnswer,
+                ...wrongAnswers
+            ]);
+
+        }
+
+
+        /* ========================================
+           STANDARD MULTIPLE CHOICE OPTIONS
         ======================================== */
 
         function getChoices(correctWord, property) {
@@ -996,7 +1171,8 @@
 
                 .map(word => word[property]);
 
-            const wrongAnswers = shuffleArray(otherAnswers).slice(0, 3);
+            const wrongAnswers =
+                shuffleArray(otherAnswers).slice(0, 3);
 
             return shuffleArray([
                 correctAnswer,
@@ -1085,10 +1261,12 @@
             `;
 
 
-            /* ONLY SHOW IMAGES FOR COLOR IDENTIFICATION QUESTIONS */
+            /* ========================================
+               ONLY SHOW PICTURES FOR PICTURE QUESTIONS
+            ======================================== */
 
             if (
-                question.prompt === "What color is this?" &&
+                question.category === "Picture Recognition" &&
                 question.image
             ) {
 
@@ -1104,7 +1282,9 @@
             }
 
 
-            /* MULTIPLE CHOICE */
+            /* ========================================
+               MULTIPLE CHOICE
+            ======================================== */
 
             if (question.type === "multiple") {
 
@@ -1131,7 +1311,9 @@
             }
 
 
-            /* TYPED ANSWER */
+            /* ========================================
+               TYPED ANSWER
+            ======================================== */
 
             if (question.type === "typed") {
 
@@ -1187,7 +1369,9 @@
             content.innerHTML = html;
 
 
-            /* CREATE KANA KEYBOARD */
+            /* ========================================
+               CREATE JAPANESE KEYBOARD
+            ======================================== */
 
             if (
                 question.type === "typed" &&
@@ -1237,7 +1421,9 @@
 
                 choiceButton.disabled = true;
 
-                if (choiceButton.textContent.trim() === question.answer) {
+                if (
+                    choiceButton.textContent.trim() === question.answer
+                ) {
 
                     choiceButton.classList.add("correct");
 
@@ -1302,6 +1488,9 @@
 
             input.disabled = true;
 
+
+            /* DISABLE KEYBOARD BUTTONS */
+
             document.querySelectorAll(
                 ".keyboard-tool, .kana-key, .keyboard-tab"
             ).forEach(button => {
@@ -1309,6 +1498,14 @@
                 button.disabled = true;
 
             });
+
+            const toggle =
+                document.querySelector(".keyboard-toggle");
+
+            if (toggle) {
+                toggle.disabled = true;
+            }
+
 
             if (isCorrect) {
 
@@ -1498,7 +1695,7 @@
                 document.getElementById("question-content");
 
 
-            /* COLLAPSIBLE KEYBOARD TOGGLE */
+            /* COLLAPSIBLE TOGGLE BUTTON */
 
             const toggle = document.createElement("button");
 
@@ -1518,7 +1715,11 @@
                 "keyboard-container collapsed";
 
 
+            /* TOGGLE OPEN AND CLOSED */
+
             toggle.addEventListener("click", () => {
+
+                if (answered) return;
 
                 keyboardContainer.classList.toggle("collapsed");
 
@@ -1532,7 +1733,9 @@
             });
 
 
-            /* KEYBOARD TABS */
+            /* ========================================
+               KEYBOARD TABS
+            ======================================== */
 
             const tabs = document.createElement("div");
 
@@ -1574,14 +1777,18 @@
             });
 
 
-            /* KEYBOARD AREA */
+            /* ========================================
+               KEYBOARD AREA
+            ======================================== */
 
             const keyboard = document.createElement("div");
 
             keyboard.className = "kana-keyboard";
 
 
-            /* KEYBOARD TOOLS */
+            /* ========================================
+               KEYBOARD TOOLS
+            ======================================== */
 
             const tools = document.createElement("div");
 
@@ -1618,8 +1825,9 @@
 
                 <button
                     type="button"
-                    class="keyboard-tool"
-                    id="backspace-button">
+                    class="keyboard-tool backspace-button"
+                    id="backspace-button"
+                    aria-label="Backspace">
 
                     ⌫
 
@@ -1645,14 +1853,24 @@
             content.appendChild(keyboardContainer);
 
 
+            /* ========================================
+               TOOL BUTTON EVENTS
+            ======================================== */
+
             document.getElementById("dakuten-button")
-                .addEventListener("click", () => modifyLastKana("dakuten"));
+                .addEventListener("click", () => {
+                    modifyLastKana("dakuten");
+                });
 
             document.getElementById("handakuten-button")
-                .addEventListener("click", () => modifyLastKana("handakuten"));
+                .addEventListener("click", () => {
+                    modifyLastKana("handakuten");
+                });
 
             document.getElementById("small-kana-button")
-                .addEventListener("click", () => modifyLastKana("small"));
+                .addEventListener("click", () => {
+                    modifyLastKana("small");
+                });
 
             document.getElementById("backspace-button")
                 .addEventListener("click", removeLastCharacter);
@@ -1730,6 +1948,8 @@
 
             keyboard.appendChild(finalKey);
 
+
+            /* UPDATE ACTIVE TAB */
 
             document.querySelectorAll(".keyboard-tab").forEach(tab => {
 
