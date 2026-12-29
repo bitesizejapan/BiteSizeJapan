@@ -7,7 +7,7 @@
 
     <title>Reading Progress | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./../../uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/BiteSizeJapan/uploads/images/logo.png?v=2">
 
     <link rel="stylesheet" href="../header-footer/header-footer.css">
 
@@ -710,7 +710,7 @@
 
             <p>Explore our library and start reading your first Japanese story.</p>
 
-            <a href="../navigation/library.html" class="book-button">Explore the Library</a>
+            <a href="/BiteSizeJapan/library.html" class="book-button">Explore the Library</a>
 
         </div>
 
@@ -775,27 +775,27 @@
                 id: "book-1-1",
                 title: "Rainbow",
                 subtitle: "Level 1 - Book 1",
-                cover: "../../uploads/images/book-covers/level-1/Book 0.1 Kindle.PNG",
+                cover: "/BiteSizeJapan/uploads/images/book-covers/level-1/Book 0.1 Kindle.PNG",
                 totalPages: 25,
-                reader: "reader-book-1.1.html"
+                reader: "/BiteSizeJapan/code/reading/level-1/reader-book-1.1.html"
             },
 
             {
                 id: "book-0-1",
                 title: "First Meeting",
                 subtitle: "Level 0 - Book 1",
-                cover: "images/book-covers/Level 0 - Book 1 Cover.png",
+                cover: "/BiteSizeJapan/uploads/images/book-covers/Level 0 - Book 1 Cover.png",
                 totalPages: 28,
-                reader: "reader-book-0.1.html"
+                reader: "/BiteSizeJapan/code/reading/level-0/reader-book-0.1.html"
             },
 
             {
                 id: "book-0-2",
                 title: "Greetings",
                 subtitle: "Level 0 - Book 2",
-                cover: "images/book-covers/Level 0 - Book 2 Cover.png",
+                cover: "/BiteSizeJapan/uploads/images/book-covers/Level 0 - Book 2 Cover.png",
                 totalPages: 22,
-                reader: "reader-book-0.2.html"
+                reader: "/BiteSizeJapan/code/reading/level-0/reader-book-0.2.html"
             }
 
         ];
@@ -1288,7 +1288,7 @@
                         <div class="empty-icon">📖</div>
                         <h3>No books in progress yet</h3>
                         <p>Start reading a book to see your progress here!</p>
-                        <a href="../navigation/library.html" class="book-button">
+                        <a href="/BiteSizeJapan/library.html" class="book-button">
                             Browse Books
                         </a>
                     </div>
@@ -1329,45 +1329,45 @@
 
         // LOAD WEBSITE HEADER
 
-        fetch("../header-footer/header.html")
+        fetch("/BiteSizeJapan/code/header-footer/header.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/header.html");
+                    throw new Error("Could not load the shared website header.");
                 }
                 return response.text();
             })
             .then(data => {
-            data = data.replaceAll('href="about.html"', 'href="../../code/navigation/about.html"');
-            data = data.replaceAll('href="study.html"', 'href="../../code/navigation/study.html"');
-            data = data.replaceAll('href="printables.html"', 'href="../../code/navigation/printables.html"');
-            data = data.replaceAll('href="videos.html"', 'href="../../code/navigation/videos.html"');
-            data = data.replaceAll('href="library.html"', 'href="../../code/navigation/library.html"');
-            data = data.replaceAll('href="../../index.html"', 'href="../../index.html"');
+                const navigationPaths = {
+                    'href="index.html"': 'href="/BiteSizeJapan/"',
+                    'href="library.html"': 'href="/BiteSizeJapan/library.html"',
+                    'href="videos.html"': 'href="/BiteSizeJapan/videos.html"',
+                    'href="printables.html"': 'href="/BiteSizeJapan/printables.html"',
+                    'href="study.html"': 'href="/BiteSizeJapan/study.html"',
+                    'href="about.html"': 'href="/BiteSizeJapan/about.html"'
+                };
+
+                Object.entries(navigationPaths).forEach(([oldPath, newPath]) => {
+                    data = data.replaceAll(oldPath, newPath);
+                });
 
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page.
-
-                const currentPage = window.location.pathname.split("/").pop();
-
-                document.querySelectorAll(".site-header nav a").forEach(link => {
-
-                    if (link.getAttribute("href") === currentPage) {
+                document.querySelectorAll("#site-header nav a").forEach(link => {
+                    const target = new URL(link.href, window.location.origin);
+                    if (target.pathname === window.location.pathname) {
                         link.classList.add("active");
                     }
-
                 });
-
             })
             .catch(error => console.error("Header loading error:", error));
 
 
         // LOAD WEBSITE FOOTER
 
-        fetch("../header-footer/footer.html")
+        fetch("/BiteSizeJapan/code/header-footer/footer.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/footer.html");
+                    throw new Error("Could not load the shared website footer.");
                 }
                 return response.text();
             })
