@@ -7,7 +7,7 @@
 
     <title>Flashcards | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./../../uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../uploads/images/logo.png?v=2">
 
     <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,40 +81,7 @@
 
 
         /* ========================================
-           LEVEL 0 CAROUSEL
-        ======================================== */
-
-        .deck-carousel {
-            display: flex;
-            gap: 25px;
-            overflow-x: auto;
-            padding: 5px 5px 20px;
-            scroll-behavior: smooth;
-            scrollbar-width: thin;
-            scrollbar-color: #e88eae #fceaf1;
-        }
-
-        .deck-carousel::-webkit-scrollbar {
-            height: 9px;
-        }
-
-        .deck-carousel::-webkit-scrollbar-track {
-            background: #fceaf1;
-            border-radius: 10px;
-        }
-
-        .deck-carousel::-webkit-scrollbar-thumb {
-            background: #e88eae;
-            border-radius: 10px;
-        }
-
-        .deck-carousel .deck-card {
-            flex: 0 0 300px;
-        }
-
-
-        /* ========================================
-           KANA DECK GRID
+           DECK GRID
         ======================================== */
 
         .deck-grid {
@@ -293,10 +260,6 @@
                 padding-right: 18px;
             }
 
-            .deck-carousel .deck-card {
-                flex-basis: 270px;
-            }
-
             .study-tip {
                 margin-left: 18px;
                 margin-right: 18px;
@@ -336,7 +299,9 @@
 
     <section class="deck-section">
 
-        <h2 class="section-heading kana-heading">Hiragana & Katakana</h2>
+        <h2 class="section-heading kana-heading">
+            Hiragana & Katakana
+        </h2>
 
         <div class="kana-note">
 
@@ -351,7 +316,9 @@
 
         </div>
 
+
         <div class="deck-grid">
+
 
             <!-- HIRAGANA -->
 
@@ -413,73 +380,66 @@
     </section>
 
 
+
     <!-- ========================================
-         LEVEL 0 FLASHCARDS
+         LEVEL 1 FLASHCARDS
     ======================================== -->
 
     <section class="deck-section">
 
-        <h2 class="section-heading">Level 0 Flashcards</h2>
-
-        <div class="deck-carousel">
-
-            <!-- BOOK 1 -->
-
-            <div class="deck-card">
-
-                <div class="deck-icon">📚</div>
-
-                <span class="deck-badge">Level 0 · Book 1</span>
-
-                <h3>First Meeting</h3>
-
-                <p class="deck-description">
-                    Practice the vocabulary and grammar introduced
-                    in the first Bite Size Japan reading book.
-                </p>
-
-                <div class="deck-topics">
-                    <span class="topic">Introductions</span>
-                    <span class="topic">Greetings</span>
-                    <span class="topic">Grammar</span>
-                </div>
-
-                <a href="flashcards-book-0.1.html" class="study-button">
-                    Study Flashcards
-                </a>
-
-            </div>
+        <h2 class="section-heading">
+            Level 1 Flashcards
+        </h2>
 
 
-            <!-- BOOK 2 -->
+        <div class="deck-grid">
+
+
+            <!-- LEVEL 1 - BOOK 1 -->
 
             <div class="deck-card">
 
-                <div class="deck-icon">🌸</div>
+                <div class="deck-icon">🌈</div>
 
-                <span class="deck-badge">Level 0 · Book 2</span>
+                <span class="deck-badge">
+                    Level 1 · Book 1
+                </span>
 
-                <h3>Greetings</h3>
+                <h3>Rainbow</h3>
 
                 <p class="deck-description">
-                    Review the vocabulary and expressions
-                    introduced in the second reading book.
+                    Practice the Japanese color vocabulary and
+                    grammar introduced in Rainbow, the first
+                    Level 1 reading book.
                 </p>
 
                 <div class="deck-topics">
-                    <span class="topic">Greetings</span>
+
+                    <span class="topic">Colors</span>
+
                     <span class="topic">Vocabulary</span>
+
+                    <span class="topic">Kanji</span>
+
+                    <span class="topic">Grammar</span>
+
                 </div>
 
-                <a href="flashcards-book-0.2.html" class="study-button">
+                <a
+                    href="level-1/flashcards-book-1.1.html"
+                    class="study-button">
+
                     Study Flashcards
+
                 </a>
 
             </div>
+
 
         </div>
 
     </section>
+
 
 
     <!-- ========================================
@@ -488,7 +448,7 @@
 
     <section class="study-tip">
 
-        <h3>💡 Study Tip</h3>
+        <h3>Study Tip</h3>
 
         <p>
             Try switching between English, Japanese, and Romaji
@@ -498,8 +458,10 @@
     </section>
 
 
+
     <!-- SHARED WEBSITE FOOTER -->
     <div id="site-footer"></div>
+
 
 
     <!-- ========================================
@@ -508,31 +470,142 @@
 
     <script>
 
-        // Load website header
-        fetch("../header-footer/header.html")
+        /* ========================================
+           SHARED FILE PATHS
+        ======================================== */
+
+        const sharedHeaderPath = "../header-footer/header.html";
+
+        const sharedFooterPath = "../header-footer/footer.html";
+
+
+        /* ========================================
+           FIX SHARED HEADER AND FOOTER PATHS
+        ======================================== */
+
+        function fixSharedPaths(container, sourcePath) {
+
+            container.querySelectorAll("[href], [src]").forEach(element => {
+
+                ["href", "src"].forEach(attribute => {
+
+                    const value = element.getAttribute(attribute);
+
+                    if (!value) return;
+
+                    const trimmedValue = value.trim();
+
+                    if (/^(#|mailto:|tel:|javascript:|data:|blob:)/i.test(trimmedValue)) {
+                        return;
+                    }
+
+                    try {
+
+                        const sourceURL = new URL(
+                            sourcePath,
+                            window.location.href
+                        );
+
+                        const correctedURL = new URL(
+                            trimmedValue,
+                            sourceURL
+                        );
+
+                        element.setAttribute(
+                            attribute,
+                            correctedURL.href
+                        );
+
+                    } catch (error) {
+
+                        console.error(
+                            "Could not correct shared path:",
+                            trimmedValue,
+                            error
+                        );
+
+                    }
+
+                });
+
+            });
+
+        }
+
+
+
+        /* ========================================
+           LOAD HEADER
+        ======================================== */
+
+        fetch(sharedHeaderPath)
+
             .then(response => {
+
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/header.html");
+                    throw new Error("Could not load header.html");
                 }
+
                 return response.text();
+
             })
+
             .then(data => {
-            data = data.replaceAll('href="about.html"', 'href="../../code/navigation/about.html"');
-            data = data.replaceAll('href="study.html"', 'href="../../code/navigation/study.html"');
-            data = data.replaceAll('href="printables.html"', 'href="../../code/navigation/printables.html"');
-            data = data.replaceAll('href="videos.html"', 'href="../../code/navigation/videos.html"');
-            data = data.replaceAll('href="library.html"', 'href="../../code/navigation/library.html"');
-            data = data.replaceAll('href="../../index.html"', 'href="../../index.html"');
-                document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
-                const currentPage = window.location.pathname.split("/").pop();
+                // Update navigation links relative to header.html.
 
-                document.querySelectorAll(".site-header nav a").forEach(link => {
+                data = data.replaceAll(
+                    'href="about.html"',
+                    'href="../navigation/about.html"'
+                );
 
-                    const linkPage = link.getAttribute("href");
+                data = data.replaceAll(
+                    'href="study.html"',
+                    'href="../navigation/study.html"'
+                );
 
-                    // Highlight Study on all study-related pages
+                data = data.replaceAll(
+                    'href="printables.html"',
+                    'href="../navigation/printables.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="videos.html"',
+                    'href="../navigation/videos.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="library.html"',
+                    'href="../navigation/library.html"'
+                );
+
+
+                const header = document.getElementById("site-header");
+
+                header.innerHTML = data;
+
+                fixSharedPaths(header, sharedHeaderPath);
+
+
+                // Highlight the current page.
+
+                const currentPage =
+                    window.location.pathname.split("/").pop();
+
+
+                header.querySelectorAll("nav a").forEach(link => {
+
+                    const linkURL = new URL(
+                        link.href,
+                        window.location.href
+                    );
+
+                    const linkPage =
+                        linkURL.pathname.split("/").pop();
+
+
+                    // Highlight Study on flashcard pages.
+
                     if (
                         linkPage === "study.html" &&
                         (
@@ -541,31 +614,60 @@
                             currentPage.startsWith("quiz")
                         )
                     ) {
+
                         link.classList.add("active");
+
                     }
 
-                    // Highlight other pages normally
                     else if (linkPage === currentPage) {
+
                         link.classList.add("active");
+
                     }
 
                 });
+
             })
-            .catch(error => console.error("Header loading error:", error));
+
+            .catch(error => {
+
+                console.error("Header loading error:", error);
+
+            });
 
 
-        // Load website footer
-        fetch("../header-footer/footer.html")
+
+        /* ========================================
+           LOAD FOOTER
+        ======================================== */
+
+        fetch(sharedFooterPath)
+
             .then(response => {
+
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/footer.html");
+                    throw new Error("Could not load footer.html");
                 }
+
                 return response.text();
+
             })
+
             .then(data => {
-                document.getElementById("site-footer").innerHTML = data;
+
+                const footer = document.getElementById("site-footer");
+
+                footer.innerHTML = data;
+
+                fixSharedPaths(footer, sharedFooterPath);
+
             })
-            .catch(error => console.error("Footer loading error:", error));
+
+            .catch(error => {
+
+                console.error("Footer loading error:", error);
+
+            });
 
     </script>
 
