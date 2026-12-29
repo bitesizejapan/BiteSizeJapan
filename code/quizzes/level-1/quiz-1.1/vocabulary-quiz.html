@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Shared Header and Footer -->
-    <link rel="stylesheet" href="../../header-footer/header-footer.css">
+    <link rel="stylesheet" href="../../../header-footer/header-footer.css">
 
     <style>
 
@@ -146,6 +147,7 @@
         }
 
         .secondary-button {
+            display: block;
             background: #f5e8ee;
             color: #b85e80;
             font-weight: 800;
@@ -403,8 +405,6 @@
         .keyboard-tool:hover {
             background: #f0dce5;
         }
-
-        /* LARGER BACKSPACE BUTTON */
 
         .backspace-button {
             font-size: 25px;
@@ -728,7 +728,7 @@
 
                     <a
                         class="secondary-button"
-                        href="../../reading/level-1/reader-book-1.1.html">
+                        href="../../../reading/level-1/reader-book-1.1.html">
 
                         Back to Book
 
@@ -748,8 +748,12 @@
 
         </div>
 
-        <a class="back-link" href="../../reading/level-1/reader-book-1.1.html">
+        <a
+            class="back-link"
+            href="../../../reading/level-1/reader-book-1.1.html">
+
             Back to Reading
+
         </a>
 
     </main>
@@ -762,13 +766,6 @@
 
         /* ========================================
            LOAD HEADER AND FOOTER
-
-           Resolve relative links and image paths
-           from the actual locations of header.html
-           and footer.html.
-
-           This prevents links from accidentally
-           pointing inside the quiz folder.
         ======================================== */
 
         function fixSharedPaths(container, sourcePath) {
@@ -783,21 +780,22 @@
 
                     const trimmedValue = value.trim();
 
-                    // Leave anchors and special links alone.
                     if (
                         trimmedValue.startsWith("#") ||
                         trimmedValue.startsWith("mailto:") ||
                         trimmedValue.startsWith("tel:") ||
                         trimmedValue.startsWith("javascript:") ||
                         trimmedValue.startsWith("data:") ||
-                        trimmedValue.startsWith("blob:")
+                        trimmedValue.startsWith("blob:") ||
+                        trimmedValue.startsWith("http://") ||
+                        trimmedValue.startsWith("https://") ||
+                        trimmedValue.startsWith("//")
                     ) {
                         return;
                     }
 
                     try {
 
-                        // Resolve the path from header.html or footer.html.
                         const sourceURL = new URL(
                             sourcePath,
                             window.location.href
@@ -830,9 +828,11 @@
         }
 
 
-        /* LOAD SHARED HEADER */
+        /* ========================================
+           LOAD SHARED HEADER
+        ======================================== */
 
-        fetch("../header.html")
+        fetch("../../../header-footer/header.html")
             .then(response => {
 
                 if (!response.ok) {
@@ -843,18 +843,41 @@
 
             })
             .then(data => {
-            data = data.replaceAll('href="about.html"', 'href="../../../../code/navigation/about.html"');
-            data = data.replaceAll('href="study.html"', 'href="../../../../code/navigation/study.html"');
-            data = data.replaceAll('href="printables.html"', 'href="../../../../code/navigation/printables.html"');
-            data = data.replaceAll('href="videos.html"', 'href="../../../../code/navigation/videos.html"');
-            data = data.replaceAll('href="library.html"', 'href="../../../../code/navigation/library.html"');
-            data = data.replaceAll('href="../../../../index.html"', 'href="../../../../index.html"');
+
+                // Correct navigation links.
+                data = data.replaceAll(
+                    'href="about.html"',
+                    'href="../navigation/about.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="study.html"',
+                    'href="../navigation/study.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="printables.html"',
+                    'href="../navigation/printables.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="videos.html"',
+                    'href="../navigation/videos.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="library.html"',
+                    'href="../navigation/library.html"'
+                );
 
                 const header = document.getElementById("header");
 
                 header.innerHTML = data;
 
-                fixSharedPaths(header, "../header.html");
+                fixSharedPaths(
+                    header,
+                    "../../../header-footer/header.html"
+                );
 
             })
             .catch(error => {
@@ -864,9 +887,11 @@
             });
 
 
-        /* LOAD SHARED FOOTER */
+        /* ========================================
+           LOAD SHARED FOOTER
+        ======================================== */
 
-        fetch("../footer.html")
+        fetch("../../../header-footer/footer.html")
             .then(response => {
 
                 if (!response.ok) {
@@ -882,7 +907,10 @@
 
                 footer.innerHTML = data;
 
-                fixSharedPaths(footer, "../footer.html");
+                fixSharedPaths(
+                    footer,
+                    "../../../header-footer/footer.html"
+                );
 
             })
             .catch(error => {
@@ -1235,8 +1263,6 @@
 
         /* ========================================
            JAPANESE ANSWER CHOICES
-
-           Every option uses its standard spelling.
         ======================================== */
 
         function getJapaneseChoices(correctWord) {
@@ -1367,7 +1393,7 @@
             `;
 
 
-            // ONLY SHOW PICTURES FOR PICTURE QUESTIONS
+            // PICTURE QUESTIONS
 
             if (
                 question.category === "Picture Recognition" &&
@@ -2194,3 +2220,4 @@
 
 </body>
 </html>
+```
