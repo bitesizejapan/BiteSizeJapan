@@ -1,4 +1,3 @@
-```javascript
 const ReadingTracker = {
     storageKey: "biteSizeJapanReading",
 
@@ -76,4 +75,3 @@ const ReadingTracker = {
         return Object.values(books).filter(book => book.completed).length;
     }
 };
-```
