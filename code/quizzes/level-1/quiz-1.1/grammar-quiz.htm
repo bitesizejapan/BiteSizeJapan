@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,7 +8,7 @@
 
     <title>Grammar Quiz | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" href="../images/logo.png?v=2">
+    <link rel="icon" type="image/png" href="../../../../uploads/images/logo.png?v=2">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Shared Header and Footer -->
-    <link rel="stylesheet" href="../header-footer.css">
+    <link rel="stylesheet" href="../../../header-footer/header-footer.css">
 
     <style>
 
@@ -625,68 +626,45 @@
                 <div class="category-list">
 
                     <div class="category-item">
-
                         <strong>Sentence Meaning</strong>
-
                         <span class="category-description">
                             Understand what Japanese sentences mean.
                         </span>
-
                     </div>
 
-
                     <div class="category-item">
-
                         <strong>Identify A and B</strong>
-
                         <span class="category-description">
                             Recognize the topic and its description.
                         </span>
-
                     </div>
 
-
                     <div class="category-item">
-
                         <strong>Understand は and です</strong>
-
                         <span class="category-description">
                             Learn what these parts do in a sentence.
                         </span>
-
                     </div>
 
-
                     <div class="category-item">
-
                         <strong>Build the Sentence</strong>
-
                         <span class="category-description">
                             Choose the correct Japanese sentence.
                         </span>
-
                     </div>
 
-
                     <div class="category-item">
-
                         <strong>Drag and Drop</strong>
-
                         <span class="category-description">
                             Arrange Japanese word tiles to build a sentence.
                         </span>
-
                     </div>
 
                 </div>
 
 
-                <button
-                    class="primary-button"
-                    onclick="startQuiz()">
-
+                <button class="primary-button" onclick="startQuiz()">
                     Start Quiz
-
                 </button>
 
             </section>
@@ -698,7 +676,6 @@
             ======================================== -->
 
             <section id="question-screen" class="screen">
-
 
                 <div class="progress-area">
 
@@ -716,19 +693,13 @@
 
 
                     <div class="progress-track">
-
-                        <div
-                            id="progress-fill"
-                            class="progress-fill">
-                        </div>
-
+                        <div id="progress-fill" class="progress-fill"></div>
                     </div>
 
                 </div>
 
 
                 <div id="question-content"></div>
-
 
                 <div id="feedback" class="feedback"></div>
 
@@ -767,18 +738,14 @@
 
                 <div class="results-actions">
 
-                    <button
-                        class="primary-button"
-                        onclick="startQuiz()">
-
+                    <button class="primary-button" onclick="startQuiz()">
                         Try Again
-
                     </button>
 
 
                     <a
                         class="secondary-button"
-                        href="../reader-book-1.1.html">
+                        href="../../../reading/level-1/reader-book-1.1.html">
 
                         Back to Book
 
@@ -787,7 +754,7 @@
 
                     <a
                         class="secondary-button"
-                        href="../quizes.html">
+                        href="../../quizzes.html">
 
                         Back to Quizzes
 
@@ -800,8 +767,12 @@
         </div>
 
 
-        <a class="back-link" href="../reader-book-1.1.html">
+        <a
+            class="back-link"
+            href="../../../reading/level-1/reader-book-1.1.html">
+
             Back to Reading
+
         </a>
 
     </main>
@@ -818,9 +789,14 @@
         /* ========================================
            LOAD HEADER AND FOOTER
 
-           Resolve shared links relative to their
-           original header/footer locations.
+           These paths are relative to this quiz file.
         ======================================== */
+
+        const sharedHeaderPath = "../../../header-footer/header.html";
+        const sharedFooterPath = "../../../header-footer/footer.html";
+
+
+        /* FIX LINKS AND IMAGES INSIDE SHARED FILES */
 
         function fixSharedPaths(container, sourcePath) {
 
@@ -834,14 +810,7 @@
 
                     const trimmedValue = value.trim();
 
-                    if (
-                        trimmedValue.startsWith("#") ||
-                        trimmedValue.startsWith("mailto:") ||
-                        trimmedValue.startsWith("tel:") ||
-                        trimmedValue.startsWith("javascript:") ||
-                        trimmedValue.startsWith("data:") ||
-                        trimmedValue.startsWith("blob:")
-                    ) {
+                    if (/^(#|mailto:|tel:|javascript:|data:|blob:)/i.test(trimmedValue)) {
                         return;
                     }
 
@@ -879,9 +848,11 @@
         }
 
 
+
         /* LOAD HEADER */
 
-        fetch("../header.html")
+        fetch(sharedHeaderPath)
+
             .then(response => {
 
                 if (!response.ok) {
@@ -891,15 +862,45 @@
                 return response.text();
 
             })
+
             .then(data => {
+
+                // Update navigation links relative to header.html.
+
+                data = data.replaceAll(
+                    'href="about.html"',
+                    'href="../navigation/about.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="study.html"',
+                    'href="../navigation/study.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="printables.html"',
+                    'href="../navigation/printables.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="videos.html"',
+                    'href="../navigation/videos.html"'
+                );
+
+                data = data.replaceAll(
+                    'href="library.html"',
+                    'href="../navigation/library.html"'
+                );
+
 
                 const header = document.getElementById("header");
 
                 header.innerHTML = data;
 
-                fixSharedPaths(header, "../header.html");
+                fixSharedPaths(header, sharedHeaderPath);
 
             })
+
             .catch(error => {
 
                 console.error("Header loading error:", error);
@@ -907,9 +908,11 @@
             });
 
 
+
         /* LOAD FOOTER */
 
-        fetch("../footer.html")
+        fetch(sharedFooterPath)
+
             .then(response => {
 
                 if (!response.ok) {
@@ -919,15 +922,17 @@
                 return response.text();
 
             })
+
             .then(data => {
 
                 const footer = document.getElementById("footer");
 
                 footer.innerHTML = data;
 
-                fixSharedPaths(footer, "../footer.html");
+                fixSharedPaths(footer, sharedFooterPath);
 
             })
+
             .catch(error => {
 
                 console.error("Footer loading error:", error);
@@ -938,25 +943,15 @@
 
         /* ========================================
            JAPANESE SENTENCE DATA
-
-           Kanji always includes furigana.
-
-           Orange remains in katakana.
-           Other colors use their standard forms.
         ======================================== */
 
         const japanese = {
 
             red: "赤",
-
             yellow: "黄色",
-
             green: "緑",
-
             blue: "青",
-
             purple: "紫",
-
             orange: "オレンジ"
 
         };
@@ -1023,9 +1018,6 @@
 
         /* ========================================
            BUILD SENTENCES
-
-           These helpers make it easier to include
-           furigana consistently.
         ======================================== */
 
         function sentence(color) {
@@ -1058,15 +1050,7 @@
            QUESTION BANK
 
            25 questions total.
-
            10 are selected randomly per attempt.
-
-           Question groups:
-           1. Sentence Meaning: 6
-           2. Identify A and B: 4
-           3. Understand は and です: 5
-           4. Build the Sentence: 5
-           5. Drag and Drop: 5
         ======================================== */
 
         const questionBank = [
@@ -1077,126 +1061,89 @@
                6 QUESTIONS
             ======================================== */
 
-
             {
                 category: "Sentence Meaning",
-
                 prompt: "What does this sentence mean?",
-
                 example: `これは${red}です。`,
-
                 answer: "This is red.",
-
                 choices: [
                     "This is red.",
                     "This is blue.",
                     "This is yellow.",
                     "This is green."
                 ],
-
                 explanation: "これは means 'this' as the topic, and 赤 means red."
             },
 
-
             {
                 category: "Sentence Meaning",
-
                 prompt: "What does this sentence mean?",
-
                 example: `これは${blue}です。`,
-
                 answer: "This is blue.",
-
                 choices: [
                     "This is purple.",
                     "This is blue.",
                     "This is red.",
                     "This is green."
                 ],
-
                 explanation: "青 means blue."
             },
 
-
             {
                 category: "Sentence Meaning",
-
                 prompt: "What does this sentence mean?",
-
                 example: `これは${yellow}です。`,
-
                 answer: "This is yellow.",
-
                 choices: [
                     "This is green.",
                     "This is orange.",
                     "This is yellow.",
                     "This is red."
                 ],
-
                 explanation: "黄色 means yellow."
             },
 
-
             {
                 category: "Sentence Meaning",
-
                 prompt: "What does this sentence mean?",
-
                 example: `これはオレンジです。`,
-
                 answer: "This is orange.",
-
                 choices: [
                     "This is purple.",
                     "This is orange.",
                     "This is blue.",
                     "This is yellow."
                 ],
-
                 explanation: "オレンジ is the Japanese word for orange."
             },
 
-
             {
                 category: "Sentence Meaning",
-
                 prompt: "What does this sentence mean?",
-
                 example: `これは${purple}です。`,
-
                 answer: "This is purple.",
-
                 choices: [
                     "This is red.",
                     "This is green.",
                     "This is purple.",
                     "This is blue."
                 ],
-
                 explanation: "紫 means purple."
             },
 
-
             {
                 category: "Sentence Meaning",
-
                 prompt: "What does this sentence mean?",
-
                 example: `これは${green}です。`,
-
                 answer: "This is green.",
-
                 choices: [
                     "This is green.",
                     "This is yellow.",
                     "This is orange.",
                     "This is purple."
                 ],
-
                 explanation: "緑 means green."
             },
-
 
 
             /* ========================================
@@ -1204,86 +1151,61 @@
                4 QUESTIONS
             ======================================== */
 
-
             {
                 category: "Identify A and B",
-
                 prompt: "In this sentence, which part is A (the topic)?",
-
                 example: `これは${red}です。`,
-
                 answer: "これ",
-
                 choices: [
                     "これ",
                     "赤",
                     "は",
                     "です"
                 ],
-
                 explanation: "これ is A. It tells us what the sentence is about."
             },
 
-
             {
                 category: "Identify A and B",
-
                 prompt: "In this sentence, which part is B (the description)?",
-
                 example: `これは${blue}です。`,
-
                 answer: "青",
-
                 choices: [
                     "これ",
                     "青",
                     "は",
                     "です"
                 ],
-
                 explanation: "青 is B. It tells us what the topic is."
             },
 
-
             {
                 category: "Identify A and B",
-
                 prompt: "In this sentence, what does A represent?",
-
                 example: `これは${yellow}です。`,
-
                 answer: "The topic",
-
                 choices: [
                     "The topic",
                     "The description",
                     "The sentence ending",
                     "The English translation"
                 ],
-
                 explanation: "A is the topic of the sentence."
             },
 
-
             {
                 category: "Identify A and B",
-
                 prompt: "In this sentence, what does B represent?",
-
                 example: `これはオレンジです。`,
-
                 answer: "The description",
-
                 choices: [
                     "The topic",
                     "The description",
                     "The particle",
                     "The sentence ending"
                 ],
-
                 explanation: "B describes or identifies the topic."
             },
-
 
 
             /* ========================================
@@ -1291,104 +1213,74 @@
                5 QUESTIONS
             ======================================== */
 
-
             {
                 category: "Understand は and です",
-
                 prompt: "What is the job of は in this sentence?",
-
                 example: `これは${red}です。`,
-
                 answer: "It marks the topic.",
-
                 choices: [
                     "It marks the topic.",
                     "It means red.",
                     "It means this.",
                     "It marks the sentence ending."
                 ],
-
                 explanation: "は marks what the sentence is about."
             },
 
-
             {
                 category: "Understand は and です",
-
                 prompt: "What is the job of です in this sentence?",
-
                 example: `これは${blue}です。`,
-
                 answer: "It makes the sentence polite.",
-
                 choices: [
                     "It makes the sentence polite.",
                     "It means blue.",
                     "It marks the topic.",
                     "It means this."
                 ],
-
                 explanation: "です is a polite sentence ending. In this pattern, it works like 'is'."
             },
 
-
             {
                 category: "Understand は and です",
-
                 prompt: "Which character is the topic particle?",
-
                 example: `これは${green}です。`,
-
                 answer: "は",
-
                 choices: [
                     "は",
                     "こ",
                     "れ",
                     "す"
                 ],
-
                 explanation: "は is the particle that marks the topic."
             },
 
-
             {
                 category: "Understand は and です",
-
                 prompt: "Which part usually comes at the end of this sentence pattern?",
-
                 example: `これは${purple}です。`,
-
                 answer: "です",
-
                 choices: [
                     "これ",
                     "は",
                     "です",
                     "紫"
                 ],
-
                 explanation: "です comes at the end and makes the sentence polite."
             },
 
-
             {
                 category: "Understand は and です",
-
                 prompt: "Which sentence follows the A は B です pattern?",
-
                 answer: `これは${red}です。`,
-
                 choices: [
                     `これは${red}です。`,
                     `${red}はこれです。`,
                     `ですこれは${red}。`,
                     `はこれ${red}です。`
                 ],
-
                 explanation: "The order is A, then は, then B, then です."
             },
-
 
 
             /* ========================================
@@ -1396,215 +1288,149 @@
                5 MULTIPLE-CHOICE QUESTIONS
             ======================================== */
 
-
             {
                 category: "Build the Sentence",
-
                 prompt: "How do you say 'This is red' in Japanese?",
-
                 answer: `これは${red}です。`,
-
                 choices: [
                     `これは${red}です。`,
                     `${red}はこれです。`,
                     `これは${blue}です。`,
                     `ですこれは${red}。`
                 ],
-
                 explanation: "これは赤です。 follows the A は B です pattern."
             },
 
-
             {
                 category: "Build the Sentence",
-
                 prompt: "How do you say 'This is blue' in Japanese?",
-
                 answer: `これは${blue}です。`,
-
                 choices: [
                     `これは${yellow}です。`,
                     `これは${blue}です。`,
                     `${blue}これですは。`,
                     `ですこれは${blue}。`
                 ],
-
                 explanation: "これは青です。 uses これ as the topic and 青 as the description."
             },
 
-
             {
                 category: "Build the Sentence",
-
                 prompt: "How do you say 'This is orange' in Japanese?",
-
                 answer: "これはオレンジです。",
-
                 choices: [
                     "これはオレンジです。",
                     "オレンジはこれです。",
                     "これは赤です。",
                     "ですこれはオレンジ。"
                 ],
-
                 explanation: "オレンジ is written in katakana."
             },
 
-
             {
                 category: "Build the Sentence",
-
                 prompt: "How do you say 'This is green' in Japanese?",
-
                 answer: `これは${green}です。`,
-
                 choices: [
                     `これは${purple}です。`,
                     `これは${green}です。`,
                     `これは${red}です。`,
                     `${green}はこれです。`
                 ],
-
                 explanation: "これは緑です。 follows the correct sentence order."
             },
 
-
             {
                 category: "Build the Sentence",
-
                 prompt: "How do you say 'This is purple' in Japanese?",
-
                 answer: `これは${purple}です。`,
-
                 choices: [
                     `これは${blue}です。`,
                     `これは${yellow}です。`,
                     `これは${purple}です。`,
                     `ですこれは${purple}。`
                 ],
-
                 explanation: "これは紫です。 follows the A は B です pattern."
             },
-
 
 
             /* ========================================
                GROUP 5: DRAG AND DROP
                5 SENTENCE-BUILDING QUESTIONS
-
-               Each tile is a separate part of
-               the Japanese sentence.
-
-               Students arrange the tiles in order.
             ======================================== */
-
 
             {
                 type: "sentence-builder",
-
                 category: "Drag and Drop",
-
                 prompt: "Build the Japanese sentence for 'This is red.'",
-
                 answer: `これは${red}です。`,
-
                 answerOrder: ["kore", "wa", "red", "desu"],
-
                 tiles: [
                     { id: "kore", text: "これ" },
                     { id: "wa", text: "は" },
                     { id: "red", text: red },
                     { id: "desu", text: "です。" }
                 ],
-
                 explanation: "The correct order is これ → は → 赤 → です。"
             },
 
-
             {
                 type: "sentence-builder",
-
                 category: "Drag and Drop",
-
                 prompt: "Build the Japanese sentence for 'This is blue.'",
-
                 answer: `これは${blue}です。`,
-
                 answerOrder: ["kore", "wa", "blue", "desu"],
-
                 tiles: [
                     { id: "kore", text: "これ" },
                     { id: "wa", text: "は" },
                     { id: "blue", text: blue },
                     { id: "desu", text: "です。" }
                 ],
-
                 explanation: "The correct order is これ → は → 青 → です。"
             },
 
-
             {
                 type: "sentence-builder",
-
                 category: "Drag and Drop",
-
                 prompt: "Build the Japanese sentence for 'This is orange.'",
-
                 answer: "これはオレンジです。",
-
                 answerOrder: ["kore", "wa", "orange", "desu"],
-
                 tiles: [
                     { id: "kore", text: "これ" },
                     { id: "wa", text: "は" },
                     { id: "orange", text: "オレンジ" },
                     { id: "desu", text: "です。" }
                 ],
-
                 explanation: "The correct order is これ → は → オレンジ → です。"
             },
 
-
             {
                 type: "sentence-builder",
-
                 category: "Drag and Drop",
-
                 prompt: "Build the Japanese sentence for 'This is green.'",
-
                 answer: `これは${green}です。`,
-
                 answerOrder: ["kore", "wa", "green", "desu"],
-
                 tiles: [
                     { id: "kore", text: "これ" },
                     { id: "wa", text: "は" },
                     { id: "green", text: green },
                     { id: "desu", text: "です。" }
                 ],
-
                 explanation: "The correct order is これ → は → 緑 → です。"
             },
 
-
             {
                 type: "sentence-builder",
-
                 category: "Drag and Drop",
-
                 prompt: "Build the Japanese sentence for 'This is purple.'",
-
                 answer: `これは${purple}です。`,
-
                 answerOrder: ["kore", "wa", "purple", "desu"],
-
                 tiles: [
                     { id: "kore", text: "これ" },
                     { id: "wa", text: "は" },
                     { id: "purple", text: purple },
                     { id: "desu", text: "です。" }
                 ],
-
                 explanation: "The correct order is これ → は → 紫 → です。"
             }
 
@@ -2464,3 +2290,4 @@
 </body>
 
 </html>
+```
