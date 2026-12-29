@@ -700,20 +700,6 @@
 
         </section>
 
-        <!-- EMPTY STATE -->
-
-        <div class="empty-state" id="empty-library" style="display: none;">
-
-            <div class="empty-icon">📚</div>
-
-            <h3>Your reading journey starts here!</h3>
-
-            <p>Explore our library and start reading your first Japanese story.</p>
-
-            <a href="/BiteSizeJapan/library.html" class="book-button">Explore the Library</a>
-
-        </div>
-
     </main>
 
     <!-- CLEAR PROGRESS CONFIRMATION -->
@@ -1309,11 +1295,6 @@
 
             }
 
-
-            // Show the original welcome message when no books have been started.
-            // Keep the statistics and both empty-section messages visible, as in the old version.
-            document.getElementById("empty-library").style.display =
-                startedCount === 0 ? "block" : "none";
 
         }
 
