@@ -540,7 +540,6 @@
 
     <div id="site-header"></div>
 
-
     <!-- MAIN CONTENT -->
 
     <main>
@@ -550,7 +549,6 @@
             <h1>✅ Reading Progress</h1>
 
             <p>Keep track of your Japanese reading journey!</p>
-
 
             <!-- BACKUP INSTRUCTIONS -->
 
@@ -566,7 +564,6 @@
                 </ol>
 
             </div>
-
 
             <!-- BACKUP BUTTONS -->
 
@@ -662,7 +659,6 @@
 
         </div>
 
-
         <!-- STATISTICS -->
 
         <div class="stats-container">
@@ -684,7 +680,6 @@
 
         </div>
 
-
         <!-- CURRENTLY READING -->
 
         <section class="reading-section">
@@ -695,7 +690,6 @@
 
         </section>
 
-
         <!-- COMPLETED BOOKS -->
 
         <section class="reading-section">
@@ -705,7 +699,6 @@
             <div class="book-list" id="completed-books"></div>
 
         </section>
-
 
         <!-- EMPTY STATE -->
 
@@ -722,7 +715,6 @@
         </div>
 
     </main>
-
 
     <!-- CLEAR PROGRESS CONFIRMATION -->
 
@@ -765,11 +757,9 @@
 
     </div>
 
-
     <!-- SHARED FOOTER -->
 
     <div id="site-footer"></div>
-
 
     <!-- READING TRACKER -->
 
@@ -777,9 +767,18 @@
 
     <script>
 
-        // Available books
+        // AVAILABLE BOOKS
 
         const availableBooks = [
+
+            {
+                id: "book-1-1",
+                title: "Rainbow",
+                subtitle: "Level 1 - Book 1",
+                cover: "images/book-covers/Book 0.1 Kindle.PNG",
+                totalPages: 25,
+                reader: "reader-book-1.1.html"
+            },
 
             {
                 id: "book-0-1",
@@ -802,7 +801,7 @@
         ];
 
 
-        // BACKUP FUNCTIONS
+        // BACKUP SETTINGS
 
         const storageKey = "biteSizeJapanReading";
 
@@ -902,39 +901,38 @@
 
                     // Only accept books known to this website.
 
-                    const validIds = availableBooks.map(book => book.id);
+                    availableBooks.forEach(function(book) {
 
-                    validIds.forEach(function(bookId) {
-
-                        const imported = importedBooks[bookId];
+                        const imported = importedBooks[book.id];
 
                         if (!imported || typeof imported !== "object") {
                             return;
                         }
 
-                        const current = currentBooks[bookId] || {};
+                        const current = currentBooks[book.id] || {};
 
-                        const importedPage = Math.max(
-                            1,
-                            Number(imported.currentPage) || 1
+                        const importedPage = Math.min(
+                            book.totalPages,
+                            Math.max(1, Number(imported.currentPage) || 1)
                         );
 
-                        const currentPage = Math.max(
-                            1,
-                            Number(current.currentPage) || 1
+                        const currentPage = Math.min(
+                            book.totalPages,
+                            Math.max(1, Number(current.currentPage) || 1)
                         );
-
-                        const totalPages = availableBooks.find(
-                            book => book.id === bookId
-                        ).totalPages;
 
                         const completed =
                             current.completed === true ||
                             imported.completed === true ||
-                            importedPage >= totalPages ||
-                            currentPage >= totalPages;
+                            importedPage >= book.totalPages ||
+                            currentPage >= book.totalPages;
 
-                        currentBooks[bookId] = {
+                        const completedDate =
+                            current.completedDate ||
+                            imported.completedDate ||
+                            (completed ? new Date().toISOString() : null);
+
+                        currentBooks[book.id] = {
 
                             started:
                                 current.started === true ||
@@ -943,13 +941,10 @@
                             completed: completed,
 
                             currentPage: completed
-                                ? totalPages
-                                : Math.min(
-                                    Math.max(currentPage, importedPage),
-                                    totalPages
-                                ),
+                                ? book.totalPages
+                                : Math.max(currentPage, importedPage),
 
-                            totalPages: totalPages,
+                            totalPages: book.totalPages,
 
                             lastRead:
                                 [current.lastRead, imported.lastRead]
@@ -957,23 +952,20 @@
                                     .sort()
                                     .pop() || null,
 
-                            completedDate:
-                                current.completedDate ||
-                                imported.completedDate ||
-                                null
+                            completedDate: completedDate
 
                         };
 
                     });
 
-                    // Save merged progress
+                    // SAVE MERGED PROGRESS
 
                     localStorage.setItem(
                         storageKey,
                         JSON.stringify(currentBooks)
                     );
 
-                    // Refresh the page
+                    // REFRESH THE DISPLAY
 
                     displayReadingProgress();
 
@@ -983,6 +975,8 @@
                     );
 
                 } catch (error) {
+
+                    console.error("Progress import error:", error);
 
                     showBackupStatus(
                         "This file doesn't appear to be a valid Bite Size Japan progress backup.",
@@ -1040,7 +1034,7 @@
         }
 
 
-        // Close info popup when clicking outside
+        // CLOSE INFO POPUP WHEN CLICKING OUTSIDE
 
         document.addEventListener("click", function(event) {
 
@@ -1053,7 +1047,7 @@
         });
 
 
-        // Close info popup with Escape
+        // CLOSE POPUPS WITH ESCAPE
 
         document.addEventListener("keydown", function(event) {
 
@@ -1116,7 +1110,7 @@
         }
 
 
-        // Close confirmation if clicking outside the box
+        // CLOSE CONFIRMATION WHEN CLICKING OUTSIDE
 
         document.getElementById("clear-confirmation")
             .addEventListener("click", function(event) {
@@ -1134,7 +1128,10 @@
 
             const currentPage = completed
                 ? book.totalPages
-                : Math.min(progress.currentPage || 1, book.totalPages);
+                : Math.min(
+                    Math.max(Number(progress.currentPage) || 1, 1),
+                    book.totalPages
+                );
 
             const percentage = Math.min(
                 100,
@@ -1204,14 +1201,14 @@
             let completedCount = 0;
             let pagesRead = 0;
 
-            let activeBooks = [];
-            let finishedBooks = [];
+            const activeBooks = [];
+            const finishedBooks = [];
 
             availableBooks.forEach(function(book) {
 
                 const progress = savedBooks[book.id];
 
-                if (!progress || !progress.started) {
+                if (!progress || progress.started !== true) {
                     return;
                 }
 
@@ -1231,10 +1228,12 @@
 
                 } else {
 
-                    pagesRead += Math.min(
-                        progress.currentPage || 1,
+                    const currentPage = Math.min(
+                        Math.max(Number(progress.currentPage) || 1, 1),
                         book.totalPages
                     );
+
+                    pagesRead += currentPage;
 
                     activeBooks.push({
                         book: book,
@@ -1328,7 +1327,7 @@
 
     <script>
 
-        // Load website header
+        // LOAD WEBSITE HEADER
 
         fetch("header.html")
             .then(response => {
@@ -1338,22 +1337,26 @@
                 return response.text();
             })
             .then(data => {
+
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
+                // Highlight the current page.
 
                 const currentPage = window.location.pathname.split("/").pop();
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
+
                     if (link.getAttribute("href") === currentPage) {
                         link.classList.add("active");
                     }
+
                 });
+
             })
             .catch(error => console.error("Header loading error:", error));
 
 
-        // Load website footer
+        // LOAD WEBSITE FOOTER
 
         fetch("footer.html")
             .then(response => {
