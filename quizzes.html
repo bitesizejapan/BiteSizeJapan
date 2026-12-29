@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -159,7 +160,7 @@
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
-            gap: 22px;
+            gap: 18px;
             padding: 5px 3px 20px;
             scrollbar-width: none;
         }
@@ -168,14 +169,17 @@
             display: none;
         }
 
+        /* THREE CARDS ON DESKTOP */
+
         .book-card {
-            flex: 0 0 100%;
-            max-width: 100%;
+            flex: 0 0 calc((100% - 36px) / 3);
+            max-width: calc((100% - 36px) / 3);
+            min-width: 0;
             background: white;
             border-radius: 18px;
-            padding: 30px;
+            padding: 25px 18px;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-            scroll-snap-align: center;
+            scroll-snap-align: start;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -183,7 +187,7 @@
         }
 
         .book-card h3 {
-            font-size: 25px;
+            font-size: 23px;
             color: #444;
             margin: 0 0 6px;
         }
@@ -192,7 +196,7 @@
             color: #999;
             font-size: 14px;
             font-weight: 700;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
 
         /* VERTICAL QUIZ LINKS */
@@ -200,21 +204,20 @@
         .book-quiz-links {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            max-width: 450px;
         }
 
         .book-quiz-link {
             display: block;
             width: 100%;
-            padding: 14px 20px;
+            padding: 12px 10px;
             background: #fff5f8;
             border: 2px solid #f6dce6;
             border-radius: 14px;
             color: #c75f86;
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
             transition: background 0.2s, border-color 0.2s, transform 0.2s;
         }
@@ -302,7 +305,18 @@
             color: #42627e;
         }
 
-        /* MOBILE */
+        /* TABLET: TWO CARDS */
+
+        @media (max-width: 900px) {
+
+            .book-card {
+                flex: 0 0 calc((100% - 18px) / 2);
+                max-width: calc((100% - 18px) / 2);
+            }
+
+        }
+
+        /* MOBILE: ONE CARD */
 
         @media (max-width: 650px) {
 
@@ -327,7 +341,17 @@
             }
 
             .book-card {
+                flex: 0 0 100%;
+                max-width: 100%;
                 padding: 25px 18px;
+            }
+
+            .book-card h3 {
+                font-size: 25px;
+            }
+
+            .book-quiz-links {
+                max-width: 450px;
             }
 
         }
@@ -731,3 +755,4 @@
 </body>
 
 </html>
+```
