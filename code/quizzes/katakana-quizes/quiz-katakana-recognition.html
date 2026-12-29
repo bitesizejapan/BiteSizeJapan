@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Katakana Recognition Quiz | Bite Size Japan</title>
+
+<link rel="icon" type="image/png" href="./../../../uploads/images/logo.png?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../header-footer/header-footer.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: #f8f7fb;
+    color: #444;
+}
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 45px 25px 70px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-title h1 {
+    color: #e88eae;
+    font-size: 34px;
+    margin: 0 0 8px;
+}
+
+.page-title p {
+    color: #777;
+    margin: 0;
+}
+
+.quiz-container {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.05);
+}
+
+.settings-title {
+    font-size: 22px;
+    color: #c75f86;
+    margin: 0 0 8px;
+}
+
+.settings-description {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.settings-section-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #555;
+    margin: 25px 0 12px;
+}
+
+.setting-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    border: 2px solid #f2e6ec;
+    border-radius: 12px;
+    margin-bottom: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.setting-option:hover {
+    background: #fff8fb;
+    border-color: #e88eae;
+}
+
+.setting-option input {
+    width: 19px;
+    height: 19px;
+    margin-top: 3px;
+    accent-color: #e88eae;
+    flex-shrink: 0;
+}
+
+.setting-option strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.setting-option span {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.basic-option {
+    background: #fff7fa;
+    border-color: #f2cbd9;
+}
+
+.primary-button,
+.secondary-button {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: #e88eae;
+    color: white;
+    padding: 14px 22px;
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+.primary-button:hover {
+    background: #c75f86;
+}
+
+.secondary-button {
+    background: #fceaf1;
+    color: #c75f86;
+    padding: 13px 22px;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.secondary-button:hover {
+    background: #f7d9e5;
+}
+
+/* ADVANCED SETTINGS */
+
+.advanced-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 15px 18px;
+    background: #edf5fc;
+    color: #55718a;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.advanced-panel {
+    display: none;
+    padding: 20px;
+    border: 2px solid #edf5fc;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.advanced-panel.open {
+    display: block;
+}
+
+.advanced-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+
+.advanced-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.small-action {
+    flex: 1;
+    border: none;
+    background: #fceaf1;
+    color: #c75f86;
+    border-radius: 20px;
+    padding: 9px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.small-action:hover {
+    background: #f7d9e5;
+}
+
+.advanced-category {
+    margin-top: 20px;
+    transition: opacity 0.2s;
+}
+
+.advanced-category h4 {
+    color: #c75f86;
+    margin: 0 0 10px;
+}
+
+.row-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+}
+
+.row-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    border: 1px solid #f0dce5;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.row-option:hover {
+    background: #fff8fb;
+}
+
+.row-option input {
+    accent-color: #e88eae;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.row-option span {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* DISABLED ADVANCED CATEGORIES */
+
+.advanced-category.disabled {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.advanced-category.disabled .row-option {
+    background: #f5f5f5;
+    border-color: #e5e5e5;
+    cursor: not-allowed;
+}
+
+.advanced-category.disabled .row-option:hover {
+    background: #f5f5f5;
+}
+
+.advanced-category.disabled input {
+    cursor: not-allowed;
+}
+
+.advanced-note {
+    background: #fff7fa;
+    color: #a45d78;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 18px;
+}
+
+/* QUIZ */
+
+#quiz-screen,
+#results-screen {
+    display: none;
+}
+
+.quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #f4e8ed;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #e88eae;
+    transition: width 0.3s;
+}
+
+.question-label {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hiragana-character {
+    text-align: center;
+    font-size: 110px;
+    line-height: 1.3;
+    color: #c75f86;
+    font-weight: 700;
+    margin: 10px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.question-instruction {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.answer-button {
+    background: white;
+    border: 2px solid #f0dce5;
+    border-radius: 12px;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    color: #555;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.answer-button:hover:not(:disabled) {
+    border-color: #e88eae;
+    background: #fff7fa;
+}
+
+.answer-button.correct {
+    background: #e8f7ed;
+    border-color: #75bd8b;
+    color: #347b49;
+}
+
+.answer-button.incorrect {
+    background: #fff0f0;
+    border-color: #e69b9b;
+    color: #b44c4c;
+}
+
+.answer-button:disabled {
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    text-align: center;
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 22px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.correct-feedback {
+    background: #e8f7ed;
+    color: #347b49;
+}
+
+.incorrect-feedback {
+    background: #fff0f0;
+    color: #b44c4c;
+}
+
+/* RESULTS */
+
+.results-title {
+    text-align: center;
+    color: #c75f86;
+    font-size: 27px;
+}
+
+.score-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #fff0f5;
+    border: 8px solid #f2cbd9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+}
+
+.score-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: #c75f86;
+}
+
+.score-label {
+    color: #888;
+    font-size: 14px;
+}
+
+.results-message {
+    text-align: center;
+    color: #666;
+    line-height: 1.6;
+}
+
+.results-details {
+    background: #edf5fc;
+    color: #55718a;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.study-tip {
+    background: #edf5fc;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-top: 25px;
+    text-align: center;
+    color: #55718a;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+
+    main {
+        padding: 35px 18px 50px;
+    }
+
+    .page-title h1 {
+        font-size: 29px;
+    }
+
+    .quiz-container {
+        padding: 23px 18px;
+    }
+
+    .hiragana-character {
+        font-size: 90px;
+    }
+
+    .answer-grid,
+    .row-grid {
+        gap: 9px;
+    }
+
+    .answer-button {
+        padding: 15px 8px;
+        font-size: 16px;
+    }
+
+    .advanced-actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SHARED WEBSITE HEADER -->
+<div id="site-header"></div>
+
+<main>
+
+<div class="page-title">
+    <h1>ア Katakana Recognition</h1>
+    <p>How well do you know your katakana?</p>
+</div>
+
+<div class="quiz-container">
+
+<!-- START SCREEN -->
+
+<div id="start-screen">
+
+    <h2 class="settings-title">Quiz Settings</h2>
+
+    <p class="settings-description">
+        Choose how you'd like to practice and which katakana
+        sounds you'd like included. We'll randomly select
+        10 questions for your quiz!
+    </p>
+
+    <h3 class="settings-section-title">Question Mode</h3>
+
+    <label class="setting-option basic-option">
+        <input type="radio" name="quiz-mode" value="katakana" checked>
+        <div>
+            <strong>Show Katakana</strong>
+            <span>See a katakana character and choose its correct romaji pronunciation.</span>
+        </div>
+    </label>
+
+    <label class="setting-option">
+        <input type="radio" name="quiz-mode" value="romaji">
+        <div>
+            <strong>Show Romaji</strong>
+            <span>See a romaji pronunciation and choose the matching katakana character.</span>
+        </div>
+    </label>
+
+    <h3 class="settings-section-title">Katakana Sounds</h3>
+
+    <label class="setting-option basic-option">
+        <input type="checkbox" id="include-basic" checked disabled>
+        <div>
+            <strong>Basic Katakana</strong>
+            <span>Standard katakana characters. Always available.</span>
+        </div>
+    </label>
+
+    <label class="setting-option">
+        <input type="checkbox" id="include-voiced">
+        <div>
+            <strong>Include Voiced Sounds</strong>
+            <span>Dakuten and handakuten characters, such as ガ, ザ, ダ, バ, and パ.</span>
+        </div>
+    </label>
+
+    <label class="setting-option">
+        <input type="checkbox" id="include-blended">
+        <div>
+            <strong>Include Blended Sounds</strong>
+            <span>Combined katakana sounds, such as キャ, シャ, チュ, and ニョ.</span>
+        </div>
+    </label>
+
+    <label class="setting-option">
+        <input type="checkbox" id="include-foreign">
+        <div>
+            <strong>Include Foreign Sounds</strong>
+            <span>Additional combinations used in foreign words, such as ファ, ティ, and ウィ.</span>
+        </div>
+    </label>
+
+    <button class="advanced-toggle" onclick="toggleAdvanced()" type="button">
+        <span>⚙ Advanced Settings</span>
+        <span id="advanced-arrow">＋</span>
+    </button>
+
+    <div class="advanced-panel" id="advanced-panel">
+
+        <p class="advanced-description">
+            Choose the individual rows you'd like to practice.
+            Your selections will be saved on this device and can
+            be reused for future study tools.
+        </p>
+
+        <div class="advanced-actions">
+            <button class="small-action" onclick="selectAllRows()" type="button">Select All</button>
+            <button class="small-action" onclick="deselectAllRows()" type="button">Deselect All</button>
+        </div>
+
+        <div id="advanced-rows"></div>
+
+        <div class="advanced-note">
+            Advanced Settings lets you choose individual rows.
+            When you select specific rows, those selections
+            determine which characters are included in your quiz.
+            Categories that aren't enabled above will be grayed out.
+        </div>
+
+    </div>
+
+    <button class="primary-button" onclick="startQuiz()">Start Quiz</button>
+
+</div>
+
+<!-- QUIZ SCREEN -->
+
+<div id="quiz-screen">
+
+    <div class="quiz-progress">
+        <span id="question-counter">Question 1 of 10</span>
+        <span id="score-counter">Score: 0</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="question-label" id="question-label"></div>
+
+    <div class="hiragana-character" id="question-character">ア</div>
+
+    <div class="question-instruction" id="question-instruction"></div>
+
+    <div class="answer-grid" id="answer-grid"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="primary-button" id="next-button"
+        style="display:none;" onclick="nextQuestion()">
+        Next Question
+    </button>
+
+</div>
+
+<!-- RESULTS SCREEN -->
+
+<div id="results-screen">
+
+    <h2 class="results-title">Quiz Complete!</h2>
+
+    <div class="score-circle">
+        <div class="score-number" id="final-score">0/10</div>
+        <div class="score-label">Correct Answers</div>
+    </div>
+
+    <p class="results-message" id="results-message"></p>
+
+    <div class="results-details" id="results-details"></div>
+
+    <button class="primary-button" onclick="startQuiz()">Try Again</button>
+
+    <button class="secondary-button" onclick="returnToSettings()">
+        Change Quiz Settings
+    </button>
+
+</div>
+
+</div>
+
+<div class="study-tip">
+    <strong>Study Tip!</strong>
+    <br>
+    Need a little more practice?
+    Visit our Katakana Flashcards before trying again!
+</div>
+
+</main>
+
+<!-- SHARED WEBSITE FOOTER -->
+<div id="site-footer"></div>
+
+<script>
+
+/* =====================================
+   SHARED HEADER & FOOTER
+===================================== */
+
+// Load website header
+fetch("../../header-footer/header.html")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Could not load ../../header-footer/header.html");
+        }
+        return response.text();
+    })
+    .then(data => {
+            data = data.replaceAll('href="about.html"', 'href="../../../code/navigation/about.html"');
+            data = data.replaceAll('href="study.html"', 'href="../../../code/navigation/study.html"');
+            data = data.replaceAll('href="printables.html"', 'href="../../../code/navigation/printables.html"');
+            data = data.replaceAll('href="videos.html"', 'href="../../../code/navigation/videos.html"');
+            data = data.replaceAll('href="library.html"', 'href="../../../code/navigation/library.html"');
+            data = data.replaceAll('href="../../../index.html"', 'href="../../../index.html"');
+        document.getElementById("site-header").innerHTML = data;
+
+        // Highlight the current page
+        const currentPage = window.location.pathname.split("/").pop();
+
+        document.querySelectorAll(".site-header nav a").forEach(link => {
+
+            const linkPage = link.getAttribute("href");
+
+            // Highlight Study on all study-related pages
+            if (
+                linkPage === "study.html" &&
+                (
+                    currentPage === "study.html" ||
+                    currentPage.startsWith("flashcards") ||
+                    currentPage.startsWith("quiz")
+                )
+            ) {
+                link.classList.add("active");
+            }
+
+            // Highlight other pages normally
+            else if (linkPage === currentPage) {
+                link.classList.add("active");
+            }
+
+        });
+    })
+    .catch(error => console.error("Header loading error:", error));
+
+
+// Load website footer
+fetch("../../header-footer/footer.html")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Could not load ../../header-footer/footer.html");
+        }
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("site-footer").innerHTML = data;
+    })
+    .catch(error => console.error("Footer loading error:", error));
+
+
+/* =====================================
+   KATAKANA QUESTION BANK
+===================================== */
+
+const katakanaGroups = {
+
+    basic: {
+        title: "Basic Katakana",
+        rows: {
+            vowels: {
+                title: "Vowels",
+                characters: [
+                    ["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"]
+                ]
+            },
+            k: {
+                title: "K Row",
+                characters: [
+                    ["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"]
+                ]
+            },
+            s: {
+                title: "S Row",
+                characters: [
+                    ["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"]
+                ]
+            },
+            t: {
+                title: "T Row",
+                characters: [
+                    ["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"]
+                ]
+            },
+            n: {
+                title: "N Row",
+                characters: [
+                    ["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"]
+                ]
+            },
+            h: {
+                title: "H Row",
+                characters: [
+                    ["ハ","ha"],["ヒ","hi"],["フ","fu"],["ヘ","he"],["ホ","ho"]
+                ]
+            },
+            m: {
+                title: "M Row",
+                characters: [
+                    ["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"]
+                ]
+            },
+            y: {
+                title: "Y Row",
+                characters: [
+                    ["ヤ","ya"],["ユ","yu"],["ヨ","yo"]
+                ]
+            },
+            r: {
+                title: "R Row",
+                characters: [
+                    ["ラ","ra"],["リ","ri"],["ル","ru"],["レ","re"],["ロ","ro"]
+                ]
+            },
+            w: {
+                title: "W Row",
+                characters: [
+                    ["ワ","wa"],["ヲ","wo"],["ン","n"]
+                ]
+            }
+        }
+    },
+
+    voiced: {
+        title: "Voiced Sounds",
+        rows: {
+            g: {
+                title: "G Row",
+                characters: [
+                    ["ガ","ga"],["ギ","gi"],["グ","gu"],["ゲ","ge"],["ゴ","go"]
+                ]
+            },
+            z: {
+                title: "Z Row",
+                characters: [
+                    ["ザ","za"],["ジ","ji"],["ズ","zu"],["ゼ","ze"],["ゾ","zo"]
+                ]
+            },
+            d: {
+                title: "D Row",
+                characters: [
+                    ["ダ","da"],["ヂ","ji"],["ヅ","zu"],["デ","de"],["ド","do"]
+                ]
+            },
+            b: {
+                title: "B Row",
+                characters: [
+                    ["バ","ba"],["ビ","bi"],["ブ","bu"],["ベ","be"],["ボ","bo"]
+                ]
+            },
+            p: {
+                title: "P Row",
+                characters: [
+                    ["パ","pa"],["ピ","pi"],["プ","pu"],["ペ","pe"],["ポ","po"]
+                ]
+            }
+        }
+    },
+
+    blended: {
+        title: "Blended Sounds",
+        rows: {
+            kya: {
+                title: "Kya Row",
+                characters: [["キャ","kya"],["キュ","kyu"],["キョ","kyo"]]
+            },
+            sha: {
+                title: "Sha Row",
+                characters: [["シャ","sha"],["シュ","shu"],["ショ","sho"]]
+            },
+            cha: {
+                title: "Cha Row",
+                characters: [["チャ","cha"],["チュ","chu"],["チョ","cho"]]
+            },
+            nya: {
+                title: "Nya Row",
+                characters: [["ニャ","nya"],["ニュ","nyu"],["ニョ","nyo"]]
+            },
+            hya: {
+                title: "Hya Row",
+                characters: [["ヒャ","hya"],["ヒュ","hyu"],["ヒョ","hyo"]]
+            },
+            mya: {
+                title: "Mya Row",
+                characters: [["ミャ","mya"],["ミュ","myu"],["ミョ","myo"]]
+            },
+            rya: {
+                title: "Rya Row",
+                characters: [["リャ","rya"],["リュ","ryu"],["リョ","ryo"]]
+            },
+            gya: {
+                title: "Gya Row",
+                characters: [["ギャ","gya"],["ギュ","gyu"],["ギョ","gyo"]]
+            },
+            ja: {
+                title: "Ja Row",
+                characters: [["ジャ","ja"],["ジュ","ju"],["ジョ","jo"]]
+            },
+            bya: {
+                title: "Bya Row",
+                characters: [["ビャ","bya"],["ビュ","byu"],["ビョ","byo"]]
+            },
+            pya: {
+                title: "Pya Row",
+                characters: [["ピャ","pya"],["ピュ","pyu"],["ピョ","pyo"]]
+            }
+        }
+    },
+
+    foreign: {
+        title: "Foreign Sounds",
+        rows: {
+            f: {
+                title: "F Sounds",
+                characters: [
+                    ["ファ","fa"],["フィ","fi"],["フェ","fe"],["フォ","fo"]
+                ]
+            },
+            t: {
+                title: "T Sounds",
+                characters: [
+                    ["ティ","ti"],["トゥ","tu"],["テュ","tyu"]
+                ]
+            },
+            d: {
+                title: "D Sounds",
+                characters: [
+                    ["ディ","di"],["ドゥ","du"],["デュ","dyu"]
+                ]
+            },
+            w: {
+                title: "W Sounds",
+                characters: [
+                    ["ウィ","wi"],["ウェ","we"],["ウォ","wo"]
+                ]
+            },
+            v: {
+                title: "V Sounds",
+                characters: [
+                    ["ヴァ","va"],["ヴィ","vi"],["ヴ","vu"],["ヴェ","ve"],["ヴォ","vo"]
+                ]
+            },
+            other: {
+                title: "Other Combinations",
+                characters: [
+                    ["シェ","she"],["ジェ","je"],["チェ","che"],["ツァ","tsa"],["ツィ","tsi"],["ツェ","tse"],["ツォ","tso"]
+                ]
+            }
+        }
+    }
+};
+
+
+/* =====================================
+   SETTINGS STORAGE
+===================================== */
+
+const SETTINGS_KEY = "biteSizeJapanKatakanaAdvancedSettings";
+
+let advancedSelections = {};
+
+function loadAdvancedSettings() {
+
+    const saved = localStorage.getItem(SETTINGS_KEY);
+
+    if (saved) {
+        try {
+            advancedSelections = JSON.parse(saved);
+        } catch {
+            advancedSelections = {};
+        }
+    }
+
+}
+
+function saveAdvancedSettings() {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(advancedSelections));
+}
+
+
+/* =====================================
+   BUILD ADVANCED SETTINGS
+===================================== */
+
+function buildAdvancedSettings() {
+
+    const container = document.getElementById("advanced-rows");
+    container.innerHTML = "";
+
+    Object.entries(katakanaGroups).forEach(([groupKey, group]) => {
+
+        const section = document.createElement("div");
+        section.className = "advanced-category";
+        section.dataset.group = groupKey;
+
+        const heading = document.createElement("h4");
+        heading.textContent = group.title;
+        section.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "row-grid";
+
+        Object.entries(group.rows).forEach(([rowKey, row]) => {
+
+            const id = `${groupKey}-${rowKey}`;
+
+            if (!(id in advancedSelections)) {
+                advancedSelections[id] = groupKey === "basic";
+            }
+
+            const label = document.createElement("label");
+            label.className = "row-option";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = advancedSelections[id];
+
+            checkbox.addEventListener("change", () => {
+                advancedSelections[id] = checkbox.checked;
+                saveAdvancedSettings();
+            });
+
+            const text = document.createElement("span");
+            text.textContent = `${row.title} (${row.characters.length})`;
+
+            label.appendChild(checkbox);
+            label.appendChild(text);
+            grid.appendChild(label);
+
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+
+    });
+
+    updateAdvancedAvailability();
+    saveAdvancedSettings();
+
+}
+
+
+/* =====================================
+   ENABLE / DISABLE ADVANCED CATEGORIES
+===================================== */
+
+function updateAdvancedAvailability() {
+
+    const categorySettings = {
+        basic: true,
+        voiced: document.getElementById("include-voiced").checked,
+        blended: document.getElementById("include-blended").checked,
+        foreign: document.getElementById("include-foreign").checked
+    };
+
+    document.querySelectorAll(".advanced-category").forEach(section => {
+
+        const groupKey = section.dataset.group;
+        const enabled = categorySettings[groupKey];
+
+        section.classList.toggle("disabled", !enabled);
+
+        section.querySelectorAll("input").forEach(checkbox => {
+            checkbox.disabled = !enabled;
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   ADVANCED SETTINGS CONTROLS
+===================================== */
+
+function toggleAdvanced() {
+
+    const panel = document.getElementById("advanced-panel");
+    const arrow = document.getElementById("advanced-arrow");
+
+    panel.classList.toggle("open");
+
+    arrow.textContent = panel.classList.contains("open") ? "−" : "＋";
+
+}
+
+function selectAllRows() {
+
+    Object.entries(katakanaGroups).forEach(([groupKey, group]) => {
+
+        Object.keys(group.rows).forEach(rowKey => {
+            advancedSelections[`${groupKey}-${rowKey}`] = true;
+        });
+
+    });
+
+    saveAdvancedSettings();
+    buildAdvancedSettings();
+
+}
+
+function deselectAllRows() {
+
+    Object.keys(advancedSelections).forEach(key => {
+        advancedSelections[key] = false;
+    });
+
+    saveAdvancedSettings();
+    buildAdvancedSettings();
+
+}
+
+
+/* =====================================
+   QUIZ VARIABLES
+===================================== */
+
+let questions = [];
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let quizMode = "katakana";
+let quizAnswerPool = [];
+
+
+function shuffleArray(array) {
+
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+
+    }
+
+    return shuffled;
+
+}
+
+function getSelectedMode() {
+
+    return document.querySelector(
+        'input[name="quiz-mode"]:checked'
+    ).value;
+
+}
+
+
+/* =====================================
+   GET SELECTED CHARACTERS
+===================================== */
+
+function getAvailableKatakana() {
+
+    const advancedOpen = document.getElementById("advanced-panel").classList.contains("open");
+
+    const categorySettings = {
+        basic: true,
+        voiced: document.getElementById("include-voiced").checked,
+        blended: document.getElementById("include-blended").checked,
+        foreign: document.getElementById("include-foreign").checked
+    };
+
+    let selected = [];
+
+    Object.entries(katakanaGroups).forEach(([groupKey, group]) => {
+
+        // Skip categories that aren't enabled.
+        if (!categorySettings[groupKey]) {
+            return;
+        }
+
+        Object.entries(group.rows).forEach(([rowKey, row]) => {
+
+            const id = `${groupKey}-${rowKey}`;
+
+            // Use individual selections only when Advanced Settings is open.
+            const rowSelected = !advancedOpen || advancedSelections[id];
+
+            if (rowSelected) {
+
+                row.characters.forEach(([character, answer]) => {
+                    selected.push({ character, answer });
+                });
+
+            }
+
+        });
+
+    });
+
+    return selected;
+
+}
+
+
+/* =====================================
+   START QUIZ
+===================================== */
+
+function startQuiz() {
+
+    quizMode = getSelectedMode();
+
+    let available = getAvailableKatakana();
+
+    if (quizMode === "romaji") {
+
+        const unique = new Map();
+
+        shuffleArray(available).forEach(item => {
+            if (!unique.has(item.answer)) {
+                unique.set(item.answer, item);
+            }
+        });
+
+        available = [...unique.values()];
+
+    }
+
+    if (available.length < 10) {
+
+        alert("Please select at least 10 different sounds to create a quiz. Try enabling more categories or selecting more rows in Advanced Settings.");
+
+        return;
+
+    }
+
+    quizAnswerPool = available;
+
+    questions = shuffleArray(available).slice(0, 10);
+
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("start-screen").style.display = "none";
+    document.getElementById("results-screen").style.display = "none";
+    document.getElementById("quiz-screen").style.display = "block";
+
+    showQuestion();
+
+}
+
+
+/* =====================================
+   SHOW QUESTION
+===================================== */
+
+function showQuestion() {
+
+    answered = false;
+
+    const question = questions[currentQuestion];
+
+    document.getElementById("question-counter").textContent =
+        `Question ${currentQuestion + 1} of 10`;
+
+    document.getElementById("score-counter").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("progress-fill").style.width =
+        `${(currentQuestion / 10) * 100}%`;
+
+    const display = document.getElementById("question-character");
+
+    if (quizMode === "katakana") {
+
+        display.textContent = question.character;
+
+        document.getElementById("question-label").textContent =
+            "What sound does this character make?";
+
+        document.getElementById("question-instruction").textContent =
+            "Choose the correct romaji answer.";
+
+    } else {
+
+        display.textContent = question.answer;
+
+        document.getElementById("question-label").textContent =
+            "Which katakana character makes this sound?";
+
+        document.getElementById("question-instruction").textContent =
+            "Choose the matching katakana character.";
+
+    }
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("next-button").style.display = "none";
+
+    const answers = getAnswerOptions(question);
+
+    const grid = document.getElementById("answer-grid");
+    grid.innerHTML = "";
+
+    shuffleArray(answers).forEach(answer => {
+
+        const button = document.createElement("button");
+        button.className = "answer-button";
+        button.textContent = answer;
+        button.onclick = () => selectAnswer(button, answer);
+
+        grid.appendChild(button);
+
+    });
+
+}
+
+
+/* =====================================
+   ANSWER OPTIONS
+===================================== */
+
+function getAnswerOptions(question) {
+
+    const correctAnswer = quizMode === "katakana"
+        ? question.answer
+        : question.character;
+
+    const possibleAnswers = quizMode === "katakana"
+        ? [...new Set(quizAnswerPool.map(item => item.answer))]
+        : [...new Set(quizAnswerPool.map(item => item.character))];
+
+    const wrongAnswers = shuffleArray(
+        possibleAnswers.filter(answer => answer !== correctAnswer)
+    ).slice(0, 3);
+
+    return [correctAnswer, ...wrongAnswers];
+
+}
+
+
+/* =====================================
+   SELECT ANSWER
+===================================== */
+
+function selectAnswer(button, selectedAnswer) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const question = questions[currentQuestion];
+
+    const correctAnswer = quizMode === "katakana"
+        ? question.answer
+        : question.character;
+
+    document.querySelectorAll(".answer-button").forEach(answerButton => {
+
+        answerButton.disabled = true;
+
+        if (answerButton.textContent === correctAnswer) {
+            answerButton.classList.add("correct");
+        }
+
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (selectedAnswer === correctAnswer) {
+
+        score++;
+
+        feedback.textContent = "Correct! Great job!";
+        feedback.className = "feedback correct-feedback";
+
+    } else {
+
+        button.classList.add("incorrect");
+
+        feedback.textContent = quizMode === "katakana"
+            ? `Not quite! ${question.character} makes the "${question.answer}" sound.`
+            : `Not quite! The "${question.answer}" sound is ${question.character}.`;
+
+        feedback.className = "feedback incorrect-feedback";
+
+    }
+
+    feedback.style.display = "block";
+
+    document.getElementById("score-counter").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("next-button").style.display = "block";
+
+    document.getElementById("next-button").textContent =
+        currentQuestion === 9 ? "See Results" : "Next Question";
+
+}
+
+
+/* =====================================
+   NEXT QUESTION
+===================================== */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        showResults();
+    }
+
+}
+
+
+/* =====================================
+   RESULTS
+===================================== */
+
+function showResults() {
+
+    document.getElementById("quiz-screen").style.display = "none";
+    document.getElementById("results-screen").style.display = "block";
+
+    document.getElementById("final-score").textContent = `${score}/10`;
+
+    let message = "";
+
+    if (score === 10) {
+        message = "Perfect score! You know your katakana really well!";
+    } else if (score >= 8) {
+        message = "Great work! You're getting really comfortable with katakana!";
+    } else if (score >= 6) {
+        message = "Nice effort! A little more practice will help!";
+    } else {
+        message = "Keep practicing! Your katakana skills will improve with time!";
+    }
+
+    document.getElementById("results-message").textContent = message;
+
+    document.getElementById("results-details").textContent =
+        `You answered ${score} out of 10 questions correctly.`;
+
+}
+
+
+/* =====================================
+   RETURN TO SETTINGS
+===================================== */
+
+function returnToSettings() {
+
+    document.getElementById("results-screen").style.display = "none";
+    document.getElementById("start-screen").style.display = "block";
+
+}
+
+
+/* =====================================
+   CATEGORY CHECKBOX LISTENERS
+===================================== */
+
+document.getElementById("include-voiced").addEventListener("change", updateAdvancedAvailability);
+
+document.getElementById("include-blended").addEventListener("change", updateAdvancedAvailability);
+
+document.getElementById("include-foreign").addEventListener("change", updateAdvancedAvailability);
+
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+loadAdvancedSettings();
+buildAdvancedSettings();
+
+</script>
+
+</body>
+</html>

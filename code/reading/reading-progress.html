@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reading Progress | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./../../uploads/images/logo.png?v=2">
+
+    <link rel="stylesheet" href="../header-footer/header-footer.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f7fb;
+            color: #333;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px 25px 70px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .page-heading > p {
+            color: #888;
+            margin: 0;
+        }
+
+        /* HOW TO USE BACKUP */
+
+        .backup-instructions {
+            max-width: 680px;
+            margin: 22px auto 0;
+            padding: 17px 22px;
+            background: white;
+            border: 1px solid #f1dce4;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .backup-instructions h3 {
+            margin: 0 0 10px;
+            color: #c75f86;
+            font-size: 16px;
+        }
+
+        .backup-instructions ol {
+            margin: 0;
+            padding-left: 22px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* BACKUP BUTTONS */
+
+        .backup-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .backup-button {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 17px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .export-button {
+            background: #e88eae;
+            color: white;
+        }
+
+        .export-button:hover {
+            background: #d9789b;
+        }
+
+        .import-button {
+            background: #fce8ef;
+            color: #c75f86;
+        }
+
+        .import-button:hover {
+            background: #f7d5e1;
+        }
+
+        .clear-button {
+            background: #f1eeee;
+            color: #a15f70;
+        }
+
+        .clear-button:hover {
+            background: #eadede;
+        }
+
+        #import-file {
+            display: none;
+        }
+
+        /* INFO POPUP */
+
+        .backup-info-wrapper {
+            position: relative;
+        }
+
+        .backup-info-button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #e88eae;
+            background: white;
+            color: #c75f86;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .backup-info-button:hover {
+            background: #fce8ef;
+        }
+
+        .backup-info-popup {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 330px;
+            max-width: calc(100vw - 40px);
+            background: white;
+            border: 1px solid #f1dce4;
+            border-radius: 13px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            z-index: 100;
+        }
+
+        .backup-info-popup.active {
+            display: block;
+        }
+
+        .backup-info-popup h3 {
+            color: #c75f86;
+            font-size: 17px;
+            margin: 0 25px 10px 0;
+        }
+
+        .backup-info-popup p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .backup-info-popup ul {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+            padding-left: 20px;
+            margin: 8px 0 12px;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: none;
+            background: none;
+            color: #aaa;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .popup-close:hover {
+            color: #c75f86;
+        }
+
+        /* CONFIRMATION POPUP */
+
+        .confirmation-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 500;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirmation-overlay.active {
+            display: flex;
+        }
+
+        .confirmation-box {
+            background: white;
+            width: 100%;
+            max-width: 390px;
+            padding: 28px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .confirmation-box h3 {
+            color: #c75f86;
+            font-size: 21px;
+            margin: 0 0 10px;
+        }
+
+        .confirmation-box p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .confirm-cancel {
+            background: #fce8ef;
+            color: #c75f86;
+        }
+
+        .confirm-clear {
+            background: #c75f86;
+            color: white;
+        }
+
+        .confirm-clear:hover {
+            background: #ad4d72;
+        }
+
+        /* BACKUP STATUS */
+
+        .backup-status {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 20px;
+            color: #777;
+        }
+
+        .backup-status.success {
+            color: #438765;
+        }
+
+        .backup-status.error {
+            color: #c75f86;
+        }
+
+        /* STATISTICS */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #e88eae;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #888;
+            font-weight: 700;
+        }
+
+        /* SECTIONS */
+
+        .reading-section {
+            margin-bottom: 45px;
+        }
+
+        .reading-section h2 {
+            font-size: 23px;
+            margin-bottom: 18px;
+            font-weight: 800;
+        }
+
+        /* BOOK CARDS */
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .book-cover {
+            width: 105px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            flex-shrink: 0;
+        }
+
+        .book-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .book-info h3 {
+            margin: 0 0 4px;
+            font-size: 18px;
+        }
+
+        .book-subtitle {
+            color: #999;
+            font-size: 13px;
+            margin: 0 0 12px;
+        }
+
+        .book-progress-text {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 7px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            background: #f2eaf0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e88eae;
+            border-radius: 20px;
+        }
+
+        .book-button {
+            display: inline-block;
+            background: #f3a6c8;
+            color: white;
+            text-decoration: none;
+            padding: 9px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .book-button:hover {
+            background: #e58bb5;
+        }
+
+        .completed-badge {
+            display: inline-block;
+            color: #4c9472;
+            background: #e4f5eb;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            border-radius: 14px;
+            padding: 35px 20px;
+            text-align: center;
+            color: #888;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            main {
+                padding: 30px 15px 50px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .stats-container {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 18px 8px;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            .book-list {
+                grid-template-columns: 1fr;
+            }
+
+            .book-card {
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .book-cover {
+                width: 90px;
+                height: 125px;
+            }
+
+            .backup-buttons {
+                gap: 8px;
+            }
+
+            .backup-button {
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+
+            .backup-info-popup {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                right: auto;
+                transform: translate(-50%, -50%);
+                width: calc(100vw - 40px);
+                max-width: 360px;
+            }
+
+            .backup-instructions {
+                padding: 15px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .book-cover {
+                width: 75px;
+                height: 110px;
+            }
+
+            .book-card {
+                gap: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SHARED HEADER -->
+
+    <div id="site-header"></div>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="page-heading">
+
+            <h1>✅ Reading Progress</h1>
+
+            <p>Keep track of your Japanese reading journey!</p>
+
+            <!-- BACKUP INSTRUCTIONS -->
+
+            <div class="backup-instructions">
+
+                <h3>📦 How to Transfer Your Reading Progress</h3>
+
+                <ol>
+                    <li>On your current device, click <strong>Export My Progress</strong>.</li>
+                    <li>Save the downloaded JSON file somewhere you can find it.</li>
+                    <li>Move that file to your other device.</li>
+                    <li>Open this page on your other device and click <strong>Import My Progress</strong> to select the file.</li>
+                </ol>
+
+            </div>
+
+            <!-- BACKUP BUTTONS -->
+
+            <div class="backup-buttons">
+
+                <button class="backup-button export-button" onclick="exportProgress()">
+                    ↓ Export My Progress
+                </button>
+
+                <button class="backup-button import-button" onclick="document.getElementById('import-file').click()">
+                    ↑ Import My Progress
+                </button>
+
+                <button class="backup-button clear-button" onclick="openClearConfirmation()">
+                    🗑 Clear Progress
+                </button>
+
+                <input
+                    type="file"
+                    id="import-file"
+                    accept=".json,application/json"
+                    onchange="importProgress(event)"
+                >
+
+                <!-- INFO BUTTON -->
+
+                <div class="backup-info-wrapper">
+
+                    <button
+                        class="backup-info-button"
+                        id="backup-info-button"
+                        aria-label="Information about the progress backup file"
+                        aria-expanded="false"
+                        aria-controls="backup-info-popup"
+                        onclick="toggleBackupInfo(event)"
+                    >
+                        i
+                    </button>
+
+                    <div class="backup-info-popup" id="backup-info-popup">
+
+                        <button
+                            class="popup-close"
+                            aria-label="Close information popup"
+                            onclick="closeBackupInfo()"
+                        >
+                            ×
+                        </button>
+
+                        <h3>What's in my progress file?</h3>
+
+                        <p>
+                            Your Bite Size Japan progress file only contains information
+                            about your reading activity.
+                        </p>
+
+                        <strong style="font-size: 13px;">It includes:</strong>
+
+                        <ul>
+                            <li>Books you've started reading</li>
+                            <li>Books you've completed</li>
+                            <li>Your last saved page in each book</li>
+                            <li>The total number of pages in each book</li>
+                            <li>The dates you last read or completed a book</li>
+                        </ul>
+
+                        <strong style="font-size: 13px;">It does not include:</strong>
+
+                        <ul>
+                            <li>Your name or email address</li>
+                            <li>Your passwords</li>
+                            <li>Your browsing history</li>
+                        </ul>
+
+                        <p>
+                            This file is created directly in your browser.
+                            The export/import feature does not send your file
+                            to Bite Size Japan or upload it to a server.
+                        </p>
+
+                        <p>
+                            You can use this file to transfer your reading
+                            progress between devices whenever you like.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="backup-status" id="backup-status" aria-live="polite"></div>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-number" id="started-count">0</div>
+                <div class="stat-label">Books Started</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number" id="completed-count">0</div>
+                <div class="stat-label">Books Completed</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number" id="pages-count">0</div>
+                <div class="stat-label">Pages Read</div>
+            </div>
+
+        </div>
+
+        <!-- CURRENTLY READING -->
+
+        <section class="reading-section">
+
+            <h2>📖 Currently Reading</h2>
+
+            <div class="book-list" id="currently-reading"></div>
+
+        </section>
+
+        <!-- COMPLETED BOOKS -->
+
+        <section class="reading-section">
+
+            <h2>⭐ Completed Books</h2>
+
+            <div class="book-list" id="completed-books"></div>
+
+        </section>
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state" id="empty-library" style="display: none;">
+
+            <div class="empty-icon">📚</div>
+
+            <h3>Your reading journey starts here!</h3>
+
+            <p>Explore our library and start reading your first Japanese story.</p>
+
+            <a href="../navigation/library.html" class="book-button">Explore the Library</a>
+
+        </div>
+
+    </main>
+
+    <!-- CLEAR PROGRESS CONFIRMATION -->
+
+    <div
+        class="confirmation-overlay"
+        id="clear-confirmation"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="clear-confirmation-title"
+    >
+
+        <div class="confirmation-box">
+
+            <h3 id="clear-confirmation-title">Clear Reading Progress?</h3>
+
+            <p>
+                Are you sure you want to clear all your saved reading progress?
+                This action cannot be undone. Consider exporting a backup first.
+            </p>
+
+            <div class="confirmation-buttons">
+
+                <button
+                    class="backup-button confirm-cancel"
+                    onclick="closeClearConfirmation()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="backup-button confirm-clear"
+                    onclick="clearReadingProgress()"
+                >
+                    Yes, Clear Progress
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SHARED FOOTER -->
+
+    <div id="site-footer"></div>
+
+    <!-- READING TRACKER -->
+
+    <script src="js/reading-tracker.js"></script>
+
+    <script>
+
+        // AVAILABLE BOOKS
+
+        const availableBooks = [
+
+            {
+                id: "book-1-1",
+                title: "Rainbow",
+                subtitle: "Level 1 - Book 1",
+                cover: "../../uploads/images/book-covers/level-1/Book 0.1 Kindle.PNG",
+                totalPages: 25,
+                reader: "reader-book-1.1.html"
+            },
+
+            {
+                id: "book-0-1",
+                title: "First Meeting",
+                subtitle: "Level 0 - Book 1",
+                cover: "images/book-covers/Level 0 - Book 1 Cover.png",
+                totalPages: 28,
+                reader: "reader-book-0.1.html"
+            },
+
+            {
+                id: "book-0-2",
+                title: "Greetings",
+                subtitle: "Level 0 - Book 2",
+                cover: "images/book-covers/Level 0 - Book 2 Cover.png",
+                totalPages: 22,
+                reader: "reader-book-0.2.html"
+            }
+
+        ];
+
+
+        // BACKUP SETTINGS
+
+        const storageKey = "biteSizeJapanReading";
+
+
+        function showBackupStatus(message, type) {
+
+            const status = document.getElementById("backup-status");
+
+            status.textContent = message;
+            status.className = "backup-status " + (type || "");
+
+        }
+
+
+        // EXPORT PROGRESS
+
+        function exportProgress() {
+
+            try {
+
+                const savedBooks = ReadingTracker.getAll();
+
+                const backup = {
+                    app: "Bite Size Japan",
+                    formatVersion: 1,
+                    exportedAt: new Date().toISOString(),
+                    progress: savedBooks
+                };
+
+                const file = new Blob(
+                    [JSON.stringify(backup, null, 2)],
+                    { type: "application/json" }
+                );
+
+                const url = URL.createObjectURL(file);
+
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "BiteSizeJapan-Progress.json";
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                setTimeout(function() {
+                    URL.revokeObjectURL(url);
+                }, 1000);
+
+                showBackupStatus(
+                    "Your progress backup has been downloaded!",
+                    "success"
+                );
+
+            } catch (error) {
+
+                showBackupStatus(
+                    "Something went wrong while exporting your progress.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // IMPORT PROGRESS
+
+        function importProgress(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function() {
+
+                try {
+
+                    const backup = JSON.parse(reader.result);
+
+                    if (
+                        backup.app !== "Bite Size Japan" ||
+                        backup.formatVersion !== 1 ||
+                        !backup.progress ||
+                        typeof backup.progress !== "object" ||
+                        Array.isArray(backup.progress)
+                    ) {
+                        throw new Error("Invalid backup file");
+                    }
+
+                    const currentBooks = ReadingTracker.getAll();
+                    const importedBooks = backup.progress;
+
+                    // Only accept books known to this website.
+
+                    availableBooks.forEach(function(book) {
+
+                        const imported = importedBooks[book.id];
+
+                        if (!imported || typeof imported !== "object") {
+                            return;
+                        }
+
+                        const current = currentBooks[book.id] || {};
+
+                        const importedPage = Math.min(
+                            book.totalPages,
+                            Math.max(1, Number(imported.currentPage) || 1)
+                        );
+
+                        const currentPage = Math.min(
+                            book.totalPages,
+                            Math.max(1, Number(current.currentPage) || 1)
+                        );
+
+                        const completed =
+                            current.completed === true ||
+                            imported.completed === true ||
+                            importedPage >= book.totalPages ||
+                            currentPage >= book.totalPages;
+
+                        const completedDate =
+                            current.completedDate ||
+                            imported.completedDate ||
+                            (completed ? new Date().toISOString() : null);
+
+                        currentBooks[book.id] = {
+
+                            started:
+                                current.started === true ||
+                                imported.started === true,
+
+                            completed: completed,
+
+                            currentPage: completed
+                                ? book.totalPages
+                                : Math.max(currentPage, importedPage),
+
+                            totalPages: book.totalPages,
+
+                            lastRead:
+                                [current.lastRead, imported.lastRead]
+                                    .filter(Boolean)
+                                    .sort()
+                                    .pop() || null,
+
+                            completedDate: completedDate
+
+                        };
+
+                    });
+
+                    // SAVE MERGED PROGRESS
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(currentBooks)
+                    );
+
+                    // REFRESH THE DISPLAY
+
+                    displayReadingProgress();
+
+                    showBackupStatus(
+                        "Your reading progress has been successfully imported!",
+                        "success"
+                    );
+
+                } catch (error) {
+
+                    console.error("Progress import error:", error);
+
+                    showBackupStatus(
+                        "This file doesn't appear to be a valid Bite Size Japan progress backup.",
+                        "error"
+                    );
+
+                }
+
+                // Allow importing the same file again later.
+
+                event.target.value = "";
+
+            };
+
+            reader.onerror = function() {
+
+                showBackupStatus(
+                    "Unable to read that file. Please try again.",
+                    "error"
+                );
+
+                event.target.value = "";
+
+            };
+
+            reader.readAsText(file);
+
+        }
+
+
+        // INFO POPUP FUNCTIONS
+
+        function toggleBackupInfo(event) {
+
+            event.stopPropagation();
+
+            const popup = document.getElementById("backup-info-popup");
+            const button = document.getElementById("backup-info-button");
+
+            const isOpen = popup.classList.toggle("active");
+
+            button.setAttribute("aria-expanded", isOpen);
+
+        }
+
+
+        function closeBackupInfo() {
+
+            const popup = document.getElementById("backup-info-popup");
+            const button = document.getElementById("backup-info-button");
+
+            popup.classList.remove("active");
+            button.setAttribute("aria-expanded", "false");
+
+        }
+
+
+        // CLOSE INFO POPUP WHEN CLICKING OUTSIDE
+
+        document.addEventListener("click", function(event) {
+
+            const wrapper = document.querySelector(".backup-info-wrapper");
+
+            if (!wrapper.contains(event.target)) {
+                closeBackupInfo();
+            }
+
+        });
+
+
+        // CLOSE POPUPS WITH ESCAPE
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeBackupInfo();
+                closeClearConfirmation();
+
+            }
+
+        });
+
+
+        // CLEAR PROGRESS CONFIRMATION
+
+        function openClearConfirmation() {
+
+            document.getElementById("clear-confirmation")
+                .classList.add("active");
+
+        }
+
+
+        function closeClearConfirmation() {
+
+            document.getElementById("clear-confirmation")
+                .classList.remove("active");
+
+        }
+
+
+        // CLEAR ALL READING PROGRESS
+
+        function clearReadingProgress() {
+
+            try {
+
+                localStorage.removeItem(storageKey);
+
+                closeClearConfirmation();
+
+                displayReadingProgress();
+
+                showBackupStatus(
+                    "Your reading progress has been cleared.",
+                    "success"
+                );
+
+            } catch (error) {
+
+                closeClearConfirmation();
+
+                showBackupStatus(
+                    "Something went wrong while clearing your progress.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // CLOSE CONFIRMATION WHEN CLICKING OUTSIDE
+
+        document.getElementById("clear-confirmation")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeClearConfirmation();
+                }
+
+            });
+
+
+        // BOOK CARD CREATION
+
+        function createBookCard(book, progress, completed) {
+
+            const currentPage = completed
+                ? book.totalPages
+                : Math.min(
+                    Math.max(Number(progress.currentPage) || 1, 1),
+                    book.totalPages
+                );
+
+            const percentage = Math.min(
+                100,
+                Math.round((currentPage / book.totalPages) * 100)
+            );
+
+            const card = document.createElement("div");
+            card.className = "book-card";
+
+            card.innerHTML = `
+
+                <img
+                    src="${book.cover}"
+                    alt="${book.title} cover"
+                    class="book-cover"
+                >
+
+                <div class="book-info">
+
+                    <h3>${book.title}</h3>
+
+                    <p class="book-subtitle">${book.subtitle}</p>
+
+                    ${completed
+                        ? '<div class="completed-badge">✓ Completed</div>'
+                        : ''
+                    }
+
+                    <div class="book-progress-text">
+                        ${currentPage} of ${book.totalPages} pages
+                        (${percentage}%)
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            style="width: ${percentage}%">
+                        </div>
+                    </div>
+
+                    <a href="${book.reader}" class="book-button">
+                        ${completed ? "Read Again" : "Continue Reading"}
+                    </a>
+
+                </div>
+
+            `;
+
+            return card;
+
+        }
+
+
+        // DISPLAY READING PROGRESS
+
+        function displayReadingProgress() {
+
+            const currentlyReading = document.getElementById("currently-reading");
+            const completedBooks = document.getElementById("completed-books");
+
+            currentlyReading.innerHTML = "";
+            completedBooks.innerHTML = "";
+
+            const savedBooks = ReadingTracker.getAll();
+
+            let startedCount = 0;
+            let completedCount = 0;
+            let pagesRead = 0;
+
+            const activeBooks = [];
+            const finishedBooks = [];
+
+            availableBooks.forEach(function(book) {
+
+                const progress = savedBooks[book.id];
+
+                if (!progress || progress.started !== true) {
+                    return;
+                }
+
+                startedCount++;
+
+                const completed = progress.completed === true;
+
+                if (completed) {
+
+                    completedCount++;
+                    pagesRead += book.totalPages;
+
+                    finishedBooks.push({
+                        book: book,
+                        progress: progress
+                    });
+
+                } else {
+
+                    const currentPage = Math.min(
+                        Math.max(Number(progress.currentPage) || 1, 1),
+                        book.totalPages
+                    );
+
+                    pagesRead += currentPage;
+
+                    activeBooks.push({
+                        book: book,
+                        progress: progress
+                    });
+
+                }
+
+            });
+
+
+            // UPDATE STATISTICS
+
+            document.getElementById("started-count").textContent =
+                startedCount;
+
+            document.getElementById("completed-count").textContent =
+                completedCount;
+
+            document.getElementById("pages-count").textContent =
+                pagesRead;
+
+
+            // DISPLAY CURRENTLY READING BOOKS
+
+            activeBooks.forEach(function(item) {
+
+                currentlyReading.appendChild(
+                    createBookCard(item.book, item.progress, false)
+                );
+
+            });
+
+
+            // DISPLAY COMPLETED BOOKS
+
+            finishedBooks.forEach(function(item) {
+
+                completedBooks.appendChild(
+                    createBookCard(item.book, item.progress, true)
+                );
+
+            });
+
+
+            // EMPTY MESSAGES
+
+            if (activeBooks.length === 0) {
+
+                currentlyReading.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-icon">📖</div>
+                        <h3>No books in progress yet</h3>
+                        <p>Start reading a book to see your progress here!</p>
+                        <a href="../navigation/library.html" class="book-button">
+                            Browse Books
+                        </a>
+                    </div>
+                `;
+
+            }
+
+
+            if (finishedBooks.length === 0) {
+
+                completedBooks.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-icon">⭐</div>
+                        <h3>No completed books yet</h3>
+                        <p>Your finished stories will appear here.</p>
+                    </div>
+                `;
+
+            }
+
+
+            document.getElementById("empty-library").style.display =
+                startedCount === 0 ? "block" : "none";
+
+        }
+
+
+        // LOAD SAVED PROGRESS
+
+        displayReadingProgress();
+
+    </script>
+
+
+    <!-- SHARED HEADER & FOOTER LOADER -->
+
+    <script>
+
+        // LOAD WEBSITE HEADER
+
+        fetch("../header-footer/header.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load ../header-footer/header.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+            data = data.replaceAll('href="about.html"', 'href="../../code/navigation/about.html"');
+            data = data.replaceAll('href="study.html"', 'href="../../code/navigation/study.html"');
+            data = data.replaceAll('href="printables.html"', 'href="../../code/navigation/printables.html"');
+            data = data.replaceAll('href="videos.html"', 'href="../../code/navigation/videos.html"');
+            data = data.replaceAll('href="library.html"', 'href="../../code/navigation/library.html"');
+            data = data.replaceAll('href="../../index.html"', 'href="../../index.html"');
+
+                document.getElementById("site-header").innerHTML = data;
+
+                // Highlight the current page.
+
+                const currentPage = window.location.pathname.split("/").pop();
+
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    if (link.getAttribute("href") === currentPage) {
+                        link.classList.add("active");
+                    }
+
+                });
+
+            })
+            .catch(error => console.error("Header loading error:", error));
+
+
+        // LOAD WEBSITE FOOTER
+
+        fetch("../header-footer/footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load ../header-footer/footer.html");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("site-footer").innerHTML = data;
+            })
+            .catch(error => console.error("Footer loading error:", error));
+
+    </script>
+
+</body>
+
+</html>
