@@ -7,9 +7,9 @@
 
     <title>Rainbow | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./../../../uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/BiteSizeJapan/uploads/images/logo.png?v=2">
 
-    <link rel="stylesheet" href="../../header-footer/header-footer.css">
+    <link rel="stylesheet" href="/BiteSizeJapan/code/header-footer/header-footer.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -361,7 +361,7 @@
 
         <div id="reader-controls">
 
-            <a href="../reading-progress.html" class="reading-progress-link">
+            <a href="/BiteSizeJapan/code/reading/reading-progress.html" class="reading-progress-link">
                 Reading Progress
             </a>
 
@@ -435,7 +435,7 @@
 
     <!-- READING TRACKER -->
 
-    <script src="../js/reading-tracker.js"></script>
+    <script src="/BiteSizeJapan/code/reading/js/reading-tracker.js"></script>
 
 
     <script>
@@ -444,7 +444,7 @@
         // BOOK SETTINGS
         // ========================================
 
-        const pdfUrl = "books/level-1/Level%201%20-%20Book%201%20Book.pdf";
+        const pdfUrl = "/BiteSizeJapan/uploads/books/level-1/Level%201%20-%20Book%201%20Book.pdf";
 
         const bookId = "book-1-1";
 
@@ -1192,50 +1192,44 @@
 
     <script>
 
-        fetch("../../header-footer/header.html")
+        fetch("/BiteSizeJapan/code/header-footer/header.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../../header-footer/header.html");
+                    throw new Error("Could not load the shared header.");
                 }
                 return response.text();
             })
             .then(data => {
-            data = data.replaceAll('href="about.html"', 'href="../../../code/navigation/about.html"');
-            data = data.replaceAll('href="study.html"', 'href="../../../code/navigation/study.html"');
-            data = data.replaceAll('href="printables.html"', 'href="../../../code/navigation/printables.html"');
-            data = data.replaceAll('href="videos.html"', 'href="../../../code/navigation/videos.html"');
-            data = data.replaceAll('href="library.html"', 'href="../../../code/navigation/library.html"');
-            data = data.replaceAll('href="../../../index.html"', 'href="../../../index.html"');
+                // Shared navigation pages are stored in the project root.
+                data = data.replaceAll('href="index.html"', 'href="/BiteSizeJapan/"');
+                data = data.replaceAll('href="library.html"', 'href="/BiteSizeJapan/library.html"');
+                data = data.replaceAll('href="videos.html"', 'href="/BiteSizeJapan/videos.html"');
+                data = data.replaceAll('href="printables.html"', 'href="/BiteSizeJapan/printables.html"');
+                data = data.replaceAll('href="study.html"', 'href="/BiteSizeJapan/study.html"');
+                data = data.replaceAll('href="about.html"', 'href="/BiteSizeJapan/about.html"');
 
                 document.getElementById("site-header").innerHTML = data;
 
-                const currentPage = window.location.pathname.split("/").pop();
-
+                // Highlight the current navigation item using its full URL path.
                 document.querySelectorAll(".site-header nav a").forEach(link => {
-
-                    const linkPage = link.getAttribute("href");
-
-                    if (linkPage === currentPage) {
+                    const linkPath = new URL(link.href, window.location.origin).pathname;
+                    if (linkPath === window.location.pathname ||
+                        (linkPath === "/BiteSizeJapan/" && window.location.pathname.endsWith("/index.html"))) {
                         link.classList.add("active");
                     }
-
                 });
-
             })
             .catch(error => console.error("Header loading error:", error));
 
-
-        fetch("../../header-footer/footer.html")
+        fetch("/BiteSizeJapan/code/header-footer/footer.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../../header-footer/footer.html");
+                    throw new Error("Could not load the shared footer.");
                 }
                 return response.text();
             })
             .then(data => {
-
                 document.getElementById("site-footer").innerHTML = data;
-
             })
             .catch(error => console.error("Footer loading error:", error));
 
