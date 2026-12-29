@@ -1310,6 +1310,8 @@
             }
 
 
+            // Show the original welcome message when no books have been started.
+            // Keep the statistics and both empty-section messages visible, as in the old version.
             document.getElementById("empty-library").style.display =
                 startedCount === 0 ? "block" : "none";
 
