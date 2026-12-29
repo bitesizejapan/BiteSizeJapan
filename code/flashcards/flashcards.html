@@ -7,22 +7,15 @@
 
     <title>Flashcards | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="../../uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" href="../../uploads/images/logo.png?v=2">
 
-    <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Shared Header & Footer CSS -->
     <link rel="stylesheet" href="../header-footer/header-footer.css">
 
     <style>
-
-        /* ========================================
-           GENERAL PAGE STYLING
-        ======================================== */
-
         * {
             box-sizing: border-box;
         }
@@ -30,459 +23,337 @@
         body {
             margin: 0;
             font-family: 'Nunito', sans-serif;
-            background-color: #f8f7fb;
+            background: #f8f7fb;
             color: #444;
         }
 
-
-        /* ========================================
-           PAGE INTRODUCTION
-        ======================================== */
-
         .page-intro {
             text-align: center;
-            padding: 65px 20px 35px;
+            padding: 55px 20px 35px;
         }
 
         .page-intro h1 {
-            color: #c75f86;
-            font-size: 36px;
+            color: #e88eae;
+            font-size: 2.5rem;
             margin-bottom: 10px;
         }
 
         .page-intro p {
-            color: #888;
-            font-size: 16px;
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto;
+            color: #777;
             line-height: 1.7;
         }
 
-
-        /* ========================================
-           DECK SECTIONS
-        ======================================== */
-
         .deck-section {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 0 auto;
-            padding: 10px 25px 55px;
+            padding: 25px 25px 45px;
         }
 
-        .section-heading {
-            font-size: 23px;
+        .deck-section h2 {
             color: #555;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #888;
             margin-bottom: 25px;
         }
 
-        .kana-heading {
-            text-align: center;
-        }
-
-
-        /* ========================================
-           DECK GRID
-        ======================================== */
-
         .deck-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
         }
 
-
-        /* ========================================
-           DECK CARDS
-        ======================================== */
-
         .deck-card {
-            background-color: white;
-            border: 1px solid #f0e3e9;
-            border-radius: 16px;
+            background: white;
+            border-radius: 18px;
             padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .deck-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 22px rgba(180, 110, 140, 0.10);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.1);
         }
 
         .deck-icon {
-            width: 58px;
-            height: 58px;
-            background-color: #fceaf1;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 29px;
-            margin-bottom: 18px;
+            font-size: 2.4rem;
+            margin-bottom: 12px;
         }
 
         .deck-badge {
             display: inline-block;
             align-self: flex-start;
-            background-color: #fceaf1;
-            color: #c75f86;
-            font-size: 12px;
-            font-weight: 800;
+            background: #fce8f0;
+            color: #d7799d;
             padding: 5px 12px;
             border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
             margin-bottom: 12px;
         }
 
         .deck-card h3 {
-            font-size: 21px;
             color: #555;
-            margin: 0 0 8px;
+            font-size: 1.25rem;
+            margin: 0 0 10px;
         }
 
-        .deck-description {
+        .deck-card p {
             color: #888;
-            font-size: 14px;
+            font-size: 0.95rem;
             line-height: 1.6;
-            min-height: 45px;
-            margin-bottom: 20px;
+            margin: 0 0 15px;
         }
 
         .deck-topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-bottom: 22px;
-        }
-
-        .topic {
-            background-color: #f7f6fa;
-            color: #777;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 12px;
+            color: #aaa;
+            font-size: 0.82rem;
+            margin-bottom: 20px;
         }
 
         .study-button {
-            display: block;
-            width: 100%;
+            display: inline-block;
             text-align: center;
-            background-color: #e88eae;
-            color: white;
-            padding: 12px;
-            border-radius: 9px;
             text-decoration: none;
+            background: #e88eae;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 25px;
             font-weight: 800;
-            transition: background-color 0.2s ease;
             margin-top: auto;
+            transition: background 0.2s;
         }
 
         .study-button:hover {
-            background-color: #d87599;
+            background: #d7799d;
         }
-
-
-        /* ========================================
-           KANA REVIEW NOTE
-        ======================================== */
 
         .kana-note {
-            background-color: #fceaf1;
-            border: 1px solid #f2d5e1;
-            border-radius: 12px;
-            padding: 16px 20px;
+            background: #fff;
+            border-left: 4px solid #e88eae;
+            padding: 18px 22px;
+            border-radius: 10px;
             margin-bottom: 25px;
-            text-align: center;
-        }
-
-        .kana-note p {
-            color: #b76586;
-            font-size: 14px;
-            line-height: 1.6;
-            margin: 0;
+            color: #777;
+            line-height: 1.7;
         }
 
         .kana-note a {
-            color: #c75f86;
+            color: #d7799d;
             font-weight: 800;
             text-decoration: none;
         }
 
-        .kana-note a:hover {
-            text-decoration: underline;
+        /* Horizontal Level 1 Carousel */
+        .deck-carousel {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding: 10px 5px 20px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: #e8a5bd #f1eaf0;
         }
 
+        .deck-carousel .deck-card {
+            flex: 0 0 220px;
+            width: 220px;
+            max-width: 220px;
+            scroll-snap-align: start;
+        }
 
-        /* ========================================
-           STUDY TIP
-        ======================================== */
+        .deck-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .deck-carousel::-webkit-scrollbar-track {
+            background: #f1eaf0;
+            border-radius: 10px;
+        }
+
+        .deck-carousel::-webkit-scrollbar-thumb {
+            background: #e8a5bd;
+            border-radius: 10px;
+        }
 
         .study-tip {
-            max-width: 1050px;
-            margin: 0 auto 60px;
-            padding: 22px 25px;
-            background-color: #edf5fc;
-            border: 1px solid #dceaf6;
-            border-radius: 14px;
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 22px;
+            background: #fce8f0;
+            border-radius: 15px;
             text-align: center;
+            color: #a86682;
+            line-height: 1.7;
         }
-
-        .study-tip h3 {
-            color: #6489a8;
-            margin: 0 0 6px;
-            font-size: 18px;
-        }
-
-        .study-tip p {
-            color: #7892a8;
-            font-size: 14px;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-
-        /* ========================================
-           MOBILE LAYOUT
-        ======================================== */
 
         @media (max-width: 600px) {
-
-            .page-intro {
-                padding-top: 45px;
-            }
-
             .page-intro h1 {
-                font-size: 30px;
+                font-size: 2rem;
             }
 
             .deck-section {
-                padding-left: 18px;
-                padding-right: 18px;
+                padding: 20px 18px 35px;
             }
 
-            .study-tip {
-                margin-left: 18px;
-                margin-right: 18px;
+            .deck-grid {
+                grid-template-columns: 1fr;
             }
 
+            .deck-carousel .deck-card {
+                flex-basis: 190px;
+                width: 190px;
+                max-width: 190px;
+                padding: 18px;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- SHARED WEBSITE HEADER -->
     <div id="site-header"></div>
 
+    <main>
 
-    <!-- ========================================
-         PAGE INTRODUCTION
-    ======================================== -->
-
-    <section class="page-intro">
-
-        <h1>Flashcards</h1>
-
-        <p>
-            Practice Japanese vocabulary, greetings, and grammar
-            with interactive flashcards from your favorite books!
-        </p>
-
-    </section>
-
-
-    <!-- ========================================
-         HIRAGANA & KATAKANA FLASHCARDS
-    ======================================== -->
-
-    <section class="deck-section">
-
-        <h2 class="section-heading kana-heading">
-            Hiragana & Katakana
-        </h2>
-
-        <div class="kana-note">
-
+        <section class="page-intro">
+            <h1>Flashcards</h1>
             <p>
-                Need to review?
-                Check out our
-                <a href="flashcards-hiragana.html">Hiragana</a>
-                and
-                <a href="flashcards-katakana.html">Katakana</a>
-                flashcards!
+                Practice Japanese vocabulary, writing, and grammar with interactive flashcard decks.
+                Review what you've learned and build your Japanese skills one card at a time!
+            </p>
+        </section>
+
+        <!-- Japanese Writing -->
+        <section class="deck-section">
+
+            <h2>Japanese Writing</h2>
+
+            <p class="section-description">
+                Practice recognizing and remembering Japanese characters.
             </p>
 
-        </div>
-
-
-        <div class="deck-grid">
-
-
-            <!-- HIRAGANA -->
-
-            <div class="deck-card">
-
-                <div class="deck-icon">あ</div>
-
-                <span class="deck-badge">Japanese Writing</span>
-
-                <h3>Hiragana Flashcards</h3>
-
-                <p class="deck-description">
-                    Practice basic hiragana characters, voiced sounds,
-                    and blended sounds.
-                </p>
-
-                <div class="deck-topics">
-                    <span class="topic">ひらがな</span>
-                    <span class="topic">Basic Sounds</span>
-                    <span class="topic">Blended Sounds</span>
-                </div>
-
-                <a href="flashcards-hiragana.html" class="study-button">
-                    Study Hiragana
-                </a>
-
+            <div class="kana-note">
+                New to Japanese writing? Start with
+                <a href="flashcards-hiragana.html">Hiragana</a>
+                and
+                <a href="flashcards-katakana.html">Katakana</a>.
             </div>
 
+            <div class="deck-grid">
 
-            <!-- KATAKANA -->
+                <!-- Hiragana -->
+                <div class="deck-card">
 
-            <div class="deck-card">
+                    <div class="deck-icon">あ</div>
 
-                <div class="deck-icon">ア</div>
+                    <span class="deck-badge">Japanese Writing</span>
 
-                <span class="deck-badge">Japanese Writing</span>
+                    <h3>Hiragana</h3>
 
-                <h3>Katakana Flashcards</h3>
+                    <p>
+                        Learn the basic Japanese phonetic alphabet.
+                        Practice recognizing and remembering each character.
+                    </p>
 
-                <p class="deck-description">
-                    Practice basic katakana characters, voiced sounds,
-                    and blended sounds.
-                </p>
+                    <div class="deck-topics">
+                        Characters · Pronunciation · Reading
+                    </div>
 
-                <div class="deck-topics">
-                    <span class="topic">カタカナ</span>
-                    <span class="topic">Basic Sounds</span>
-                    <span class="topic">Blended Sounds</span>
-                </div>
-
-                <a href="flashcards-katakana.html" class="study-button">
-                    Study Katakana
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- ========================================
-         LEVEL 1 FLASHCARDS
-    ======================================== -->
-
-    <section class="deck-section">
-
-        <h2 class="section-heading">
-            Level 1 Flashcards
-        </h2>
-
-
-        <div class="deck-grid">
-
-
-            <!-- LEVEL 1 - BOOK 1 -->
-
-            <div class="deck-card">
-
-                <div class="deck-icon">🌈</div>
-
-                <span class="deck-badge">
-                    Level 1 · Book 1
-                </span>
-
-                <h3>Rainbow</h3>
-
-                <p class="deck-description">
-                    Practice the Japanese color vocabulary and
-                    grammar introduced in Rainbow, the first
-                    Level 1 reading book.
-                </p>
-
-                <div class="deck-topics">
-
-                    <span class="topic">Colors</span>
-
-                    <span class="topic">Vocabulary</span>
-
-                    <span class="topic">Kanji</span>
-
-                    <span class="topic">Grammar</span>
+                    <a href="flashcards-hiragana.html" class="study-button">
+                        Study Hiragana
+                    </a>
 
                 </div>
 
-                <a
-                    href="level-1/flashcards-book-1.1.html"
-                    class="study-button">
+                <!-- Katakana -->
+                <div class="deck-card">
 
-                    Study Flashcards
+                    <div class="deck-icon">ア</div>
 
-                </a>
+                    <span class="deck-badge">Japanese Writing</span>
+
+                    <h3>Katakana</h3>
+
+                    <p>
+                        Practice the characters commonly used for foreign
+                        words, names, and borrowed vocabulary.
+                    </p>
+
+                    <div class="deck-topics">
+                        Characters · Pronunciation · Reading
+                    </div>
+
+                    <a href="flashcards-katakana.html" class="study-button">
+                        Study Katakana
+                    </a>
+
+                </div>
 
             </div>
 
+        </section>
 
-        </div>
+        <!-- Level 1 Flashcards -->
+        <section class="deck-section">
 
-    </section>
+            <h2>Level 1 Flashcards</h2>
 
+            <p class="section-description">
+                Practice vocabulary and concepts introduced in the Level 1 books.
+            </p>
 
+            <div class="deck-carousel">
 
-    <!-- ========================================
-         STUDY TIP
-    ======================================== -->
+                <!-- Level 1 Book 1: Rainbow -->
+                <div class="deck-card">
 
-    <section class="study-tip">
+                    <div class="deck-icon">🌈</div>
 
-        <h3>Study Tip</h3>
+                    <span class="deck-badge">Level 1 · Book 1</span>
 
-        <p>
-            Try switching between English, Japanese, and Romaji
-            to practice recognizing words in different ways!
-        </p>
+                    <h3>Rainbow</h3>
 
-    </section>
+                    <p>
+                        Practice Japanese color vocabulary and learn how
+                        colors are used in simple sentences.
+                    </p>
 
+                    <div class="deck-topics">
+                        Colors · Vocabulary · Grammar
+                    </div>
 
+                    <a href="level-1/flashcards-book-1.1.html" class="study-button">
+                        Study Flashcards
+                    </a>
 
-    <!-- SHARED WEBSITE FOOTER -->
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Study Tip -->
+        <section class="study-tip">
+            <strong>💡 Study Tip</strong><br>
+            Try switching between English, Japanese, and Romaji to practice
+            recognizing words in different ways!
+        </section>
+
+    </main>
+
     <div id="site-footer"></div>
 
-
-
-    <!-- ========================================
-         LOAD SHARED HEADER & FOOTER
-    ======================================== -->
-
     <script>
-
-        /* ========================================
-           SHARED FILE PATHS
-        ======================================== */
-
-        const sharedHeaderPath = "../header-footer/header.html";
-
-        const sharedFooterPath = "../header-footer/footer.html";
-
-
-        /* ========================================
-           FIX SHARED HEADER AND FOOTER PATHS
-        ======================================== */
-
+        // Correct paths inside shared header and footer files
         function fixSharedPaths(container, sourcePath) {
 
             container.querySelectorAll("[href], [src]").forEach(element => {
@@ -501,28 +372,14 @@
 
                     try {
 
-                        const sourceURL = new URL(
-                            sourcePath,
-                            window.location.href
-                        );
+                        const sourceURL = new URL(sourcePath, window.location.href);
+                        const correctedURL = new URL(trimmedValue, sourceURL);
 
-                        const correctedURL = new URL(
-                            trimmedValue,
-                            sourceURL
-                        );
-
-                        element.setAttribute(
-                            attribute,
-                            correctedURL.href
-                        );
+                        element.setAttribute(attribute, correctedURL.href);
 
                     } catch (error) {
 
-                        console.error(
-                            "Could not correct shared path:",
-                            trimmedValue,
-                            error
-                        );
+                        console.error("Could not correct shared path:", trimmedValue, error);
 
                     }
 
@@ -532,79 +389,33 @@
 
         }
 
-
-
-        /* ========================================
-           LOAD HEADER
-        ======================================== */
-
-        fetch(sharedHeaderPath)
-
+        // Load shared header
+        fetch("../header-footer/header.html")
             .then(response => {
 
                 if (!response.ok) {
-                    throw new Error("Could not load header.html");
+                    throw new Error("Could not load header.");
                 }
 
                 return response.text();
 
             })
+            .then(html => {
 
-            .then(data => {
+                const headerContainer = document.getElementById("site-header");
 
-                // Update navigation links relative to header.html.
+                headerContainer.innerHTML = html;
 
-                data = data.replaceAll(
-                    'href="about.html"',
-                    'href="../navigation/about.html"'
-                );
+                // Fix navigation paths relative to the header file
+                fixSharedPaths(headerContainer, "../header-footer/header.html");
 
-                data = data.replaceAll(
-                    'href="study.html"',
-                    'href="../navigation/study.html"'
-                );
+                // Highlight the current navigation section
+                const currentPage = window.location.pathname.split("/").pop();
 
-                data = data.replaceAll(
-                    'href="printables.html"',
-                    'href="../navigation/printables.html"'
-                );
+                headerContainer.querySelectorAll("nav a").forEach(link => {
 
-                data = data.replaceAll(
-                    'href="videos.html"',
-                    'href="../navigation/videos.html"'
-                );
-
-                data = data.replaceAll(
-                    'href="library.html"',
-                    'href="../navigation/library.html"'
-                );
-
-
-                const header = document.getElementById("site-header");
-
-                header.innerHTML = data;
-
-                fixSharedPaths(header, sharedHeaderPath);
-
-
-                // Highlight the current page.
-
-                const currentPage =
-                    window.location.pathname.split("/").pop();
-
-
-                header.querySelectorAll("nav a").forEach(link => {
-
-                    const linkURL = new URL(
-                        link.href,
-                        window.location.href
-                    );
-
-                    const linkPage =
-                        linkURL.pathname.split("/").pop();
-
-
-                    // Highlight Study on flashcard pages.
+                    const linkURL = new URL(link.href, window.location.href);
+                    const linkPage = linkURL.pathname.split("/").pop();
 
                     if (
                         linkPage === "study.html" &&
@@ -617,9 +428,7 @@
 
                         link.classList.add("active");
 
-                    }
-
-                    else if (linkPage === currentPage) {
+                    } else if (linkPage === currentPage) {
 
                         link.classList.add("active");
 
@@ -628,49 +437,34 @@
                 });
 
             })
-
             .catch(error => {
-
                 console.error("Header loading error:", error);
-
             });
 
-
-
-        /* ========================================
-           LOAD FOOTER
-        ======================================== */
-
-        fetch(sharedFooterPath)
-
+        // Load shared footer
+        fetch("../header-footer/footer.html")
             .then(response => {
 
                 if (!response.ok) {
-                    throw new Error("Could not load footer.html");
+                    throw new Error("Could not load footer.");
                 }
 
                 return response.text();
 
             })
+            .then(html => {
 
-            .then(data => {
+                const footerContainer = document.getElementById("site-footer");
 
-                const footer = document.getElementById("site-footer");
+                footerContainer.innerHTML = html;
 
-                footer.innerHTML = data;
-
-                fixSharedPaths(footer, sharedFooterPath);
+                fixSharedPaths(footerContainer, "../header-footer/footer.html");
 
             })
-
             .catch(error => {
-
                 console.error("Footer loading error:", error);
-
             });
-
     </script>
 
 </body>
-
 </html>
