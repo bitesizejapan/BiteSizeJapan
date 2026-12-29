@@ -165,14 +165,14 @@
 
         /* FLIPBOOK */
 
-        #flipbook {
-            margin: 15px auto 0;
+       #flipbook {
+            margin: 25px auto 0;
             width: 90%;
             max-width: 1100px;
             height: 560px;
             filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
         }
-
+        
         .page {
             background-color: white;
             display: flex;
@@ -955,8 +955,9 @@
 
                 // Keep the book 10px lower.
 
-                currentFlipbook.style.margin = "15px auto 0";
-
+                currentFlipbook.style.margin = mobileLayout.matches
+                    ? "15px auto 0"
+                    : "25px auto 0";
 
                 const thisRebuild = ++rebuildRequest;
 
