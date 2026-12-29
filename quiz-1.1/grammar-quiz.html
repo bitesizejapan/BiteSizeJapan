@@ -1,0 +1,1654 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grammar Quiz | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" href="../images/logo.png?v=2">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared Header and Footer -->
+    <link rel="stylesheet" href="../header-footer.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f7fb;
+            font-family: "Nunito", sans-serif;
+            color: #444;
+        }
+
+        main {
+            width: 92%;
+            max-width: 850px;
+            margin: 40px auto 60px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c75f86;
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #888;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+
+        /* ========================================
+           FURIGANA
+        ======================================== */
+
+        ruby {
+            ruby-position: over;
+            white-space: nowrap;
+        }
+
+        rt {
+            font-size: 0.55em;
+            color: #888;
+            font-weight: 600;
+        }
+
+
+        /* ========================================
+           INTRO SCREEN
+        ======================================== */
+
+        .intro-text {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .category-title {
+            font-weight: 800;
+            color: #c75f86;
+            margin-bottom: 12px;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .category-item {
+            padding: 14px 16px;
+            border: 2px solid #f0dce5;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .category-item strong {
+            color: #b85e80;
+        }
+
+        .category-description {
+            display: block;
+            font-size: 13px;
+            color: #888;
+            margin-top: 3px;
+        }
+
+
+        /* ========================================
+           BUTTONS
+        ======================================== */
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+        }
+
+        .primary-button {
+            display: block;
+            width: 100%;
+            background: #e88eae;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 13px 20px;
+            border-radius: 30px;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+
+        .primary-button:hover {
+            background: #d8759a;
+            transform: translateY(-1px);
+        }
+
+        .secondary-button {
+            display: block;
+            background: #f5e8ee;
+            color: #b85e80;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 25px;
+        }
+
+        .secondary-button:hover {
+            background: #f0dce5;
+        }
+
+
+        /* ========================================
+           QUESTION SCREEN
+        ======================================== */
+
+        .progress-area {
+            margin-bottom: 25px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #f2e7ec;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #e88eae;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .question-category {
+            text-align: center;
+            color: #c75f86;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .question-prompt {
+            text-align: center;
+            font-size: 21px;
+            font-weight: 800;
+            margin: 10px 0 20px;
+            line-height: 1.6;
+        }
+
+        .japanese-example {
+            text-align: center;
+            font-size: 29px;
+            font-weight: 700;
+            margin: 20px 0;
+            line-height: 2;
+        }
+
+        .answer-choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .choice-button {
+            min-height: 65px;
+            padding: 12px;
+            border: 2px solid #f0dce5;
+            background: white;
+            border-radius: 13px;
+            font-size: 19px;
+            font-weight: 700;
+            color: #555;
+            transition: 0.2s;
+            line-height: 1.7;
+        }
+
+        .choice-button:hover:not(:disabled) {
+            border-color: #e88eae;
+            background: #fff7fa;
+        }
+
+        .choice-button.correct {
+            border-color: #79bd91;
+            background: #effaf2;
+            color: #397b4e;
+        }
+
+        .choice-button.incorrect {
+            border-color: #e58b8b;
+            background: #fff1f1;
+            color: #b94b4b;
+        }
+
+        .choice-button:disabled {
+            cursor: default;
+        }
+
+
+        /* ========================================
+           FEEDBACK
+        ======================================== */
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: #effaf2;
+            color: #397b4e;
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background: #fff1f1;
+            color: #b94b4b;
+        }
+
+        .feedback-answer {
+            display: block;
+            margin-top: 7px;
+            font-size: 17px;
+        }
+
+        .feedback-explanation {
+            display: block;
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .next-button {
+            display: none;
+        }
+
+
+        /* ========================================
+           RESULTS SCREEN
+        ======================================== */
+
+        .results-title {
+            text-align: center;
+            color: #c75f86;
+            font-size: 27px;
+        }
+
+        .results-score {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: #e88eae;
+            margin: 15px 0 5px;
+        }
+
+        .results-message {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .results-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .results-actions a {
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 9px 18px;
+            border: 2px solid #e88eae;
+            border-radius: 25px;
+            color: #c75f86;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            background: #fff0f5;
+        }
+
+
+        /* ========================================
+           MOBILE LAYOUT
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+            main {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .quiz-card {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .question-prompt {
+                font-size: 19px;
+            }
+
+            .japanese-example {
+                font-size: 25px;
+            }
+
+            .answer-choices {
+                grid-template-columns: 1fr;
+            }
+
+            .choice-button {
+                min-height: 58px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- Shared Header -->
+    <div id="header"></div>
+
+
+    <main>
+
+        <h1>Grammar Quiz</h1>
+
+        <p class="page-subtitle">
+            Level 1 · Book 1: Rainbow
+        </p>
+
+
+        <div class="quiz-card">
+
+
+            <!-- ========================================
+                 INTRO SCREEN
+            ======================================== -->
+
+            <section id="intro-screen" class="screen active">
+
+                <h2 style="text-align:center;">
+                    Ready to practice?
+                </h2>
+
+                <p class="intro-text">
+
+                    Test your understanding of the Japanese
+                    sentence pattern:
+
+                    <br>
+
+                    <strong style="font-size:23px; color:#c75f86;">
+                        A は B です。
+                    </strong>
+
+                    <br><br>
+
+                    You'll practice understanding sentences,
+                    identifying sentence parts, and choosing
+                    the correct Japanese sentence.
+
+                    <br><br>
+
+                    Each quiz contains 10 randomly selected questions.
+
+                </p>
+
+
+                <p class="category-title">
+                    What you'll practice:
+                </p>
+
+
+                <div class="category-list">
+
+                    <div class="category-item">
+
+                        <strong>Sentence Meaning</strong>
+
+                        <span class="category-description">
+                            Understand what Japanese sentences mean.
+                        </span>
+
+                    </div>
+
+
+                    <div class="category-item">
+
+                        <strong>Identify A and B</strong>
+
+                        <span class="category-description">
+                            Recognize the topic and its description.
+                        </span>
+
+                    </div>
+
+
+                    <div class="category-item">
+
+                        <strong>Understand は and です</strong>
+
+                        <span class="category-description">
+                            Learn what these parts do in a sentence.
+                        </span>
+
+                    </div>
+
+
+                    <div class="category-item">
+
+                        <strong>Build the Sentence</strong>
+
+                        <span class="category-description">
+                            Choose the correct Japanese sentence.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-button"
+                    onclick="startQuiz()">
+
+                    Start Quiz
+
+                </button>
+
+            </section>
+
+
+
+            <!-- ========================================
+                 QUESTION SCREEN
+            ======================================== -->
+
+            <section id="question-screen" class="screen">
+
+
+                <div class="progress-area">
+
+                    <div class="progress-label">
+
+                        <span id="question-counter">
+                            Question 1 of 10
+                        </span>
+
+                        <span id="score-counter">
+                            Score: 0
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress-track">
+
+                        <div
+                            id="progress-fill"
+                            class="progress-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div id="question-content"></div>
+
+
+                <div id="feedback" class="feedback"></div>
+
+
+                <button
+                    id="next-button"
+                    class="primary-button next-button"
+                    onclick="nextQuestion()">
+
+                    Next Question
+
+                </button>
+
+            </section>
+
+
+
+            <!-- ========================================
+                 RESULTS SCREEN
+            ======================================== -->
+
+            <section id="results-screen" class="screen">
+
+                <h2 class="results-title">
+                    Quiz Complete!
+                </h2>
+
+
+                <div id="final-score" class="results-score">
+                    0/10
+                </div>
+
+
+                <p id="results-message" class="results-message"></p>
+
+
+                <div class="results-actions">
+
+                    <button
+                        class="primary-button"
+                        onclick="startQuiz()">
+
+                        Try Again
+
+                    </button>
+
+
+                    <a
+                        class="secondary-button"
+                        href="../reader-book-1.1.html">
+
+                        Back to Book
+
+                    </a>
+
+
+                    <a
+                        class="secondary-button"
+                        href="../quizes.html">
+
+                        Back to Quizzes
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <a class="back-link" href="../reader-book-1.1.html">
+            Back to Reading
+        </a>
+
+    </main>
+
+
+    <!-- Shared Footer -->
+    <div id="footer"></div>
+
+
+
+    <script>
+
+
+        /* ========================================
+           LOAD HEADER AND FOOTER
+
+           Resolve shared links relative to their
+           original header/footer locations.
+        ======================================== */
+
+        function fixSharedPaths(container, sourcePath) {
+
+            container.querySelectorAll("[href], [src]").forEach(element => {
+
+                ["href", "src"].forEach(attribute => {
+
+                    const value = element.getAttribute(attribute);
+
+                    if (!value) return;
+
+                    const trimmedValue = value.trim();
+
+                    if (
+                        trimmedValue.startsWith("#") ||
+                        trimmedValue.startsWith("mailto:") ||
+                        trimmedValue.startsWith("tel:") ||
+                        trimmedValue.startsWith("javascript:") ||
+                        trimmedValue.startsWith("data:") ||
+                        trimmedValue.startsWith("blob:")
+                    ) {
+                        return;
+                    }
+
+                    try {
+
+                        const sourceURL = new URL(
+                            sourcePath,
+                            window.location.href
+                        );
+
+                        const correctedURL = new URL(
+                            trimmedValue,
+                            sourceURL
+                        );
+
+                        element.setAttribute(
+                            attribute,
+                            correctedURL.href
+                        );
+
+                    } catch (error) {
+
+                        console.error(
+                            "Could not correct shared path:",
+                            trimmedValue,
+                            error
+                        );
+
+                    }
+
+                });
+
+            });
+
+        }
+
+
+        /* LOAD HEADER */
+
+        fetch("../header.html")
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+
+                return response.text();
+
+            })
+            .then(data => {
+
+                const header = document.getElementById("header");
+
+                header.innerHTML = data;
+
+                fixSharedPaths(header, "../header.html");
+
+            })
+            .catch(error => {
+
+                console.error("Header loading error:", error);
+
+            });
+
+
+        /* LOAD FOOTER */
+
+        fetch("../footer.html")
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+
+                return response.text();
+
+            })
+            .then(data => {
+
+                const footer = document.getElementById("footer");
+
+                footer.innerHTML = data;
+
+                fixSharedPaths(footer, "../footer.html");
+
+            })
+            .catch(error => {
+
+                console.error("Footer loading error:", error);
+
+            });
+
+
+
+        /* ========================================
+           JAPANESE SENTENCE DATA
+
+           Kanji always includes furigana.
+
+           Orange remains in katakana.
+           Other colors use their standard forms.
+        ======================================== */
+
+        const japanese = {
+
+            red: "赤",
+
+            yellow: "黄色",
+
+            green: "緑",
+
+            blue: "青",
+
+            purple: "紫",
+
+            orange: "オレンジ"
+
+        };
+
+
+        /* ========================================
+           QUIZ VARIABLES
+        ======================================== */
+
+        let questions = [];
+
+        let currentQuestion = 0;
+
+        let score = 0;
+
+        let answered = false;
+
+
+
+        /* ========================================
+           SCREEN MANAGEMENT
+        ======================================== */
+
+        function showScreen(screenId) {
+
+            document.querySelectorAll(".screen").forEach(screen => {
+
+                screen.classList.remove("active");
+
+            });
+
+            document.getElementById(screenId).classList.add("active");
+
+        }
+
+
+
+        /* ========================================
+           SHUFFLE ARRAY
+        ======================================== */
+
+        function shuffleArray(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                    [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+
+        }
+
+
+
+        /* ========================================
+           BUILD SENTENCES
+
+           These helpers make it easier to include
+           furigana consistently.
+        ======================================== */
+
+        function sentence(color) {
+
+            return `これは${color}です。`;
+
+        }
+
+
+        function ruby(kanji, reading) {
+
+            return `<ruby>${kanji}<rt>${reading}</rt></ruby>`;
+
+        }
+
+
+        const red = ruby("赤", "あか");
+
+        const yellow = ruby("黄色", "きいろ");
+
+        const green = ruby("緑", "みどり");
+
+        const blue = ruby("青", "あお");
+
+        const purple = ruby("紫", "むらさき");
+
+
+
+        /* ========================================
+           QUESTION BANK
+
+           20 questions total.
+           10 are selected randomly per attempt.
+
+           Question groups:
+           1. Sentence Meaning: 6
+           2. Identify A and B: 4
+           3. Understand は and です: 5
+           4. Build the Sentence: 5
+        ======================================== */
+
+        const questionBank = [
+
+
+            /* ========================================
+               GROUP 1: SENTENCE MEANING
+               6 QUESTIONS
+            ======================================== */
+
+
+            {
+                category: "Sentence Meaning",
+
+                prompt: "What does this sentence mean?",
+
+                example: `これは${red}です。`,
+
+                answer: "This is red.",
+
+                choices: [
+                    "This is red.",
+                    "This is blue.",
+                    "This is yellow.",
+                    "This is green."
+                ],
+
+                explanation: "これは means 'this' as the topic, and 赤 means red."
+            },
+
+
+            {
+                category: "Sentence Meaning",
+
+                prompt: "What does this sentence mean?",
+
+                example: `これは${blue}です。`,
+
+                answer: "This is blue.",
+
+                choices: [
+                    "This is purple.",
+                    "This is blue.",
+                    "This is red.",
+                    "This is green."
+                ],
+
+                explanation: "青 means blue."
+            },
+
+
+            {
+                category: "Sentence Meaning",
+
+                prompt: "What does this sentence mean?",
+
+                example: `これは${yellow}です。`,
+
+                answer: "This is yellow.",
+
+                choices: [
+                    "This is green.",
+                    "This is orange.",
+                    "This is yellow.",
+                    "This is red."
+                ],
+
+                explanation: "黄色 means yellow."
+            },
+
+
+            {
+                category: "Sentence Meaning",
+
+                prompt: "What does this sentence mean?",
+
+                example: `これはオレンジです。`,
+
+                answer: "This is orange.",
+
+                choices: [
+                    "This is purple.",
+                    "This is orange.",
+                    "This is blue.",
+                    "This is yellow."
+                ],
+
+                explanation: "オレンジ is the Japanese word for orange."
+            },
+
+
+            {
+                category: "Sentence Meaning",
+
+                prompt: "What does this sentence mean?",
+
+                example: `これは${purple}です。`,
+
+                answer: "This is purple.",
+
+                choices: [
+                    "This is red.",
+                    "This is green.",
+                    "This is purple.",
+                    "This is blue."
+                ],
+
+                explanation: "紫 means purple."
+            },
+
+
+            {
+                category: "Sentence Meaning",
+
+                prompt: "What does this sentence mean?",
+
+                example: `これは${green}です。`,
+
+                answer: "This is green.",
+
+                choices: [
+                    "This is green.",
+                    "This is yellow.",
+                    "This is orange.",
+                    "This is purple."
+                ],
+
+                explanation: "緑 means green."
+            },
+
+
+
+            /* ========================================
+               GROUP 2: IDENTIFY A AND B
+               4 QUESTIONS
+            ======================================== */
+
+
+            {
+                category: "Identify A and B",
+
+                prompt: "In this sentence, which part is A (the topic)?",
+
+                example: `これは${red}です。`,
+
+                answer: "これ",
+
+                choices: [
+                    "これ",
+                    "赤",
+                    "は",
+                    "です"
+                ],
+
+                explanation: "これ is A. It tells us what the sentence is about."
+            },
+
+
+            {
+                category: "Identify A and B",
+
+                prompt: "In this sentence, which part is B (the description)?",
+
+                example: `これは${blue}です。`,
+
+                answer: "青",
+
+                choices: [
+                    "これ",
+                    "青",
+                    "は",
+                    "です"
+                ],
+
+                explanation: "青 is B. It tells us what the topic is."
+            },
+
+
+            {
+                category: "Identify A and B",
+
+                prompt: "In this sentence, what does A represent?",
+
+                example: `これは${yellow}です。`,
+
+                answer: "The topic",
+
+                choices: [
+                    "The topic",
+                    "The description",
+                    "The sentence ending",
+                    "The English translation"
+                ],
+
+                explanation: "A is the topic of the sentence."
+            },
+
+
+            {
+                category: "Identify A and B",
+
+                prompt: "In this sentence, what does B represent?",
+
+                example: `これはオレンジです。`,
+
+                answer: "The description",
+
+                choices: [
+                    "The topic",
+                    "The description",
+                    "The particle",
+                    "The sentence ending"
+                ],
+
+                explanation: "B describes or identifies the topic."
+            },
+
+
+
+            /* ========================================
+               GROUP 3: UNDERSTAND は AND です
+               5 QUESTIONS
+            ======================================== */
+
+
+            {
+                category: "Understand は and です",
+
+                prompt: "What is the job of は in this sentence?",
+
+                example: `これは${red}です。`,
+
+                answer: "It marks the topic.",
+
+                choices: [
+                    "It marks the topic.",
+                    "It means red.",
+                    "It means this.",
+                    "It marks the sentence ending."
+                ],
+
+                explanation: "は marks what the sentence is about."
+            },
+
+
+            {
+                category: "Understand は and です",
+
+                prompt: "What is the job of です in this sentence?",
+
+                example: `これは${blue}です。`,
+
+                answer: "It makes the sentence polite.",
+
+                choices: [
+                    "It makes the sentence polite.",
+                    "It means blue.",
+                    "It marks the topic.",
+                    "It means this."
+                ],
+
+                explanation: "です is a polite sentence ending. In this pattern, it works like 'is'."
+            },
+
+
+            {
+                category: "Understand は and です",
+
+                prompt: "Which character is the topic particle?",
+
+                example: `これは${green}です。`,
+
+                answer: "は",
+
+                choices: [
+                    "は",
+                    "こ",
+                    "れ",
+                    "す"
+                ],
+
+                explanation: "は is the particle that marks the topic."
+            },
+
+
+            {
+                category: "Understand は and です",
+
+                prompt: "Which part usually comes at the end of this sentence pattern?",
+
+                example: `これは${purple}です。`,
+
+                answer: "です",
+
+                choices: [
+                    "これ",
+                    "は",
+                    "です",
+                    "紫"
+                ],
+
+                explanation: "です comes at the end and makes the sentence polite."
+            },
+
+
+            {
+                category: "Understand は and です",
+
+                prompt: "Which sentence follows the A は B です pattern?",
+
+                answer: `これは${red}です。`,
+
+                choices: [
+                    `これは${red}です。`,
+                    `${red}これですは。`,
+                    `ですこれは${red}。`,
+                    `はこれ${red}です。`
+                ],
+
+                explanation: "The order is A, then は, then B, then です."
+            },
+
+
+
+            /* ========================================
+               GROUP 4: BUILD THE SENTENCE
+               5 QUESTIONS
+            ======================================== */
+
+
+            {
+                category: "Build the Sentence",
+
+                prompt: "How do you say 'This is red' in Japanese?",
+
+                answer: `これは${red}です。`,
+
+                choices: [
+                    `これは${red}です。`,
+                    `${red}はこれです。`,
+                    `これは${blue}です。`,
+                    `ですこれは${red}。`
+                ],
+
+                explanation: "これは赤です。 follows the A は B です pattern."
+            },
+
+
+            {
+                category: "Build the Sentence",
+
+                prompt: "How do you say 'This is blue' in Japanese?",
+
+                answer: `これは${blue}です。`,
+
+                choices: [
+                    `これは${yellow}です。`,
+                    `これは${blue}です。`,
+                    `${blue}これですは。`,
+                    `ですこれは${blue}。`
+                ],
+
+                explanation: "これは青です。 uses これ as the topic and 青 as the description."
+            },
+
+
+            {
+                category: "Build the Sentence",
+
+                prompt: "How do you say 'This is orange' in Japanese?",
+
+                answer: "これはオレンジです。",
+
+                choices: [
+                    "これはオレンジです。",
+                    "オレンジはこれです。",
+                    "これは赤です。",
+                    "ですこれはオレンジ。"
+                ],
+
+                explanation: "オレンジ is written in katakana."
+            },
+
+
+            {
+                category: "Build the Sentence",
+
+                prompt: "How do you say 'This is green' in Japanese?",
+
+                answer: `これは${green}です。`,
+
+                choices: [
+                    `これは${purple}です。`,
+                    `これは${green}です。`,
+                    `これは${red}です。`,
+                    `${green}はこれです。`
+                ],
+
+                explanation: "これは緑です。 follows the correct sentence order."
+            },
+
+
+            {
+                category: "Build the Sentence",
+
+                prompt: "How do you say 'This is purple' in Japanese?",
+
+                answer: `これは${purple}です。`,
+
+                choices: [
+                    `これは${blue}です。`,
+                    `これは${yellow}です。`,
+                    `これは${purple}です。`,
+                    `ですこれは${purple}。`
+                ],
+
+                explanation: "これは紫です。 follows the A は B です pattern."
+            }
+
+        ];
+
+
+
+        /* ========================================
+           START QUIZ
+        ======================================== */
+
+        function startQuiz() {
+
+            questions = shuffleArray(questionBank).slice(0, 10);
+
+            currentQuestion = 0;
+
+            score = 0;
+
+            answered = false;
+
+            showScreen("question-screen");
+
+            displayQuestion();
+
+        }
+
+
+
+        /* ========================================
+           DISPLAY QUESTION
+        ======================================== */
+
+        function displayQuestion() {
+
+            answered = false;
+
+            const question = questions[currentQuestion];
+
+            const content =
+                document.getElementById("question-content");
+
+            const feedback =
+                document.getElementById("feedback");
+
+            const nextButton =
+                document.getElementById("next-button");
+
+
+            feedback.className = "feedback";
+
+            feedback.innerHTML = "";
+
+            nextButton.style.display = "none";
+
+
+            document.getElementById("question-counter").textContent =
+                `Question ${currentQuestion + 1} of ${questions.length}`;
+
+
+            document.getElementById("score-counter").textContent =
+                `Score: ${score}`;
+
+
+            document.getElementById("progress-fill").style.width =
+                `${(currentQuestion / questions.length) * 100}%`;
+
+
+            let html = `
+
+                <div class="question-category">
+                    ${question.category}
+                </div>
+
+                <div class="question-prompt">
+                    ${question.prompt}
+                </div>
+
+            `;
+
+
+            // SHOW JAPANESE EXAMPLE WHEN PROVIDED
+
+            if (question.example) {
+
+                html += `
+
+                    <div class="japanese-example">
+                        ${question.example}
+                    </div>
+
+                `;
+
+            }
+
+
+            // ANSWER CHOICES
+
+            html += `<div class="answer-choices">`;
+
+
+            const shuffledChoices =
+                shuffleArray(question.choices);
+
+
+            shuffledChoices.forEach((choice, index) => {
+
+                html += `
+
+                    <button
+                        type="button"
+                        class="choice-button"
+                        data-choice-index="${index}">
+
+                        ${choice}
+
+                    </button>
+
+                `;
+
+            });
+
+
+            html += `</div>`;
+
+
+            content.innerHTML = html;
+
+
+            // ADD CLICK EVENTS
+
+            content.querySelectorAll(".choice-button").forEach(button => {
+
+                const index = Number(button.dataset.choiceIndex);
+
+                const selectedAnswer = shuffledChoices[index];
+
+                button.addEventListener("click", () => {
+
+                    checkMultipleChoice(button, selectedAnswer);
+
+                });
+
+            });
+
+        }
+
+
+
+        /* ========================================
+           MULTIPLE CHOICE ANSWER
+        ======================================== */
+
+        function checkMultipleChoice(button, selectedAnswer) {
+
+            if (answered) return;
+
+            answered = true;
+
+            const question = questions[currentQuestion];
+
+
+            const buttons =
+                document.querySelectorAll(".choice-button");
+
+
+            buttons.forEach(choiceButton => {
+
+                choiceButton.disabled = true;
+
+                if (
+                    choiceButton.innerHTML.trim() === question.answer
+                ) {
+
+                    choiceButton.classList.add("correct");
+
+                }
+
+            });
+
+
+            const isCorrect =
+                selectedAnswer === question.answer;
+
+
+            if (isCorrect) {
+
+                score++;
+
+                button.classList.add("correct");
+
+            } else {
+
+                button.classList.add("incorrect");
+
+            }
+
+
+            showFeedback(isCorrect, question);
+
+            updateScore();
+
+        }
+
+
+
+        /* ========================================
+           FEEDBACK
+        ======================================== */
+
+        function showFeedback(isCorrect, question) {
+
+            const feedback =
+                document.getElementById("feedback");
+
+
+            if (isCorrect) {
+
+                feedback.className = "feedback correct";
+
+                feedback.innerHTML = `
+
+                    Correct!
+
+                    <span class="feedback-explanation">
+                        ${question.explanation}
+                    </span>
+
+                `;
+
+            } else {
+
+                feedback.className = "feedback incorrect";
+
+                feedback.innerHTML = `
+
+                    Not quite!
+
+                    <span class="feedback-answer">
+                        Correct answer: ${question.answer}
+                    </span>
+
+                    <span class="feedback-explanation">
+                        ${question.explanation}
+                    </span>
+
+                `;
+
+            }
+
+
+            document.getElementById("next-button").style.display =
+                "block";
+
+        }
+
+
+
+        /* ========================================
+           UPDATE SCORE
+        ======================================== */
+
+        function updateScore() {
+
+            document.getElementById("score-counter").textContent =
+                `Score: ${score}`;
+
+        }
+
+
+
+        /* ========================================
+           NEXT QUESTION
+        ======================================== */
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+            if (currentQuestion >= questions.length) {
+
+                showResults();
+
+                return;
+
+            }
+
+            displayQuestion();
+
+        }
+
+
+
+        /* ========================================
+           RESULTS
+        ======================================== */
+
+        function showResults() {
+
+            showScreen("results-screen");
+
+
+            document.getElementById("progress-fill").style.width =
+                "100%";
+
+
+            document.getElementById("final-score").textContent =
+                `${score}/${questions.length}`;
+
+
+            const percentage =
+                (score / questions.length) * 100;
+
+
+            let message = "";
+
+
+            if (percentage === 100) {
+
+                message = "Perfect score! Excellent work!";
+
+            } else if (percentage >= 80) {
+
+                message = "Great job! You understand this sentence pattern!";
+
+            } else if (percentage >= 60) {
+
+                message = "Nice work! Keep practicing your Japanese grammar!";
+
+            } else {
+
+                message = "Keep studying! You'll get the hang of it!";
+
+            }
+
+
+            document.getElementById("results-message").textContent =
+                message;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
