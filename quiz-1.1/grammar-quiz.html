@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -84,8 +83,8 @@
         }
 
         ruby rt {
-        position: relative;
-        top: -3px;
+            position: relative;
+            top: -3px;
         }
 
 
@@ -273,6 +272,145 @@
 
 
         /* ========================================
+           DRAG AND DROP SENTENCE BUILDER
+        ======================================== */
+
+        .builder-instructions {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .builder-label {
+            font-size: 13px;
+            font-weight: 800;
+            color: #b85e80;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .sentence-drop-area {
+            min-height: 100px;
+            padding: 15px;
+            border: 2px dashed #e8b6c9;
+            border-radius: 15px;
+            background: #fff8fb;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            transition: 0.2s;
+        }
+
+        .sentence-drop-area.drag-over {
+            border-color: #c75f86;
+            background: #fff0f5;
+        }
+
+        .drop-placeholder {
+            color: #b99aa7;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .tile-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            min-height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .word-tile {
+            min-width: 65px;
+            min-height: 55px;
+            padding: 10px 16px;
+            border: 2px solid #f0dce5;
+            border-radius: 12px;
+            background: white;
+            color: #555;
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1.6;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.04);
+            transition: 0.15s;
+            cursor: grab;
+            touch-action: manipulation;
+        }
+
+        .word-tile:hover:not(:disabled) {
+            border-color: #e88eae;
+            background: #fff7fa;
+            transform: translateY(-2px);
+        }
+
+        .word-tile:active {
+            cursor: grabbing;
+        }
+
+        .word-tile:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .word-tile.selected {
+            border-color: #e88eae;
+            background: #fff0f5;
+        }
+
+        .builder-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .builder-actions button {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .builder-check-button {
+            background: #e88eae;
+            color: white;
+            font-weight: 800;
+            padding: 12px;
+            border-radius: 25px;
+        }
+
+        .builder-check-button:hover:not(:disabled) {
+            background: #d8759a;
+        }
+
+        .builder-reset-button {
+            background: #f5e8ee;
+            color: #b85e80;
+            font-weight: 800;
+            padding: 12px;
+            border-radius: 25px;
+        }
+
+        .builder-reset-button:hover:not(:disabled) {
+            background: #f0dce5;
+        }
+
+        .builder-check-button:disabled,
+        .builder-reset-button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .sentence-drop-area .word-tile {
+            cursor: grab;
+        }
+
+
+        /* ========================================
            FEEDBACK
         ======================================== */
 
@@ -403,6 +541,23 @@
                 min-height: 58px;
             }
 
+            .word-tile {
+                min-width: 58px;
+                min-height: 52px;
+                padding: 9px 12px;
+                font-size: 19px;
+            }
+
+            .sentence-drop-area {
+                min-height: 90px;
+                padding: 12px 8px;
+                gap: 7px;
+            }
+
+            .builder-actions {
+                flex-direction: column;
+            }
+
         }
 
     </style>
@@ -451,8 +606,9 @@
                     <br><br>
 
                     You'll practice understanding sentences,
-                    identifying sentence parts, and choosing
-                    the correct Japanese sentence.
+                    identifying sentence parts, choosing the
+                    correct Japanese sentence, and building
+                    sentences yourself.
 
                     <br><br>
 
@@ -507,6 +663,17 @@
 
                         <span class="category-description">
                             Choose the correct Japanese sentence.
+                        </span>
+
+                    </div>
+
+
+                    <div class="category-item">
+
+                        <strong>Drag and Drop</strong>
+
+                        <span class="category-description">
+                            Arrange Japanese word tiles to build a sentence.
                         </span>
 
                     </div>
@@ -807,6 +974,10 @@
 
         let answered = false;
 
+        let selectedTiles = [];
+
+        let availableTiles = [];
+
 
 
         /* ========================================
@@ -886,7 +1057,8 @@
         /* ========================================
            QUESTION BANK
 
-           20 questions total.
+           25 questions total.
+
            10 are selected randomly per attempt.
 
            Question groups:
@@ -894,6 +1066,7 @@
            2. Identify A and B: 4
            3. Understand は and です: 5
            4. Build the Sentence: 5
+           5. Drag and Drop: 5
         ======================================== */
 
         const questionBank = [
@@ -1208,7 +1381,7 @@
 
                 choices: [
                     `これは${red}です。`,
-                    `${red}これですは。`,
+                    `${red}はこれです。`,
                     `ですこれは${red}。`,
                     `はこれ${red}です。`
                 ],
@@ -1220,7 +1393,7 @@
 
             /* ========================================
                GROUP 4: BUILD THE SENTENCE
-               5 QUESTIONS
+               5 MULTIPLE-CHOICE QUESTIONS
             ======================================== */
 
 
@@ -1311,6 +1484,128 @@
                 ],
 
                 explanation: "これは紫です。 follows the A は B です pattern."
+            },
+
+
+
+            /* ========================================
+               GROUP 5: DRAG AND DROP
+               5 SENTENCE-BUILDING QUESTIONS
+
+               Each tile is a separate part of
+               the Japanese sentence.
+
+               Students arrange the tiles in order.
+            ======================================== */
+
+
+            {
+                type: "sentence-builder",
+
+                category: "Drag and Drop",
+
+                prompt: "Build the Japanese sentence for 'This is red.'",
+
+                answer: `これは${red}です。`,
+
+                answerOrder: ["kore", "wa", "red", "desu"],
+
+                tiles: [
+                    { id: "kore", text: "これ" },
+                    { id: "wa", text: "は" },
+                    { id: "red", text: red },
+                    { id: "desu", text: "です。" }
+                ],
+
+                explanation: "The correct order is これ → は → 赤 → です。"
+            },
+
+
+            {
+                type: "sentence-builder",
+
+                category: "Drag and Drop",
+
+                prompt: "Build the Japanese sentence for 'This is blue.'",
+
+                answer: `これは${blue}です。`,
+
+                answerOrder: ["kore", "wa", "blue", "desu"],
+
+                tiles: [
+                    { id: "kore", text: "これ" },
+                    { id: "wa", text: "は" },
+                    { id: "blue", text: blue },
+                    { id: "desu", text: "です。" }
+                ],
+
+                explanation: "The correct order is これ → は → 青 → です。"
+            },
+
+
+            {
+                type: "sentence-builder",
+
+                category: "Drag and Drop",
+
+                prompt: "Build the Japanese sentence for 'This is orange.'",
+
+                answer: "これはオレンジです。",
+
+                answerOrder: ["kore", "wa", "orange", "desu"],
+
+                tiles: [
+                    { id: "kore", text: "これ" },
+                    { id: "wa", text: "は" },
+                    { id: "orange", text: "オレンジ" },
+                    { id: "desu", text: "です。" }
+                ],
+
+                explanation: "The correct order is これ → は → オレンジ → です。"
+            },
+
+
+            {
+                type: "sentence-builder",
+
+                category: "Drag and Drop",
+
+                prompt: "Build the Japanese sentence for 'This is green.'",
+
+                answer: `これは${green}です。`,
+
+                answerOrder: ["kore", "wa", "green", "desu"],
+
+                tiles: [
+                    { id: "kore", text: "これ" },
+                    { id: "wa", text: "は" },
+                    { id: "green", text: green },
+                    { id: "desu", text: "です。" }
+                ],
+
+                explanation: "The correct order is これ → は → 緑 → です。"
+            },
+
+
+            {
+                type: "sentence-builder",
+
+                category: "Drag and Drop",
+
+                prompt: "Build the Japanese sentence for 'This is purple.'",
+
+                answer: `これは${purple}です。`,
+
+                answerOrder: ["kore", "wa", "purple", "desu"],
+
+                tiles: [
+                    { id: "kore", text: "これ" },
+                    { id: "wa", text: "は" },
+                    { id: "purple", text: purple },
+                    { id: "desu", text: "です。" }
+                ],
+
+                explanation: "The correct order is これ → は → 紫 → です。"
             }
 
         ];
@@ -1331,6 +1626,10 @@
 
             answered = false;
 
+            selectedTiles = [];
+
+            availableTiles = [];
+
             showScreen("question-screen");
 
             displayQuestion();
@@ -1346,6 +1645,10 @@
         function displayQuestion() {
 
             answered = false;
+
+            selectedTiles = [];
+
+            availableTiles = [];
 
             const question = questions[currentQuestion];
 
@@ -1406,7 +1709,20 @@
             }
 
 
-            // ANSWER CHOICES
+            // SHOW SENTENCE BUILDER
+
+            if (question.type === "sentence-builder") {
+
+                content.innerHTML = html + createSentenceBuilderHTML(question);
+
+                initializeSentenceBuilder();
+
+                return;
+
+            }
+
+
+            // NORMAL MULTIPLE-CHOICE QUESTIONS
 
             html += `<div class="answer-choices">`;
 
@@ -1454,6 +1770,498 @@
                 });
 
             });
+
+        }
+
+
+
+        /* ========================================
+           CREATE SENTENCE BUILDER HTML
+        ======================================== */
+
+        function createSentenceBuilderHTML(question) {
+
+            availableTiles = shuffleArray(question.tiles);
+
+            selectedTiles = [];
+
+
+            return `
+
+                <p class="builder-instructions">
+
+                    Drag the word tiles into the box to build
+                    your sentence.
+
+                    <br>
+
+                    On mobile, simply tap each tile to add it.
+
+                </p>
+
+
+                <div class="builder-label">
+                    Your sentence
+                </div>
+
+
+                <div
+                    id="sentence-drop-area"
+                    class="sentence-drop-area">
+
+                    <span class="drop-placeholder">
+                        Drop or tap your words here
+                    </span>
+
+                </div>
+
+
+                <div class="builder-label">
+                    Word tiles
+                </div>
+
+
+                <div
+                    id="tile-bank"
+                    class="tile-bank">
+
+                    ${availableTiles.map(tile => `
+
+                        <button
+                            type="button"
+                            class="word-tile"
+                            draggable="true"
+                            data-tile-id="${tile.id}">
+
+                            ${tile.text}
+
+                        </button>
+
+                    `).join("")}
+
+                </div>
+
+
+                <div class="builder-actions">
+
+                    <button
+                        type="button"
+                        id="reset-builder"
+                        class="builder-reset-button">
+
+                        Reset
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="check-builder"
+                        class="builder-check-button">
+
+                        Check Answer
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /* ========================================
+           INITIALIZE SENTENCE BUILDER
+        ======================================== */
+
+        function initializeSentenceBuilder() {
+
+            const tileBank =
+                document.getElementById("tile-bank");
+
+            const dropArea =
+                document.getElementById("sentence-drop-area");
+
+            const resetButton =
+                document.getElementById("reset-builder");
+
+            const checkButton =
+                document.getElementById("check-builder");
+
+
+            // TAP A TILE TO ADD IT
+
+            tileBank.querySelectorAll(".word-tile").forEach(tile => {
+
+                tile.addEventListener("click", () => {
+
+                    if (answered) return;
+
+                    addTileToSentence(tile.dataset.tileId);
+
+                });
+
+
+                // DESKTOP DRAGGING
+
+                tile.addEventListener("dragstart", event => {
+
+                    if (answered) {
+
+                        event.preventDefault();
+
+                        return;
+
+                    }
+
+                    event.dataTransfer.setData(
+                        "text/plain",
+                        tile.dataset.tileId
+                    );
+
+                    event.dataTransfer.effectAllowed = "move";
+
+                });
+
+            });
+
+
+            // ALLOW TILES TO BE DROPPED INTO THE SENTENCE AREA
+
+            dropArea.addEventListener("dragover", event => {
+
+                if (answered) return;
+
+                event.preventDefault();
+
+                dropArea.classList.add("drag-over");
+
+            });
+
+
+            dropArea.addEventListener("dragleave", event => {
+
+                if (!dropArea.contains(event.relatedTarget)) {
+
+                    dropArea.classList.remove("drag-over");
+
+                }
+
+            });
+
+
+            dropArea.addEventListener("drop", event => {
+
+                if (answered) return;
+
+                event.preventDefault();
+
+                dropArea.classList.remove("drag-over");
+
+                const tileId =
+                    event.dataTransfer.getData("text/plain");
+
+                addTileToSentence(tileId);
+
+            });
+
+
+            // RESET BUTTON
+
+            resetButton.addEventListener("click", resetSentenceBuilder);
+
+
+            // CHECK BUTTON
+
+            checkButton.addEventListener("click", checkSentenceBuilder);
+
+        }
+
+
+
+        /* ========================================
+           ADD TILE TO SENTENCE
+        ======================================== */
+
+        function addTileToSentence(tileId) {
+
+            if (answered) return;
+
+            const tile =
+                availableTiles.find(item => item.id === tileId);
+
+            if (!tile) return;
+
+
+            // PREVENT ADDING THE SAME TILE TWICE
+
+            if (selectedTiles.some(item => item.id === tileId)) {
+                return;
+            }
+
+
+            selectedTiles.push(tile);
+
+            renderSentenceBuilder();
+
+        }
+
+
+
+        /* ========================================
+           REMOVE TILE FROM SENTENCE
+        ======================================== */
+
+        function removeTileFromSentence(tileId) {
+
+            if (answered) return;
+
+            selectedTiles =
+                selectedTiles.filter(item => item.id !== tileId);
+
+            renderSentenceBuilder();
+
+        }
+
+
+
+        /* ========================================
+           RENDER SENTENCE BUILDER
+        ======================================== */
+
+        function renderSentenceBuilder() {
+
+            const dropArea =
+                document.getElementById("sentence-drop-area");
+
+            const tileBank =
+                document.getElementById("tile-bank");
+
+
+            // RENDER SELECTED TILES
+
+            if (selectedTiles.length === 0) {
+
+                dropArea.innerHTML = `
+
+                    <span class="drop-placeholder">
+                        Drop or tap your words here
+                    </span>
+
+                `;
+
+            } else {
+
+                dropArea.innerHTML = selectedTiles.map(tile => `
+
+                    <button
+                        type="button"
+                        class="word-tile selected"
+                        data-tile-id="${tile.id}"
+                        draggable="true"
+                        ${answered ? "disabled" : ""}>
+
+                        ${tile.text}
+
+                    </button>
+
+                `).join("");
+
+
+                // TAP A SELECTED TILE TO REMOVE IT
+
+                dropArea.querySelectorAll(".word-tile").forEach(tile => {
+
+                    tile.addEventListener("click", () => {
+
+                        removeTileFromSentence(tile.dataset.tileId);
+
+                    });
+
+
+                    // ALLOW SELECTED TILES TO BE DRAGGED
+
+                    tile.addEventListener("dragstart", event => {
+
+                        if (answered) {
+
+                            event.preventDefault();
+
+                            return;
+
+                        }
+
+                        event.dataTransfer.setData(
+                            "text/plain",
+                            tile.dataset.tileId
+                        );
+
+                    });
+
+                });
+
+            }
+
+
+            // UPDATE THE TILE BANK
+
+            tileBank.innerHTML = availableTiles.map(tile => {
+
+                const isSelected =
+                    selectedTiles.some(item => item.id === tile.id);
+
+                return `
+
+                    <button
+                        type="button"
+                        class="word-tile"
+                        draggable="${!isSelected && !answered}"
+                        data-tile-id="${tile.id}"
+                        ${isSelected || answered ? "disabled" : ""}>
+
+                        ${tile.text}
+
+                    </button>
+
+                `;
+
+            }).join("");
+
+
+            // REATTACH TILE EVENTS
+
+            tileBank.querySelectorAll(".word-tile").forEach(tile => {
+
+                tile.addEventListener("click", () => {
+
+                    addTileToSentence(tile.dataset.tileId);
+
+                });
+
+
+                tile.addEventListener("dragstart", event => {
+
+                    if (answered || tile.disabled) {
+
+                        event.preventDefault();
+
+                        return;
+
+                    }
+
+                    event.dataTransfer.setData(
+                        "text/plain",
+                        tile.dataset.tileId
+                    );
+
+                    event.dataTransfer.effectAllowed = "move";
+
+                });
+
+            });
+
+
+            // UPDATE BUTTON STATES
+
+            document.getElementById("check-builder").disabled =
+                selectedTiles.length === 0 || answered;
+
+            document.getElementById("reset-builder").disabled =
+                selectedTiles.length === 0 || answered;
+
+        }
+
+
+
+        /* ========================================
+           RESET SENTENCE BUILDER
+        ======================================== */
+
+        function resetSentenceBuilder() {
+
+            if (answered) return;
+
+            selectedTiles = [];
+
+            renderSentenceBuilder();
+
+        }
+
+
+
+        /* ========================================
+           CHECK SENTENCE BUILDER
+        ======================================== */
+
+        function checkSentenceBuilder() {
+
+            if (answered) return;
+
+            const question = questions[currentQuestion];
+
+
+            // DON'T ALLOW EMPTY OR INCOMPLETE SENTENCES
+
+            if (
+                selectedTiles.length !== question.answerOrder.length
+            ) {
+
+                const feedback =
+                    document.getElementById("feedback");
+
+                feedback.className = "feedback incorrect";
+
+                feedback.innerHTML = `
+                    Add all the word tiles before checking your answer.
+                `;
+
+                return;
+
+            }
+
+
+            const selectedOrder =
+                selectedTiles.map(tile => tile.id);
+
+
+            const isCorrect =
+                selectedOrder.every((tileId, index) => {
+
+                    return tileId === question.answerOrder[index];
+
+                });
+
+
+            answered = true;
+
+
+            if (isCorrect) {
+
+                score++;
+
+            }
+
+
+            // DISABLE BUILDER BUTTONS
+
+            document.getElementById("check-builder").disabled = true;
+
+            document.getElementById("reset-builder").disabled = true;
+
+
+            document.querySelectorAll(".word-tile").forEach(tile => {
+
+                tile.disabled = true;
+
+                tile.draggable = false;
+
+            });
+
+
+            showFeedback(isCorrect, question);
+
+            updateScore();
 
         }
 
@@ -1656,4 +2464,3 @@
 </body>
 
 </html>
-```
