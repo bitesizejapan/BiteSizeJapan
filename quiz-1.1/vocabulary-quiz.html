@@ -535,8 +535,6 @@
                 font-size: 15px;
             }
 
-            /* More room for keyboard tools */
-
             .keyboard-tools {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 8px;
@@ -547,8 +545,6 @@
                 font-size: 13px;
                 padding: 10px 4px;
             }
-
-            /* Make backspace especially easy to see and tap */
 
             .backspace-button {
                 min-height: 52px;
@@ -593,9 +589,7 @@
 
         <div class="quiz-card">
 
-            <!-- ========================================
-                 INTRO SCREEN
-            ======================================== -->
+            <!-- INTRO SCREEN -->
 
             <section id="intro-screen" class="screen active">
 
@@ -634,7 +628,7 @@
                             <strong>Hiragana & Katakana</strong>
 
                             <span class="category-description">
-                                Read and type Japanese kana.
+                                Practice hiragana for the colors and katakana for オレンジ.
                             </span>
                         </span>
 
@@ -663,9 +657,7 @@
             </section>
 
 
-            <!-- ========================================
-                 QUESTION SCREEN
-            ======================================== -->
+            <!-- QUESTION SCREEN -->
 
             <section id="question-screen" class="screen">
 
@@ -710,9 +702,7 @@
             </section>
 
 
-            <!-- ========================================
-                 RESULTS SCREEN
-            ======================================== -->
+            <!-- RESULTS SCREEN -->
 
             <section id="results-screen" class="screen">
 
@@ -789,6 +779,11 @@
 
         /* ========================================
            VOCABULARY DATA
+
+           Hiragana is used for all colors except
+           orange, which uses katakana.
+
+           Orange is written as オレンジ.
         ======================================== */
 
         const vocabulary = [
@@ -797,7 +792,7 @@
                 english: "Red",
                 kanji: "赤",
                 hiragana: "あか",
-                katakana: "アカ",
+                katakana: null,
                 romaji: "aka",
                 image: "red"
             },
@@ -805,7 +800,7 @@
             {
                 english: "Orange",
                 kanji: null,
-                hiragana: "おれんじ",
+                hiragana: null,
                 katakana: "オレンジ",
                 romaji: "orenji",
                 image: "orange"
@@ -815,7 +810,7 @@
                 english: "Yellow",
                 kanji: "黄色",
                 hiragana: "きいろ",
-                katakana: "キイロ",
+                katakana: null,
                 romaji: "kiiro",
                 image: "yellow"
             },
@@ -824,7 +819,7 @@
                 english: "Green",
                 kanji: "緑",
                 hiragana: "みどり",
-                katakana: "ミドリ",
+                katakana: null,
                 romaji: "midori",
                 image: "green"
             },
@@ -833,7 +828,7 @@
                 english: "Blue",
                 kanji: "青",
                 hiragana: "あお",
-                katakana: "アオ",
+                katakana: null,
                 romaji: "ao",
                 image: "blue"
             },
@@ -842,7 +837,7 @@
                 english: "Purple",
                 kanji: "紫",
                 hiragana: "むらさき",
-                katakana: "ムラサキ",
+                katakana: null,
                 romaji: "murasaki",
                 image: "purple"
             },
@@ -851,7 +846,7 @@
                 english: "Rainbow",
                 kanji: "虹",
                 hiragana: "にじ",
-                katakana: "ニジ",
+                katakana: null,
                 romaji: "niji",
                 image: "rainbow"
             }
@@ -904,6 +899,24 @@
             }
 
             return shuffled;
+
+        }
+
+
+        /* ========================================
+           GET STANDARD JAPANESE WRITING FORM
+
+           Orange = Katakana
+           All other words = Hiragana
+        ======================================== */
+
+        function getJapaneseWrittenForm(word) {
+
+            if (word.english === "Orange") {
+                return word.katakana;
+            }
+
+            return word.hiragana;
 
         }
 
@@ -965,45 +978,61 @@
 
                     /* HIRAGANA TYPING */
 
-                    questionBank.push({
+                    if (word.hiragana) {
 
-                        category: "Hiragana",
+                        questionBank.push({
 
-                        prompt: `Type "${word.english}" in hiragana.`,
+                            category: "Hiragana",
 
-                        type: "typed",
+                            prompt: `Type "${word.english}" in hiragana.`,
 
-                        format: "hiragana",
+                            type: "typed",
 
-                        answer: word.hiragana,
+                            format: "hiragana",
 
-                        hint: word.romaji
+                            answer: word.hiragana,
 
-                    });
+                            hint: word.romaji
+
+                        });
+
+                    }
 
 
-                    /* KATAKANA TYPING */
+                    /* KATAKANA TYPING
+                       Only orange uses katakana.
+                    */
 
-                    questionBank.push({
+                    if (word.katakana) {
 
-                        category: "Katakana",
+                        questionBank.push({
 
-                        prompt: `Type "${word.english}" in katakana.`,
+                            category: "Katakana",
 
-                        type: "typed",
+                            prompt: `Type "${word.english}" in katakana.`,
 
-                        format: "katakana",
+                            type: "typed",
 
-                        answer: word.katakana,
+                            format: "katakana",
 
-                        hint: word.romaji
+                            answer: word.katakana,
 
-                    });
+                            hint: word.romaji
+
+                        });
+
+                    }
 
                 });
 
 
-                /* KANA RECOGNITION */
+                /* ========================================
+                   KANA RECOGNITION
+
+                   Uses the standard Japanese spelling:
+                   Hiragana for other colors.
+                   Katakana for orange.
+                ======================================== */
 
                 vocabulary.forEach(word => {
 
@@ -1011,13 +1040,13 @@
 
                         category: "Kana Recognition",
 
-                        prompt: `Which kana spelling means "${word.english}"?`,
+                        prompt: `Which Japanese spelling means "${word.english}"?`,
 
                         type: "multiple",
 
-                        answer: word.hiragana,
+                        answer: getJapaneseWrittenForm(word),
 
-                        choices: getChoices(word, "hiragana")
+                        choices: getJapaneseChoices(word)
 
                     });
 
@@ -1027,8 +1056,8 @@
                 /* ========================================
                    PICTURE RECOGNITION
 
-                   Answers use Japanese writing:
-                   Kanji, Hiragana, or Katakana.
+                   Hiragana for other colors.
+                   Katakana for orange.
                 ======================================== */
 
                 vocabulary.forEach(word => {
@@ -1041,7 +1070,7 @@
 
                         type: "multiple",
 
-                        answer: getRandomJapaneseForm(word),
+                        answer: getJapaneseWrittenForm(word),
 
                         image: word.image,
 
@@ -1074,7 +1103,7 @@
 
                         answer: word.romaji,
 
-                        hint: word.hiragana
+                        hint: getJapaneseWrittenForm(word)
 
                     });
 
@@ -1108,41 +1137,21 @@
 
 
         /* ========================================
-           GET RANDOM JAPANESE WRITING FORM
+           JAPANESE ANSWER CHOICES
 
-           Kanji when available.
-           Otherwise, hiragana or katakana.
-        ======================================== */
-
-        function getRandomJapaneseForm(word) {
-
-            const forms = [
-                word.kanji,
-                word.hiragana,
-                word.katakana
-            ].filter(Boolean);
-
-            return forms[
-                Math.floor(Math.random() * forms.length)
-            ];
-
-        }
-
-
-        /* ========================================
-           JAPANESE PICTURE ANSWER CHOICES
+           Every option uses its standard spelling.
         ======================================== */
 
         function getJapaneseChoices(correctWord) {
 
             const correctAnswer =
-                getRandomJapaneseForm(correctWord);
+                getJapaneseWrittenForm(correctWord);
 
             const otherAnswers = vocabulary
 
                 .filter(word => word !== correctWord)
 
-                .map(word => getRandomJapaneseForm(word));
+                .map(word => getJapaneseWrittenForm(word));
 
             const wrongAnswers =
                 shuffleArray(otherAnswers).slice(0, 3);
@@ -1733,9 +1742,7 @@
             });
 
 
-            /* ========================================
-               KEYBOARD TABS
-            ======================================== */
+            /* KEYBOARD TABS */
 
             const tabs = document.createElement("div");
 
@@ -1777,18 +1784,14 @@
             });
 
 
-            /* ========================================
-               KEYBOARD AREA
-            ======================================== */
+            /* KEYBOARD AREA */
 
             const keyboard = document.createElement("div");
 
             keyboard.className = "kana-keyboard";
 
 
-            /* ========================================
-               KEYBOARD TOOLS
-            ======================================== */
+            /* KEYBOARD TOOLS */
 
             const tools = document.createElement("div");
 
@@ -1853,9 +1856,7 @@
             content.appendChild(keyboardContainer);
 
 
-            /* ========================================
-               TOOL BUTTON EVENTS
-            ======================================== */
+            /* TOOL BUTTON EVENTS */
 
             document.getElementById("dakuten-button")
                 .addEventListener("click", () => {
