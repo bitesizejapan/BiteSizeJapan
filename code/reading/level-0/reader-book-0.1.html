@@ -165,14 +165,14 @@
 
         /* FLIPBOOK */
 
-       #flipbook {
+        #flipbook {
             margin: 25px auto 0;
             width: 90%;
             max-width: 1100px;
             height: 560px;
             filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
         }
-        
+
         .page {
             background-color: white;
             display: flex;
@@ -189,14 +189,15 @@
         /* PAGE NAVIGATION */
 
         #page-controls {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 35px;
-        margin: 25px auto 25px;
-        position: relative;
-        z-index: 1000;
-    }
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            margin: 25px auto 25px;
+            position: relative;
+            z-index: 1000;
+        }
+
         #page-controls button {
             background-color: #f3a6c8;
             color: white;
@@ -321,6 +322,13 @@
             justify-content: center !important;
             overflow: hidden !important;
             box-sizing: border-box !important;
+            filter: none !important;
+        }
+
+        /* Single Page fullscreen sizing */
+
+        #flipbook.single-layout:fullscreen {
+            width: min(90vw, 520px) !important;
         }
 
         #flipbook:fullscreen .stf__wrapper {
@@ -461,44 +469,26 @@
         // PAGE CATEGORIES
         // ========================================
 
-        // Pages that always remain visible.
-
-        const permanentPages = [
-            1,  // Cover
-            2,  // Title
-            34, // End
-            36  // Back Cover
-        ];
-
-        // Hiragana pages.
+        const permanentPages = [1, 2, 34, 36];
 
         const hiraganaPages = [
             3, 6, 9, 12, 15,
             18, 22, 26, 30
         ];
 
-        // Phonetic pages.
-
         const phoneticPages = [
             4, 7, 10, 13, 16,
             19, 23, 27, 31
         ];
-
-        // Romaji pages.
 
         const romajiPages = [
             5, 8, 11, 14, 17,
             20, 24, 28, 32
         ];
 
-        // English pages.
-
         const englishPages = [
             21, 25, 29, 33
         ];
-
-        // Flexible blank page.
-        // This page is inserted only when needed.
 
         const flexibleBlankPage = 35;
 
@@ -629,7 +619,7 @@
 
             const nextButton = document.getElementById("next-button");
 
-            const flipbookContainer = document.getElementById("flipbook");
+            const fullscreenButton = document.getElementById("fullscreen-button");
 
 
             let pageFlip = null;
@@ -716,11 +706,7 @@
                 const showEnglish = languageCheckboxes.english.checked;
 
 
-                // Build the visible pages in their original PDF order.
-
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-
-                    // Always include permanent pages.
 
                     if (permanentPages.includes(pageNumber)) {
 
@@ -729,8 +715,6 @@
                         continue;
 
                     }
-
-                    // Hiragana pages.
 
                     if (
                         showHiragana &&
@@ -743,8 +727,6 @@
 
                     }
 
-                    // Phonetic pages.
-
                     if (
                         showPhonetic &&
                         phoneticPages.includes(pageNumber)
@@ -756,8 +738,6 @@
 
                     }
 
-                    // Romaji pages.
-
                     if (
                         showRomaji &&
                         romajiPages.includes(pageNumber)
@@ -768,8 +748,6 @@
                         continue;
 
                     }
-
-                    // English pages.
 
                     if (
                         showEnglish &&
@@ -783,13 +761,7 @@
                 }
 
 
-                // ========================================
                 // FLEXIBLE BLANK PAGE
-                // ========================================
-
-                // The blank page is not included automatically.
-                // It is inserted before the back cover only when
-                // the selected page count would otherwise be odd.
 
                 if (pages.length % 2 !== 0) {
 
@@ -883,7 +855,7 @@
                 }
 
 
-                // Update reading progress.
+                // UPDATE READING PROGRESS
 
                 if (typeof ReadingTracker !== "undefined") {
 
@@ -921,7 +893,7 @@
                 currentPageIndex = pageToRestore;
 
 
-                // Destroy the previous flipbook.
+                // DESTROY PREVIOUS FLIPBOOK
 
                 if (pageFlip) {
 
@@ -934,11 +906,17 @@
                     const readerStage =
                         document.getElementById("reader-stage");
 
+                    const oldFlipbook =
+                        document.getElementById("flipbook");
+
                     const newFlipbook = document.createElement("div");
 
                     newFlipbook.id = "flipbook";
 
-                    readerStage.insertBefore(newFlipbook, pageControls);
+                    readerStage.replaceChild(
+                        newFlipbook,
+                        oldFlipbook
+                    );
 
                 }
 
@@ -946,17 +924,28 @@
                 const currentFlipbook =
                     document.getElementById("flipbook");
 
-                currentFlipbook.style.width = "90%";
+
+                // SET FLIPBOOK DIMENSIONS
+
+                currentFlipbook.classList.toggle(
+                    "single-layout",
+                    isSinglePage
+                );
+
+                currentFlipbook.style.width = isSinglePage
+                    ? "400px"
+                    : "90%";
 
                 currentFlipbook.style.height = "560px";
 
-                currentFlipbook.style.maxWidth = "1100px";
-
-                // Keep the book 10px lower.
+                currentFlipbook.style.maxWidth = isSinglePage
+                    ? "95%"
+                    : "1100px";
 
                 currentFlipbook.style.margin = mobileLayout.matches
                     ? "15px auto 0"
                     : "25px auto 0";
+
 
                 const thisRebuild = ++rebuildRequest;
 
@@ -966,6 +955,8 @@
                     if (thisRebuild !== rebuildRequest) return;
 
 
+                    // CREATE PAGEFLIP
+
                     pageFlip = new St.PageFlip(currentFlipbook, {
 
                         width: 400,
@@ -974,9 +965,9 @@
 
                         size: "stretch",
 
-                        minWidth: 300,
+                        minWidth: isSinglePage ? 280 : 300,
 
-                        maxWidth: 800,
+                        maxWidth: isSinglePage ? 400 : 800,
 
                         minHeight: 388,
 
@@ -991,7 +982,7 @@
                     });
 
 
-                    // Clone the selected PDF pages.
+                    // CLONE SELECTED PDF PAGES
 
                     const pagesForFlipbook =
                         visiblePageNumbers.map(function(originalPageNumber) {
@@ -1030,7 +1021,7 @@
                     window.pageFlipInstance = pageFlip;
 
 
-                    // Update counter when the book is flipped.
+                    // UPDATE COUNTER WHEN BOOK IS FLIPPED
 
                     pageFlip.on("flip", function(event) {
 
@@ -1145,9 +1136,6 @@
             // FULLSCREEN BUTTON
             // ========================================
 
-            const fullscreenButton =
-                document.getElementById("fullscreen-button");
-
             fullscreenButton.addEventListener("click", async function() {
 
                 const currentFlipbook =
@@ -1167,7 +1155,10 @@
 
                 } catch (error) {
 
-                    console.error("Fullscreen could not be opened.", error);
+                    console.error(
+                        "Fullscreen could not be opened.",
+                        error
+                    );
 
                 }
 
@@ -1175,7 +1166,7 @@
 
 
             // ========================================
-            // FULLSCREEN BUTTON LABEL
+            // FULLSCREEN BUTTON LABEL AND RESIZING
             // ========================================
 
             document.addEventListener("fullscreenchange", function() {
@@ -1184,6 +1175,12 @@
                     document.fullscreenElement
                         ? "⛶ Exit Fullscreen"
                         : "⛶ Fullscreen";
+
+                requestAnimationFrame(function() {
+
+                    window.dispatchEvent(new Event("resize"));
+
+                });
 
             });
 
@@ -1231,7 +1228,10 @@
 
             } catch (error) {
 
-                console.error("Could not load the shared header/footer.", error);
+                console.error(
+                    "Could not load the shared header/footer.",
+                    error
+                );
 
             }
 
