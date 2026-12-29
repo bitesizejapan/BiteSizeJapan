@@ -53,12 +53,16 @@
             margin: 10px 0 25px;
         }
 
-        /* READER CONTROLS */
+
+        /* ========================================
+           READER CONTROLS
+        ======================================== */
 
         #reader-controls {
             width: 90%;
             max-width: 1100px;
             margin: 0 auto;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -67,13 +71,18 @@
 
         .reading-progress-link {
             display: inline-block;
+
             color: #c75f86;
             background-color: #fce5ed;
+
             text-decoration: none;
+
             padding: 10px 20px;
             border-radius: 8px;
+
             font-size: 14px;
             font-weight: 800;
+
             transition: 0.2s;
             white-space: nowrap;
         }
@@ -82,7 +91,10 @@
             background-color: #f5d3e0;
         }
 
-        /* READING SETTINGS */
+
+        /* ========================================
+           READING SETTINGS
+        ======================================== */
 
         #reading-settings {
             display: flex;
@@ -92,12 +104,12 @@
             flex-wrap: wrap;
         }
 
+
         /* LANGUAGE CHECKBOXES */
 
         #language-controls {
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
         }
@@ -112,9 +124,11 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+
             font-size: 14px;
             font-weight: 700;
             color: #555;
+
             cursor: pointer;
             white-space: nowrap;
         }
@@ -122,6 +136,7 @@
         .language-option input {
             width: 17px;
             height: 17px;
+
             accent-color: #e88eae;
             cursor: pointer;
         }
@@ -130,43 +145,60 @@
             color: #c75f86;
         }
 
-        /* READING LAYOUT */
+
+        /* ========================================
+           READING LAYOUT
+        ======================================== */
 
         .reader-setting {
             display: flex;
             align-items: center;
             gap: 8px;
+
             font-size: 14px;
             font-weight: 700;
             color: #555;
+
             white-space: nowrap;
         }
 
         .reader-setting select {
             padding: 9px 12px;
+
             border: 1px solid #e8b4c9;
             border-radius: 8px;
+
             background: white;
             color: #555;
+
             font-family: inherit;
             font-size: 14px;
             font-weight: 700;
+
             cursor: pointer;
         }
 
-        /* FULLSCREEN BUTTON */
+
+        /* ========================================
+           FULLSCREEN BUTTON
+        ======================================== */
 
         #fullscreen-button {
             background-color: #f3a6c8;
             color: white;
+
             border: none;
+
             padding: 10px 18px;
             border-radius: 8px;
+
             font-family: inherit;
             font-size: 15px;
             font-weight: 700;
+
             cursor: pointer;
             transition: background-color 0.2s;
+
             white-space: nowrap;
         }
 
@@ -174,18 +206,26 @@
             background-color: #e58bb5;
         }
 
-        /* FLIPBOOK */
+
+        /* ========================================
+           FLIPBOOK
+        ======================================== */
 
         #flipbook {
             margin: 20px auto 25px;
+
             width: 90%;
             max-width: 1100px;
             height: 560px;
-            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
+
+            filter: drop-shadow(
+                0 8px 12px rgba(0, 0, 0, 0.12)
+            );
         }
 
         .page {
             background-color: white;
+
             display: flex;
             align-items: center;
             justify-content: center;
@@ -197,14 +237,19 @@
             object-fit: contain;
         }
 
-        /* PAGE NAVIGATION */
+
+        /* ========================================
+           PAGE NAVIGATION
+        ======================================== */
 
         #page-controls {
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 20px;
+
             margin: 25px auto 35px;
+
             position: relative;
             z-index: 1000;
         }
@@ -212,14 +257,19 @@
         #page-controls button {
             background-color: #f3a6c8;
             color: white;
+
             border: none;
+
             padding: 12px 24px;
             border-radius: 8px;
+
             font-family: inherit;
             font-size: 16px;
             font-weight: 700;
+
             cursor: pointer;
             transition: background-color 0.2s;
+
             position: relative;
             z-index: 1001;
         }
@@ -232,10 +282,14 @@
             font-size: 16px;
             font-weight: 800;
             color: #555;
+
             min-width: 110px;
         }
 
-        /* MOBILE */
+
+        /* ========================================
+           MOBILE
+        ======================================== */
 
         @media (max-width: 600px) {
 
@@ -314,19 +368,27 @@
 
         }
 
-        /* FULLSCREEN */
+
+        /* ========================================
+           FULLSCREEN
+        ======================================== */
 
         #flipbook:fullscreen {
             background-color: #f8f7fb;
+
             width: 100vw !important;
             height: 100vh !important;
+
             max-width: none !important;
             max-height: none !important;
+
             margin: 0 !important;
             padding: 0 !important;
+
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
+
             overflow: hidden !important;
             box-sizing: border-box !important;
         }
@@ -349,6 +411,7 @@
 
 </head>
 
+
 <body>
 
     <!-- SHARED WEBSITE HEADER -->
@@ -356,79 +419,151 @@
     <div id="site-header"></div>
 
 
-    <!-- READER AREA -->
+    <!-- ========================================
+         READER AREA
+    ======================================== -->
 
     <main id="reader-stage">
 
         <h1>Level 0 – Book 1: Hiragana (あ Row)</h1>
 
-        <p id="loading-message">Loading your book...</p>
+        <p id="loading-message">
+            Loading your book...
+        </p>
+
+
+        <!-- READER CONTROLS -->
 
         <div id="reader-controls">
 
             <a href="/BiteSizeJapan/code/reading/reading-progress.html"
                class="reading-progress-link">
+
                 Reading Progress
+
             </a>
 
+
             <div id="reading-settings">
+
 
                 <!-- LANGUAGE CHECKBOXES -->
 
                 <div id="language-controls">
 
-                    <span class="language-heading">Show:</span>
+                    <span class="language-heading">
+                        Show:
+                    </span>
+
 
                     <label class="language-option">
-                        <input type="checkbox" id="show-hiragana" checked>
+
+                        <input
+                            type="checkbox"
+                            id="show-hiragana"
+                            checked
+                        >
+
                         Hiragana
+
                     </label>
 
+
                     <label class="language-option">
-                        <input type="checkbox" id="show-phonetic" checked>
+
+                        <input
+                            type="checkbox"
+                            id="show-phonetic"
+                            checked
+                        >
+
                         Phonetic
+
                     </label>
 
+
                     <label class="language-option">
-                        <input type="checkbox" id="show-romaji" checked>
+
+                        <input
+                            type="checkbox"
+                            id="show-romaji"
+                            checked
+                        >
+
                         Romaji
+
                     </label>
 
+
                     <label class="language-option">
-                        <input type="checkbox" id="show-english" checked>
+
+                        <input
+                            type="checkbox"
+                            id="show-english"
+                            checked
+                        >
+
                         English
+
                     </label>
 
                 </div>
+
 
                 <!-- READING LAYOUT -->
 
                 <div class="reader-setting" id="layout-controls">
 
-                    <label for="reading-layout">Reading layout:</label>
+                    <label for="reading-layout">
+                        Reading layout:
+                    </label>
 
                     <select id="reading-layout">
-                        <option value="single">Single Page</option>
-                        <option value="double" selected>Double Page</option>
+
+                        <option value="single">
+                            Single Page
+                        </option>
+
+                        <option value="double" selected>
+                            Double Page
+                        </option>
+
                     </select>
 
                 </div>
 
             </div>
 
-            <button id="fullscreen-button">⛶ Fullscreen</button>
+
+            <!-- FULLSCREEN -->
+
+            <button id="fullscreen-button">
+                ⛶ Fullscreen
+            </button>
 
         </div>
 
+
+        <!-- FLIPBOOK -->
+
         <div id="flipbook"></div>
+
+
+        <!-- PAGE NAVIGATION -->
 
         <div id="page-controls">
 
-            <button id="previous-button">← Previous</button>
+            <button id="previous-button">
+                ← Previous
+            </button>
 
-            <span id="page-counter">Page 1</span>
+            <span id="page-counter">
+                Page 1
+            </span>
 
-            <button id="next-button">Next →</button>
+            <button id="next-button">
+                Next →
+            </button>
 
         </div>
 
@@ -440,9 +575,12 @@
     <div id="site-footer"></div>
 
 
-    <!-- PDF.JS LIBRARY -->
+    <!-- ========================================
+         PDF.JS LIBRARY
+    ======================================== -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 
     <!-- READING TRACKER -->
 
@@ -467,41 +605,67 @@
         // PAGE CATEGORIES
         // ========================================
 
-        // Pages that should always remain visible.
+        // Pages that always remain visible.
 
         const permanentPages = [
             1,  // Cover
             2,  // Title
-            35, // End
+            34, // End
+            35, // Blank
             36  // Back Cover
         ];
 
 
-        // Hiragana pages.
+        // ----------------------------------------
+        // PATTERN 1
+        // Pages 3–17
+        //
+        // Hiragana → Phonetic → Romaji
+        // Repeated 5 times.
+        // ----------------------------------------
 
         const hiraganaPages = [
-            3, 7, 11, 15, 19, 23, 27, 31
+
+            3, 6, 9, 12, 15,
+
+            // Pattern 2
+            18, 22, 26, 30
+
         ];
 
-
-        // Phonetic pages.
 
         const phoneticPages = [
-            4, 8, 12, 16, 20, 24, 28, 32
+
+            4, 7, 10, 13, 16,
+
+            // Pattern 2
+            19, 23, 27, 31
+
         ];
 
-
-        // Romaji pages.
 
         const romajiPages = [
-            5, 9, 13, 17, 21, 25, 29, 33
+
+            5, 8, 11, 14, 17,
+
+            // Pattern 2
+            20, 24, 28, 32
+
         ];
 
 
-        // English pages.
+        // ----------------------------------------
+        // PATTERN 2
+        // Pages 18–33
+        //
+        // Hiragana → Phonetic → Romaji → English
+        // Repeated 4 times.
+        // ----------------------------------------
 
         const englishPages = [
-            6, 10, 14, 18, 22, 26, 30, 34
+
+            21, 25, 29, 33
+
         ];
 
 
@@ -526,7 +690,7 @@
         };
 
 
-        // Load saved checkbox settings.
+        // LOAD SAVED PREFERENCES
 
         function loadLanguagePreferences() {
 
@@ -539,16 +703,37 @@
 
                 const preferences = JSON.parse(savedPreferences);
 
-                Object.keys(languageCheckboxes).forEach(function(language) {
 
-                    if (typeof preferences[language] === "boolean") {
+                if (typeof preferences.hiragana === "boolean") {
 
-                        languageCheckboxes[language].checked =
-                            preferences[language];
+                    languageCheckboxes.hiragana.checked =
+                        preferences.hiragana;
 
-                    }
+                }
 
-                });
+
+                if (typeof preferences.phonetic === "boolean") {
+
+                    languageCheckboxes.phonetic.checked =
+                        preferences.phonetic;
+
+                }
+
+
+                if (typeof preferences.romaji === "boolean") {
+
+                    languageCheckboxes.romaji.checked =
+                        preferences.romaji;
+
+                }
+
+
+                if (typeof preferences.english === "boolean") {
+
+                    languageCheckboxes.english.checked =
+                        preferences.english;
+
+                }
 
             } catch (error) {
 
@@ -562,18 +747,22 @@
         }
 
 
-        // Save checkbox settings.
+        // SAVE PREFERENCES
 
         function saveLanguagePreferences() {
 
-            const preferences = {};
+            const preferences = {
 
-            Object.keys(languageCheckboxes).forEach(function(language) {
+                hiragana: languageCheckboxes.hiragana.checked,
 
-                preferences[language] =
-                    languageCheckboxes[language].checked;
+                phonetic: languageCheckboxes.phonetic.checked,
 
-            });
+                romaji: languageCheckboxes.romaji.checked,
+
+                english: languageCheckboxes.english.checked
+
+            };
+
 
             try {
 
@@ -611,6 +800,7 @@
 
         pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
+
             console.log("Hiragana PDF loaded successfully!");
 
             console.log("Total pages:", pdf.numPages);
@@ -620,11 +810,15 @@
 
                 console.warn(
                     "Expected " + totalPages +
-                    " pages, but the PDF contains " + pdf.numPages + "."
+                    " pages, but the PDF contains " +
+                    pdf.numPages + "."
                 );
 
             }
 
+
+            const flipbookContainer =
+                document.getElementById("flipbook");
 
             const pageCounter =
                 document.getElementById("page-counter");
@@ -663,6 +857,7 @@
 
                 pageElement.className = "page";
 
+
                 const canvas = document.createElement("canvas");
 
                 const context = canvas.getContext("2d");
@@ -673,9 +868,11 @@
                     scale: scale
                 });
 
+
                 canvas.width = viewport.width;
 
                 canvas.height = viewport.height;
+
 
                 await page.render({
 
@@ -684,6 +881,7 @@
                     viewport: viewport
 
                 }).promise;
+
 
                 pageElement.appendChild(canvas);
 
@@ -717,6 +915,7 @@
 
                 const pages = [];
 
+
                 const showHiragana =
                     languageCheckboxes.hiragana.checked;
 
@@ -736,7 +935,8 @@
                     pageNumber++
                 ) {
 
-                    // Always include the cover, title, end, and back cover.
+
+                    // Always include permanent pages.
 
                     if (permanentPages.includes(pageNumber)) {
 
@@ -747,7 +947,7 @@
                     }
 
 
-                    // Include Hiragana pages if selected.
+                    // Hiragana pages.
 
                     if (
                         showHiragana &&
@@ -761,7 +961,7 @@
                     }
 
 
-                    // Include Phonetic pages if selected.
+                    // Phonetic pages.
 
                     if (
                         showPhonetic &&
@@ -775,7 +975,7 @@
                     }
 
 
-                    // Include Romaji pages if selected.
+                    // Romaji pages.
 
                     if (
                         showRomaji &&
@@ -789,7 +989,7 @@
                     }
 
 
-                    // Include English pages if selected.
+                    // English pages.
 
                     if (
                         showEnglish &&
@@ -801,6 +1001,7 @@
                     }
 
                 }
+
 
                 return pages;
 
@@ -814,6 +1015,7 @@
             function findVisiblePageIndex(originalPageNumber) {
 
                 let closestIndex = 0;
+
 
                 for (
                     let i = 0;
@@ -835,6 +1037,7 @@
 
                 }
 
+
                 return closestIndex;
 
             }
@@ -848,29 +1051,41 @@
 
                 if (visiblePageNumbers.length === 0) return;
 
+
                 const layout = getReadingLayout();
 
+
                 const firstIndex = Math.max(
+
                     0,
+
                     Math.min(
                         pageIndex,
                         visiblePageNumbers.length - 1
                     )
+
                 );
+
 
                 const firstOriginalPage =
                     visiblePageNumbers[firstIndex];
 
+
                 let lastIndex = firstIndex;
+
 
                 if (layout === "double") {
 
                     lastIndex = Math.min(
+
                         firstIndex + 1,
+
                         visiblePageNumbers.length - 1
+
                     );
 
                 }
+
 
                 const lastOriginalPage =
                     visiblePageNumbers[lastIndex];
@@ -892,14 +1107,18 @@
                 }
 
 
-                // Update reading progress.
+                // UPDATE READING TRACKER
 
                 if (typeof ReadingTracker !== "undefined") {
 
                     ReadingTracker.updateProgress(
+
                         bookId,
+
                         lastOriginalPage,
+
                         pdf.numPages
+
                     );
 
                 }
@@ -917,15 +1136,18 @@
 
                 const isSinglePage = layout === "single";
 
+
                 visiblePageNumbers = getVisiblePageNumbers();
+
 
                 const pageToRestore =
                     findVisiblePageIndex(startOriginalPage);
 
+
                 currentPageIndex = pageToRestore;
 
 
-                // Destroy the previous flipbook.
+                // DESTROY PREVIOUS FLIPBOOK
 
                 if (pageFlip) {
 
@@ -942,10 +1164,12 @@
                     const pageControls =
                         document.getElementById("page-controls");
 
+
                     const newFlipbook =
                         document.createElement("div");
 
                     newFlipbook.id = "flipbook";
+
 
                     readerStage.insertBefore(
                         newFlipbook,
@@ -955,17 +1179,17 @@
                 }
 
 
-                const flipbookContainer =
+                const currentFlipbook =
                     document.getElementById("flipbook");
 
 
-                flipbookContainer.style.width = "90%";
+                currentFlipbook.style.width = "90%";
 
-                flipbookContainer.style.height = "560px";
+                currentFlipbook.style.height = "560px";
 
-                flipbookContainer.style.maxWidth = "1100px";
+                currentFlipbook.style.maxWidth = "1100px";
 
-                flipbookContainer.style.margin = "20px auto 25px";
+                currentFlipbook.style.margin = "20px auto 25px";
 
 
                 const thisRebuild = ++rebuildRequest;
@@ -973,11 +1197,16 @@
 
                 requestAnimationFrame(function() {
 
+
                     if (thisRebuild !== rebuildRequest) return;
 
 
+                    // CREATE PAGEFLIP
+
                     pageFlip = new St.PageFlip(
-                        flipbookContainer,
+
+                        currentFlipbook,
+
                         {
 
                             width: 400,
@@ -1001,19 +1230,23 @@
                             mobileScrollSupport: false
 
                         }
+
                     );
 
 
-                    // Clone the selected PDF pages.
+                    // PREPARE VISIBLE PAGES
 
                     const pagesForFlipbook =
                         visiblePageNumbers.map(function(originalPageNumber) {
 
+
                             const originalPage =
                                 originalBookPages[originalPageNumber];
 
+
                             const clonedPage =
                                 originalPage.cloneNode(true);
+
 
                             const originalCanvas =
                                 originalPage.querySelector("canvas");
@@ -1035,17 +1268,20 @@
 
                             }
 
+
                             return clonedPage;
 
                         });
 
+
+                    // LOAD PAGES
 
                     pageFlip.loadFromHTML(pagesForFlipbook);
 
                     window.pageFlipInstance = pageFlip;
 
 
-                    // Update progress when the reader turns a page.
+                    // PAGE FLIP EVENT
 
                     pageFlip.on("flip", function(event) {
 
@@ -1055,6 +1291,8 @@
 
                     });
 
+
+                    // RESTORE CURRENT PAGE
 
                     pageFlip.turnToPage(pageToRestore);
 
@@ -1094,10 +1332,12 @@
 
             Object.values(languageCheckboxes).forEach(function(checkbox) {
 
+
                 checkbox.addEventListener("change", function() {
 
                     const originalPage =
                         visiblePageNumbers[currentPageIndex] || 1;
+
 
                     saveLanguagePreferences();
 
@@ -1157,16 +1397,21 @@
             document.getElementById("loading-message").textContent =
                 "Your book is ready!";
 
+
             console.log("Hiragana flipbook created successfully!");
+
 
         }).catch(function(error) {
 
+
             console.error("PDF loading failed:", error);
+
 
             document.getElementById("loading-message").textContent =
                 "Sorry, we couldn't load your book.";
 
         });
+
 
 
         // ========================================
@@ -1179,8 +1424,10 @@
 
         fullscreenButton.addEventListener("click", function() {
 
+
             const flipbook =
                 document.getElementById("flipbook");
+
 
             if (!document.fullscreenElement) {
 
@@ -1195,17 +1442,20 @@
         });
 
 
+
         // ========================================
         // FULLSCREEN BOOK SIZING
         // ========================================
 
         function updateFullscreenBookLayout() {
 
+
             const flipbook =
                 document.getElementById("flipbook");
 
             const pageFlip =
                 window.pageFlipInstance;
+
 
             if (!flipbook || !pageFlip) return;
 
@@ -1216,13 +1466,17 @@
 
             if (!isFullscreen) {
 
+
                 const settings = pageFlip.getSettings();
 
                 const isMobile =
                     window.matchMedia("(max-width: 600px)").matches;
 
-                const single = !isMobile &&
+
+                const single =
+                    !isMobile &&
                     document.getElementById("reading-layout").value === "single";
+
 
                 settings.minWidth = single ? 700 : 300;
 
@@ -1234,6 +1488,7 @@
                 const wrapper =
                     flipbook.querySelector(".stf__wrapper");
 
+
                 if (wrapper) {
 
                     wrapper.style.width = "";
@@ -1242,6 +1497,7 @@
 
                 }
 
+
                 pageFlip.update();
 
                 return;
@@ -1249,11 +1505,14 @@
             }
 
 
+
             const isMobile =
                 window.matchMedia("(max-width: 600px)").matches;
 
+
             const selectedLayout =
                 document.getElementById("reading-layout").value;
+
 
             const isSinglePage =
                 isMobile || selectedLayout === "single";
@@ -1265,22 +1524,33 @@
             const availableHeight =
                 Math.max(363, window.innerHeight - 48);
 
+
             const pageAspect = 400 / 518;
 
             const spreadFactor = isSinglePage ? 1 : 2;
 
 
             const fittedPageWidth = Math.min(
+
                 800,
+
                 availableWidth / spreadFactor,
+
                 availableHeight * pageAspect
+
             );
 
+
             const fittedPageHeight = Math.min(
+
                 1036,
+
                 availableHeight,
+
                 fittedPageWidth / pageAspect
+
             );
+
 
             const fittedBookWidth =
                 fittedPageWidth * spreadFactor;
@@ -1288,9 +1558,13 @@
 
             const settings = pageFlip.getSettings();
 
+
             settings.minWidth = isSinglePage
+
                 ? Math.ceil(flipbook.clientWidth / 2) + 1
+
                 : 300;
+
 
             settings.maxWidth = fittedPageWidth;
 
@@ -1299,6 +1573,7 @@
 
             const wrapper =
                 flipbook.querySelector(".stf__wrapper");
+
 
             if (wrapper) {
 
@@ -1322,11 +1597,13 @@
         }
 
 
+
         // ========================================
         // FULLSCREEN CHANGE EVENT
         // ========================================
 
         document.addEventListener("fullscreenchange", function() {
+
 
             if (document.fullscreenElement) {
 
@@ -1355,9 +1632,15 @@
     </script>
 
 
-    <!-- SHARED HEADER & FOOTER LOADER -->
+
+    <!-- ========================================
+         SHARED HEADER & FOOTER LOADER
+    ======================================== -->
 
     <script>
+
+
+        // LOAD HEADER
 
         fetch("/BiteSizeJapan/code/header-footer/header.html")
 
@@ -1376,6 +1659,9 @@
             })
 
             .then(data => {
+
+
+                // FIX SHARED NAVIGATION LINKS
 
                 data = data.replaceAll(
                     'href="index.html"',
@@ -1408,22 +1694,33 @@
                 );
 
 
-                document.getElementById("site-header").innerHTML = data;
+                document.getElementById("site-header").innerHTML =
+                    data;
 
 
-                // Highlight the current navigation item.
+                // HIGHLIGHT CURRENT NAVIGATION ITEM
 
-                document.querySelectorAll(".site-header nav a").forEach(link => {
+                document.querySelectorAll(
+                    ".site-header nav a"
+                ).forEach(link => {
+
 
                     const linkPath =
-                        new URL(link.href, window.location.origin).pathname;
+                        new URL(
+                            link.href,
+                            window.location.origin
+                        ).pathname;
+
 
                     if (
+
                         linkPath === window.location.pathname ||
+
                         (
                             linkPath === "/BiteSizeJapan/" &&
                             window.location.pathname.endsWith("/index.html")
                         )
+
                     ) {
 
                         link.classList.add("active");
@@ -1441,7 +1738,8 @@
             });
 
 
-        // Load shared footer.
+
+        // LOAD FOOTER
 
         fetch("/BiteSizeJapan/code/header-footer/footer.html")
 
@@ -1461,7 +1759,8 @@
 
             .then(data => {
 
-                document.getElementById("site-footer").innerHTML = data;
+                document.getElementById("site-footer").innerHTML =
+                    data;
 
             })
 
@@ -1470,6 +1769,7 @@
                 console.error("Footer loading error:", error);
 
             });
+
 
     </script>
 
