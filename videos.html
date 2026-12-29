@@ -7,9 +7,9 @@
 
     <title>Videos | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./../../uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/BiteSizeJapan/uploads/images/logo.png?v=2">
 
-    <link rel="stylesheet" href="code/header-footer/header-footer.css">
+    <link rel="stylesheet" href="/BiteSizeJapan/code/header-footer/header-footer.css">
 
     <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1099,28 +1099,32 @@
 
         // Load website header
 
-        fetch("../header-footer/header.html")
+        fetch("/BiteSizeJapan/code/header-footer/header.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/header.html");
+                    throw new Error("Could not load the shared header");
                 }
                 return response.text();
             })
             .then(data => {
-            data = data.replaceAll('href="about.html"', 'href="../../code/navigation/about.html"');
-            data = data.replaceAll('href="study.html"', 'href="../../code/navigation/study.html"');
-            data = data.replaceAll('href="printables.html"', 'href="../../code/navigation/printables.html"');
-            data = data.replaceAll('href="videos.html"', 'href="../../code/navigation/videos.html"');
-            data = data.replaceAll('href="library.html"', 'href="../../code/navigation/library.html"');
-            data = data.replaceAll('href="../../index.html"', 'href="../../index.html"');
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
-
-                const currentPage = window.location.pathname.split("/").pop();
+                const pageLinks = {
+                    "Home": "/BiteSizeJapan/",
+                    "Library": "/BiteSizeJapan/library.html",
+                    "Videos": "/BiteSizeJapan/videos.html",
+                    "Printables": "/BiteSizeJapan/printables.html",
+                    "Study": "/BiteSizeJapan/study.html",
+                    "About": "/BiteSizeJapan/about.html"
+                };
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
-                    if (link.getAttribute("href") === currentPage) {
+                    const label = link.textContent.trim();
+                    if (pageLinks[label]) {
+                        link.href = pageLinks[label];
+                    }
+
+                    if (new URL(link.href, window.location.origin).pathname === window.location.pathname) {
                         link.classList.add("active");
                     }
                 });
@@ -1130,10 +1134,10 @@
 
         // Load website footer
 
-        fetch("../header-footer/footer.html")
+        fetch("/BiteSizeJapan/code/header-footer/footer.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/footer.html");
+                    throw new Error("Could not load the shared footer");
                 }
                 return response.text();
             })
