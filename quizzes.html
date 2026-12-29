@@ -104,11 +104,6 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
         }
 
-        .quiz-icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
         .quiz-card h3 {
             color: #444;
             font-size: 21px;
@@ -121,18 +116,6 @@
             line-height: 1.6;
             margin: 0 0 18px;
             flex-grow: 1;
-        }
-
-        .quiz-tag {
-            display: inline-block;
-            align-self: flex-start;
-            background: #fceaf1;
-            color: #c75f86;
-            font-size: 12px;
-            font-weight: 800;
-            padding: 5px 11px;
-            border-radius: 20px;
-            margin-bottom: 15px;
         }
 
         .quiz-button {
@@ -149,6 +132,20 @@
 
         .quiz-button:hover {
             background: #c75f86;
+        }
+
+        /* QUIZ TAG */
+
+        .quiz-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: #fceaf1;
+            color: #c75f86;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 20px;
+            margin-bottom: 15px;
         }
 
         /* LEVEL 1 BOOK CAROUSEL */
@@ -185,11 +182,6 @@
             text-align: center;
         }
 
-        .book-icon {
-            font-size: 48px;
-            margin-bottom: 12px;
-        }
-
         .book-card h3 {
             font-size: 25px;
             color: #444;
@@ -203,26 +195,26 @@
             margin-bottom: 22px;
         }
 
+        /* VERTICAL QUIZ LINKS */
+
         .book-quiz-links {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            display: flex;
+            flex-direction: column;
             gap: 12px;
             width: 100%;
-            max-width: 600px;
+            max-width: 450px;
         }
 
         .book-quiz-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 18px 12px;
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
             background: #fff5f8;
             border: 2px solid #f6dce6;
             border-radius: 14px;
             color: #c75f86;
             text-decoration: none;
+            font-size: 16px;
             font-weight: 800;
             transition: background 0.2s, border-color 0.2s, transform 0.2s;
         }
@@ -230,15 +222,7 @@
         .book-quiz-link:hover {
             background: #fceaf1;
             border-color: #e88eae;
-            transform: translateY(-3px);
-        }
-
-        .book-quiz-link span:first-child {
-            font-size: 25px;
-        }
-
-        .book-quiz-link span:last-child {
-            font-size: 15px;
+            transform: translateY(-2px);
         }
 
         /* CAROUSEL CONTROLS */
@@ -346,10 +330,6 @@
                 padding: 25px 18px;
             }
 
-            .book-quiz-links {
-                grid-template-columns: 1fr;
-            }
-
         }
 
     </style>
@@ -393,8 +373,6 @@
 
                 <div class="quiz-card">
 
-                    <div class="quiz-icon">🔤</div>
-
                     <h3>Hiragana Recognition</h3>
 
                     <p>
@@ -410,8 +388,6 @@
 
 
                 <div class="quiz-card">
-
-                    <div class="quiz-icon">📖</div>
 
                     <h3>Hiragana Reading</h3>
 
@@ -443,8 +419,6 @@
 
                 <div class="quiz-card">
 
-                    <div class="quiz-icon">🔤</div>
-
                     <h3>Katakana Recognition</h3>
 
                     <p>
@@ -460,8 +434,6 @@
 
 
                 <div class="quiz-card">
-
-                    <div class="quiz-icon">📖</div>
 
                     <h3>Katakana Reading</h3>
 
@@ -485,7 +457,7 @@
         <section class="quiz-section">
 
             <div class="section-heading">
-                <h2>📚 Level 1 – Book Quizzes</h2>
+                <h2>Level 1 – Book Quizzes</h2>
                 <div class="section-line"></div>
             </div>
 
@@ -498,8 +470,6 @@
 
                     <div class="book-card">
 
-                        <div class="book-icon">🌈</div>
-
                         <span class="quiz-tag">Level 1 · Book 1</span>
 
                         <h3>Rainbow</h3>
@@ -511,14 +481,14 @@
                         <div class="book-quiz-links">
 
                             <a href="quiz-1.1/vocabulary-quiz.html" class="book-quiz-link">
-                                <span>📝</span>
-                                <span>Vocabulary Quiz</span>
+                                Vocabulary Quiz
                             </a>
 
                             <a href="quiz-1.1/grammar-quiz.html" class="book-quiz-link">
-                                <span>✏️</span>
-                                <span>Grammar Quiz</span>
+                                Grammar Quiz
                             </a>
+
+                            <!-- ADD READING COMPREHENSION HERE WHEN AVAILABLE -->
 
                         </div>
 
