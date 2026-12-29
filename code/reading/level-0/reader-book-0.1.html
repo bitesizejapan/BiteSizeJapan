@@ -163,6 +163,15 @@
             background-color: #e58bb5;
         }
 
+        /* FLIPBOOK SHELL */
+
+        #flipbook-shell {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         /* FLIPBOOK */
 
         #flipbook {
@@ -307,42 +316,34 @@
 
         }
 
-        /* FULLSCREEN */
+        /* FULLSCREEN SHELL */
 
-        #flipbook:fullscreen {
-            background-color: #f8f7fb;
+        #flipbook-shell:fullscreen {
             width: 100vw !important;
             height: 100vh !important;
+            background-color: #f8f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* DOUBLE PAGE FULLSCREEN */
+
+        #flipbook-shell:fullscreen #flipbook {
+            width: min(90vw, 1100px) !important;
+            height: min(90vh, 900px) !important;
             max-width: none !important;
-            max-height: none !important;
             margin: 0 !important;
-            padding: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            overflow: hidden !important;
-            box-sizing: border-box !important;
             filter: none !important;
         }
 
-        /* Single Page fullscreen sizing */
+        /* SINGLE PAGE FULLSCREEN */
 
-        #flipbook.single-layout:fullscreen {
-            width: min(90vw, 520px) !important;
-        }
-
-        #flipbook:fullscreen .stf__wrapper {
-            flex: 0 0 auto !important;
-            margin: 0 auto !important;
-            position: relative !important;
-        }
-
-        #flipbook:fullscreen .stf__block {
-            margin: 0 !important;
-        }
-
-        #flipbook:fullscreen .stf__item {
-            box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+        #flipbook-shell:fullscreen #flipbook.single-layout {
+            width: min(90vw, 400px) !important;
         }
 
     </style>
@@ -419,7 +420,15 @@
 
         </div>
 
-        <div id="flipbook"></div>
+
+        <!-- FLIPBOOK SHELL -->
+
+        <div id="flipbook-shell">
+
+            <div id="flipbook"></div>
+
+        </div>
+
 
         <!-- PAGE NAVIGATION -->
 
@@ -620,6 +629,8 @@
             const nextButton = document.getElementById("next-button");
 
             const fullscreenButton = document.getElementById("fullscreen-button");
+
+            const flipbookShell = document.getElementById("flipbook-shell");
 
 
             let pageFlip = null;
@@ -903,34 +914,23 @@
 
                     window.pageFlipInstance = null;
 
-                    const readerStage =
-                        document.getElementById("reader-stage");
-
-                    const oldFlipbook =
-                        document.getElementById("flipbook");
-
-                    const newFlipbook = document.createElement("div");
-
-                    newFlipbook.id = "flipbook";
-
-                    readerStage.replaceChild(
-                        newFlipbook,
-                        oldFlipbook
-                    );
-
                 }
 
+
+                // REUSE THE EXISTING CONTAINER
 
                 const currentFlipbook =
                     document.getElementById("flipbook");
 
-
-                // SET FLIPBOOK DIMENSIONS
+                currentFlipbook.innerHTML = "";
 
                 currentFlipbook.classList.toggle(
                     "single-layout",
                     isSinglePage
                 );
+
+
+                // SET FLIPBOOK DIMENSIONS
 
                 currentFlipbook.style.width = isSinglePage
                     ? "400px"
@@ -965,9 +965,9 @@
 
                         size: "stretch",
 
-                        minWidth: isSinglePage ? 280 : 300,
+                        minWidth: 280,
 
-                        maxWidth: isSinglePage ? 400 : 800,
+                        maxWidth: 800,
 
                         minHeight: 388,
 
@@ -1138,14 +1138,11 @@
 
             fullscreenButton.addEventListener("click", async function() {
 
-                const currentFlipbook =
-                    document.getElementById("flipbook");
-
                 try {
 
                     if (!document.fullscreenElement) {
 
-                        await currentFlipbook.requestFullscreen();
+                        await flipbookShell.requestFullscreen();
 
                     } else {
 
@@ -1166,7 +1163,7 @@
 
 
             // ========================================
-            // FULLSCREEN BUTTON LABEL AND RESIZING
+            // FULLSCREEN CHANGE
             // ========================================
 
             document.addEventListener("fullscreenchange", function() {
@@ -1176,11 +1173,20 @@
                         ? "⛶ Exit Fullscreen"
                         : "⛶ Fullscreen";
 
-                requestAnimationFrame(function() {
 
-                    window.dispatchEvent(new Event("resize"));
+                // Preserve the current reading position.
 
-                });
+                const originalPage =
+                    visiblePageNumbers[currentPageIndex] || 1;
+
+
+                // Rebuild after the fullscreen dimensions settle.
+
+                setTimeout(function() {
+
+                    createFlipbook(originalPage);
+
+                }, 150);
 
             });
 
