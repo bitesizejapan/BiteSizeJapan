@@ -762,18 +762,127 @@
 
         /* ========================================
            LOAD HEADER AND FOOTER
+
+           Resolve relative links and image paths
+           from the actual locations of header.html
+           and footer.html.
+
+           This prevents links from accidentally
+           pointing inside the quiz folder.
         ======================================== */
 
-        fetch("../header.html")
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("header").innerHTML = data;
+        function fixSharedPaths(container, sourcePath) {
+
+            container.querySelectorAll("[href], [src]").forEach(element => {
+
+                ["href", "src"].forEach(attribute => {
+
+                    const value = element.getAttribute(attribute);
+
+                    if (!value) return;
+
+                    const trimmedValue = value.trim();
+
+                    // Leave anchors and special links alone.
+                    if (
+                        trimmedValue.startsWith("#") ||
+                        trimmedValue.startsWith("mailto:") ||
+                        trimmedValue.startsWith("tel:") ||
+                        trimmedValue.startsWith("javascript:") ||
+                        trimmedValue.startsWith("data:") ||
+                        trimmedValue.startsWith("blob:")
+                    ) {
+                        return;
+                    }
+
+                    try {
+
+                        // Resolve the path from header.html or footer.html.
+                        const sourceURL = new URL(
+                            sourcePath,
+                            window.location.href
+                        );
+
+                        const correctedURL = new URL(
+                            trimmedValue,
+                            sourceURL
+                        );
+
+                        element.setAttribute(
+                            attribute,
+                            correctedURL.href
+                        );
+
+                    } catch (error) {
+
+                        console.error(
+                            "Could not correct shared path:",
+                            trimmedValue,
+                            error
+                        );
+
+                    }
+
+                });
+
             });
 
-        fetch("../footer.html")
-            .then(response => response.text())
+        }
+
+
+        /* LOAD SHARED HEADER */
+
+        fetch("../header.html")
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Could not load header.html");
+                }
+
+                return response.text();
+
+            })
             .then(data => {
-                document.getElementById("footer").innerHTML = data;
+
+                const header = document.getElementById("header");
+
+                header.innerHTML = data;
+
+                fixSharedPaths(header, "../header.html");
+
+            })
+            .catch(error => {
+
+                console.error("Header loading error:", error);
+
+            });
+
+
+        /* LOAD SHARED FOOTER */
+
+        fetch("../footer.html")
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Could not load footer.html");
+                }
+
+                return response.text();
+
+            })
+            .then(data => {
+
+                const footer = document.getElementById("footer");
+
+                footer.innerHTML = data;
+
+                fixSharedPaths(footer, "../footer.html");
+
+            })
+            .catch(error => {
+
+                console.error("Footer loading error:", error);
+
             });
 
 
@@ -939,9 +1048,7 @@
                 document.getElementById("category-romaji").checked;
 
 
-            /* ========================================
-               KANJI QUESTIONS
-            ======================================== */
+            /* KANJI QUESTIONS */
 
             if (useKanji) {
 
@@ -968,15 +1075,13 @@
             }
 
 
-            /* ========================================
-               KANA QUESTIONS
-            ======================================== */
+            /* KANA QUESTIONS */
 
             if (useKana) {
 
                 vocabulary.forEach(word => {
 
-                    /* HIRAGANA TYPING */
+                    // HIRAGANA TYPING
 
                     if (word.hiragana) {
 
@@ -999,9 +1104,8 @@
                     }
 
 
-                    /* KATAKANA TYPING
-                       Only orange uses katakana.
-                    */
+                    // KATAKANA TYPING
+                    // Only orange uses katakana.
 
                     if (word.katakana) {
 
@@ -1026,13 +1130,7 @@
                 });
 
 
-                /* ========================================
-                   KANA RECOGNITION
-
-                   Uses the standard Japanese spelling:
-                   Hiragana for other colors.
-                   Katakana for orange.
-                ======================================== */
+                // KANA RECOGNITION
 
                 vocabulary.forEach(word => {
 
@@ -1053,12 +1151,7 @@
                 });
 
 
-                /* ========================================
-                   PICTURE RECOGNITION
-
-                   Hiragana for other colors.
-                   Katakana for orange.
-                ======================================== */
+                // PICTURE RECOGNITION
 
                 vocabulary.forEach(word => {
 
@@ -1083,9 +1176,7 @@
             }
 
 
-            /* ========================================
-               ROMAJI QUESTIONS
-            ======================================== */
+            /* ROMAJI QUESTIONS */
 
             if (useRomaji) {
 
@@ -1270,9 +1361,7 @@
             `;
 
 
-            /* ========================================
-               ONLY SHOW PICTURES FOR PICTURE QUESTIONS
-            ======================================== */
+            // ONLY SHOW PICTURES FOR PICTURE QUESTIONS
 
             if (
                 question.category === "Picture Recognition" &&
@@ -1291,9 +1380,7 @@
             }
 
 
-            /* ========================================
-               MULTIPLE CHOICE
-            ======================================== */
+            // MULTIPLE CHOICE
 
             if (question.type === "multiple") {
 
@@ -1320,9 +1407,7 @@
             }
 
 
-            /* ========================================
-               TYPED ANSWER
-            ======================================== */
+            // TYPED ANSWER
 
             if (question.type === "typed") {
 
@@ -1378,9 +1463,7 @@
             content.innerHTML = html;
 
 
-            /* ========================================
-               CREATE JAPANESE KEYBOARD
-            ======================================== */
+            // CREATE JAPANESE KEYBOARD
 
             if (
                 question.type === "typed" &&
@@ -1498,7 +1581,7 @@
             input.disabled = true;
 
 
-            /* DISABLE KEYBOARD BUTTONS */
+            // DISABLE KEYBOARD BUTTONS
 
             document.querySelectorAll(
                 ".keyboard-tool, .kana-key, .keyboard-tab"
@@ -1704,7 +1787,7 @@
                 document.getElementById("question-content");
 
 
-            /* COLLAPSIBLE TOGGLE BUTTON */
+            // COLLAPSIBLE TOGGLE BUTTON
 
             const toggle = document.createElement("button");
 
@@ -1715,7 +1798,7 @@
             toggle.textContent = "＋ Show Japanese Keyboard";
 
 
-            /* KEYBOARD CONTAINER */
+            // KEYBOARD CONTAINER
 
             const keyboardContainer =
                 document.createElement("div");
@@ -1724,7 +1807,7 @@
                 "keyboard-container collapsed";
 
 
-            /* TOGGLE OPEN AND CLOSED */
+            // TOGGLE OPEN AND CLOSED
 
             toggle.addEventListener("click", () => {
 
@@ -1742,7 +1825,7 @@
             });
 
 
-            /* KEYBOARD TABS */
+            // KEYBOARD TABS
 
             const tabs = document.createElement("div");
 
@@ -1784,14 +1867,14 @@
             });
 
 
-            /* KEYBOARD AREA */
+            // KEYBOARD AREA
 
             const keyboard = document.createElement("div");
 
             keyboard.className = "kana-keyboard";
 
 
-            /* KEYBOARD TOOLS */
+            // KEYBOARD TOOLS
 
             const tools = document.createElement("div");
 
@@ -1856,7 +1939,7 @@
             content.appendChild(keyboardContainer);
 
 
-            /* TOOL BUTTON EVENTS */
+            // TOOL BUTTON EVENTS
 
             document.getElementById("dakuten-button")
                 .addEventListener("click", () => {
@@ -1932,7 +2015,7 @@
             });
 
 
-            /* ん / ン */
+            // ん / ン
 
             const finalKey = document.createElement("button");
 
@@ -1950,7 +2033,7 @@
             keyboard.appendChild(finalKey);
 
 
-            /* UPDATE ACTIVE TAB */
+            // UPDATE ACTIVE TAB
 
             document.querySelectorAll(".keyboard-tab").forEach(tab => {
 
