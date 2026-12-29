@@ -454,6 +454,45 @@
         letter-spacing: 1px;
     }
 
+
+    /* LEVEL 2 BOOK COVERS */
+
+    .level-2-cover {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        color: white;
+        background: linear-gradient(145deg, #e88eae, #b96f9d);
+    }
+
+    .level-2-cover.greetings-cover {
+        background: linear-gradient(145deg, #8fcbd8, #659ebd);
+    }
+
+    .level-2-cover .cover-brand {
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin-bottom: 22px;
+        opacity: 0.9;
+    }
+
+    .level-2-cover strong {
+        font-size: 22px;
+        line-height: 1.15;
+    }
+
+    .level-2-cover small {
+        font-size: 11px;
+        margin-top: 12px;
+        font-weight: 700;
+    }
+
     /* BOOK POPUP */
 
     .book-popup {
@@ -777,12 +816,17 @@
 
             <!-- FIRST MEETING -->
 
-            <div class="book-card coming-soon"
+            <div class="book-card"
+                 data-book-id="book-2-1"
+                 data-title="First Meeting"
                  data-search="level 2 book 2.1 first meeting introductions">
 
-                <div class="coming-soon-cover">
-                    👋
-                    <span>COMING SOON</span>
+                <div class="book-cover">
+                    <div class="level-2-cover">
+                        <span class="cover-brand">BITE SIZE JAPAN</span>
+                        <strong>First<br>Meeting</strong>
+                        <small>LEVEL 2 • BOOK 1</small>
+                    </div>
                 </div>
 
                 <div class="book-info">
@@ -797,9 +841,7 @@
                         Level 2 • Book 1
                     </span>
 
-                    <span class="coming-soon-badge">
-                        COMING SOON
-                    </span>
+                    <span class="book-read-badge-placeholder"></span>
 
                 </div>
 
@@ -807,12 +849,17 @@
 
             <!-- GREETINGS -->
 
-            <div class="book-card coming-soon"
+            <div class="book-card"
+                 data-book-id="book-2-2"
+                 data-title="Greetings"
                  data-search="level 2 book 2.2 greetings hello good morning">
 
-                <div class="coming-soon-cover">
-                    💬
-                    <span>COMING SOON</span>
+                <div class="book-cover">
+                    <div class="level-2-cover greetings-cover">
+                        <span class="cover-brand">BITE SIZE JAPAN</span>
+                        <strong>Greetings</strong>
+                        <small>LEVEL 2 • BOOK 2</small>
+                    </div>
                 </div>
 
                 <div class="book-info">
@@ -827,9 +874,7 @@
                         Level 2 • Book 2
                     </span>
 
-                    <span class="coming-soon-badge">
-                        COMING SOON
-                    </span>
+                    <span class="book-read-badge-placeholder"></span>
 
                 </div>
 
@@ -892,6 +937,20 @@
             pages: "See book",
             topics: "Basic colors and color vocabulary",
             reader: "/BiteSizeJapan/code/reading/level-1/reader-book-1.1.html"
+        },
+
+        "First Meeting": {
+            difficulty: "Beginner",
+            pages: "40",
+            topics: "Introductions and meeting someone new",
+            reader: "/BiteSizeJapan/code/reading/level-2/reader-book-2.1.html"
+        },
+
+        "Greetings": {
+            difficulty: "Beginner",
+            pages: "31",
+            topics: "Common Japanese greetings and everyday expressions",
+            reader: "/BiteSizeJapan/code/reading/level-2/reader-book-2.2.html"
         }
 
     };
@@ -1010,11 +1069,18 @@
 
             if (!info) return;
 
-            const cover = card.querySelector(".book-cover img").src;
+            const coverImage = card.querySelector(".book-cover img");
+
+            if (coverImage) {
+                document.getElementById("popupCover").src = coverImage.src;
+                document.getElementById("popupCover").style.display = "block";
+            } else {
+                document.getElementById("popupCover").style.display = "none";
+            }
+
             const description = card.querySelector(".book-info p").textContent.trim();
             const bookNumber = card.querySelector(".level").textContent.trim();
 
-            document.getElementById("popupCover").src = cover;
             document.getElementById("popupTitle").textContent = title;
             document.getElementById("popupBookNumber").textContent = bookNumber;
             document.getElementById("popupDescription").textContent = description;
