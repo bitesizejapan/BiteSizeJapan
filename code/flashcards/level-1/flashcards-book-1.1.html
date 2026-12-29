@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rainbow Flashcards | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../uploads/images/logo.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../header-footer/header-footer.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background: #f8f7fb;
+            color: #444;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c75f86;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .level-label {
+            display: inline-block;
+            background: #fce8f0;
+            color: #c75f86;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        /* LANGUAGE SETTINGS */
+
+        .settings {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            text-align: left;
+        }
+
+        .setting-group label {
+            font-weight: 800;
+            color: #c75f86;
+            font-size: 14px;
+        }
+
+        select {
+            padding: 11px 15px;
+            border: 1px solid #e8cbd7;
+            border-radius: 10px;
+            background: white;
+            font-family: inherit;
+            font-size: 15px;
+            min-width: 175px;
+            color: #555;
+        }
+
+        select:focus {
+            outline: 2px solid #e88eae;
+            outline-offset: 2px;
+        }
+
+        /* FLASHCARD */
+
+        .card-area {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
+            margin: 0 auto 25px;
+        }
+
+        .flashcard {
+            width: min(600px, 90vw);
+            height: 360px;
+            cursor: pointer;
+            perspective: 1200px;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .flashcard.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard.no-transition .card-inner {
+            transition: none;
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-radius: 22px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 8px 25px rgba(190, 125, 155, 0.15);
+        }
+
+        .card-front {
+            background: white;
+            border: 3px solid #f1cbd9;
+        }
+
+        .card-back {
+            background: #edf5fc;
+            border: 3px solid #c9dff2;
+            transform: rotateY(180deg);
+        }
+
+        .card-label {
+            color: #c75f86;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .card-back .card-label {
+            color: #6995bd;
+        }
+
+        .card-word {
+            font-size: clamp(45px, 9vw, 90px);
+            font-weight: 800;
+            color: #444;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
+        .card-back .card-word {
+            color: #527da5;
+        }
+
+        .card-hint {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 25px;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 15px 0 25px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s ease;
+        }
+
+        .nav-button {
+            background: #e88eae;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 800;
+            min-width: 115px;
+        }
+
+        .nav-button:hover {
+            background: #c75f86;
+            transform: translateY(-2px);
+        }
+
+        .progress {
+            color: #888;
+            font-weight: 800;
+            min-width: 75px;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .action-button {
+            background: white;
+            border: 1px solid #e8cbd7;
+            color: #c75f86;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .action-button:hover {
+            background: #fceaf1;
+        }
+
+        /* STUDY TIP */
+
+        .tip {
+            display: inline-block;
+            background: #edf5fc;
+            color: #6689a9;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        /* SMALL SCREEN FLASHCARDS */
+
+        @media (max-width: 700px) {
+
+            .page-container {
+                margin-top: 30px;
+            }
+
+            .flashcard {
+                width: 90vw;
+                height: 320px;
+            }
+
+            .card-face {
+                padding: 20px;
+            }
+
+            .card-word {
+                font-size: clamp(40px, 12vw, 70px);
+            }
+
+            .navigation {
+                gap: 8px;
+            }
+
+            .nav-button {
+                min-width: 95px;
+                padding: 11px 15px;
+            }
+
+            .settings {
+                gap: 15px;
+            }
+
+            .setting-group {
+                width: min(175px, 42vw);
+            }
+
+            select {
+                min-width: 0;
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="page-container">
+
+        <span class="level-label">Level 1 · Book 1</span>
+
+        <h1>Rainbow Flashcards</h1>
+
+        <p class="subtitle">
+            Practice recognizing and remembering Japanese color vocabulary!
+        </p>
+
+        <!-- LANGUAGE SETTINGS -->
+
+        <div class="settings">
+
+            <div class="setting-group">
+
+                <label for="frontLanguage">Front of Card</label>
+
+                <select id="frontLanguage">
+                    <option value="english">English</option>
+                    <option value="kana">Kana</option>
+                    <option value="kanji">Kanji</option>
+                    <option value="romaji">Romaji</option>
+                </select>
+
+            </div>
+
+            <div class="setting-group">
+
+                <label for="backLanguage">Back of Card</label>
+
+                <select id="backLanguage">
+                    <option value="kana">Kana</option>
+                    <option value="kanji">Kanji</option>
+                    <option value="english">English</option>
+                    <option value="romaji">Romaji</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- FLASHCARD -->
+
+        <div class="card-area">
+
+            <div class="flashcard" id="flashcard">
+
+                <div class="card-inner">
+
+                    <div class="card-face card-front">
+
+                        <div class="card-label" id="frontLabel">
+                            English
+                        </div>
+
+                        <div class="card-word" id="frontWord">
+                            Red
+                        </div>
+
+                        <div class="card-hint">
+                            Click to reveal answer
+                        </div>
+
+                    </div>
+
+                    <div class="card-face card-back">
+
+                        <div class="card-label" id="backLabel">
+                            Kana
+                        </div>
+
+                        <div class="card-word" id="backWord">
+                            あか
+                        </div>
+
+                        <div class="card-hint">
+                            Click to return
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <button type="button" class="nav-button" id="previousButton">
+                ← Previous
+            </button>
+
+            <span class="progress" id="progress">
+                1 / 7
+            </span>
+
+            <button type="button" class="nav-button" id="nextButton">
+                Next →
+            </button>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-buttons">
+
+            <button type="button" class="action-button" id="shuffleButton">
+                Shuffle
+            </button>
+
+            <button type="button" class="action-button" id="restartButton">
+                Restart
+            </button>
+
+        </div>
+
+        <div class="tip">
+            Try recognizing the Japanese word before revealing its English meaning!
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+
+    <script>
+
+        // RAINBOW VOCABULARY
+
+        const colorCards = [
+
+            {
+                english: "Rainbow",
+                kana: "にじ",
+                kanji: "虹",
+                romaji: "niji"
+            },
+
+            {
+                english: "Red",
+                kana: "あか",
+                kanji: "赤",
+                romaji: "aka"
+            },
+
+            {
+                english: "Orange",
+                kana: "オレンジ",
+                kanji: null,
+                romaji: "orenji"
+            },
+
+            {
+                english: "Yellow",
+                kana: "きいろ",
+                kanji: "黄色",
+                romaji: "kiiro"
+            },
+
+            {
+                english: "Green",
+                kana: "みどり",
+                kanji: "緑",
+                romaji: "midori"
+            },
+
+            {
+                english: "Blue",
+                kana: "あお",
+                kanji: "青",
+                romaji: "ao"
+            },
+
+            {
+                english: "Purple",
+                kana: "むらさき",
+                kanji: "紫",
+                romaji: "murasaki"
+            }
+
+        ];
+
+
+        // PAGE ELEMENTS
+
+        const flashcard = document.getElementById("flashcard");
+
+        const frontWord = document.getElementById("frontWord");
+        const backWord = document.getElementById("backWord");
+
+        const frontLabel = document.getElementById("frontLabel");
+        const backLabel = document.getElementById("backLabel");
+
+        const frontLanguage = document.getElementById("frontLanguage");
+        const backLanguage = document.getElementById("backLanguage");
+
+        const progress = document.getElementById("progress");
+
+
+        // FLASHCARD VARIABLES
+
+        let cards = [...colorCards];
+
+        let currentIndex = 0;
+
+        let isFlipped = false;
+
+
+        // GET DISPLAY VALUE
+
+        function getCardValue(card, language) {
+
+            if (language === "kanji") {
+
+                return card.kanji || card.kana;
+
+            }
+
+            return card[language];
+
+        }
+
+
+        // GET DISPLAY LABEL
+
+        function getLanguageLabel(language) {
+
+            const labels = {
+                english: "English",
+                kana: "Kana",
+                kanji: "Kanji",
+                romaji: "Romaji"
+            };
+
+            return labels[language];
+
+        }
+
+
+        // UPDATE CARD
+
+        function updateCard() {
+
+            const card = cards[currentIndex];
+
+            frontWord.textContent = getCardValue(
+                card,
+                frontLanguage.value
+            );
+
+            backWord.textContent = getCardValue(
+                card,
+                backLanguage.value
+            );
+
+            frontLabel.textContent = getLanguageLabel(
+                frontLanguage.value
+            );
+
+            backLabel.textContent = getLanguageLabel(
+                backLanguage.value
+            );
+
+            progress.textContent =
+                `${currentIndex + 1} / ${cards.length}`;
+
+        }
+
+
+        // RESET CARD TO FRONT
+
+        function resetCardToFront() {
+
+            flashcard.classList.add("no-transition");
+
+            flashcard.classList.remove("flipped");
+
+            isFlipped = false;
+
+            void flashcard.offsetWidth;
+
+            flashcard.classList.remove("no-transition");
+
+        }
+
+
+        // FLIP CARD
+
+        function flipCard() {
+
+            isFlipped = !isFlipped;
+
+            flashcard.classList.toggle("flipped", isFlipped);
+
+        }
+
+
+        // NEXT AND PREVIOUS
+
+        function changeCard(direction) {
+
+            currentIndex =
+                (currentIndex + direction + cards.length) % cards.length;
+
+            resetCardToFront();
+
+            updateCard();
+
+        }
+
+
+        // SHUFFLE CARDS
+
+        function shuffleCards() {
+
+            for (let i = cards.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+
+            }
+
+            currentIndex = 0;
+
+            resetCardToFront();
+
+            updateCard();
+
+        }
+
+
+        // RESTART CARDS
+
+        function restartCards() {
+
+            cards = [...colorCards];
+
+            currentIndex = 0;
+
+            resetCardToFront();
+
+            updateCard();
+
+        }
+
+
+        // UPDATE LANGUAGE SETTINGS
+
+        function updateLanguages() {
+
+            resetCardToFront();
+
+            updateCard();
+
+        }
+
+
+        // CONNECT BUTTONS
+
+        flashcard.addEventListener("click", flipCard);
+
+        document.getElementById("previousButton")
+            .addEventListener("click", () => changeCard(-1));
+
+        document.getElementById("nextButton")
+            .addEventListener("click", () => changeCard(1));
+
+        document.getElementById("shuffleButton")
+            .addEventListener("click", shuffleCards);
+
+        document.getElementById("restartButton")
+            .addEventListener("click", restartCards);
+
+        frontLanguage.addEventListener("change", updateLanguages);
+
+        backLanguage.addEventListener("change", updateLanguages);
+
+
+        // INITIALIZE PAGE
+
+        updateCard();
+
+    </script>
+
+
+    <!-- SHARED HEADER AND FOOTER LOADER -->
+
+    <script>
+
+        function fixSharedPaths(container, sourcePath) {
+
+            container.querySelectorAll("[href], [src]").forEach(element => {
+
+                ["href", "src"].forEach(attribute => {
+
+                    const value = element.getAttribute(attribute);
+
+                    if (!value) return;
+
+                    const trimmedValue = value.trim();
+
+                    if (/^(#|mailto:|tel:|javascript:|data:|blob:)/i.test(trimmedValue)) {
+                        return;
+                    }
+
+                    try {
+
+                        const sourceURL = new URL(sourcePath, window.location.href);
+
+                        const correctedURL = new URL(trimmedValue, sourceURL);
+
+                        element.setAttribute(attribute, correctedURL.href);
+
+                    } catch (error) {
+
+                        console.error("Could not correct shared path:", trimmedValue, error);
+
+                    }
+
+                });
+
+            });
+
+        }
+
+
+        // LOAD HEADER
+
+        fetch("../../header-footer/header.html")
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Could not load header.");
+                }
+
+                return response.text();
+
+            })
+
+            .then(html => {
+
+                const headerContainer = document.getElementById("site-header");
+
+                headerContainer.innerHTML = html;
+
+                fixSharedPaths(
+                    headerContainer,
+                    "../../header-footer/header.html"
+                );
+
+                const currentPage = window.location.pathname.split("/").pop();
+
+                headerContainer.querySelectorAll("nav a").forEach(link => {
+
+                    const linkURL = new URL(link.href, window.location.href);
+
+                    const linkPage = linkURL.pathname.split("/").pop();
+
+                    if (
+                        linkPage === "study.html" &&
+                        (
+                            currentPage === "study.html" ||
+                            currentPage.startsWith("flashcards") ||
+                            currentPage.startsWith("quiz")
+                        )
+                    ) {
+
+                        link.classList.add("active");
+
+                    } else if (linkPage === currentPage) {
+
+                        link.classList.add("active");
+
+                    }
+
+                });
+
+            })
+
+            .catch(error => {
+
+                console.error("Header loading error:", error);
+
+            });
+
+
+        // LOAD FOOTER
+
+        fetch("../../header-footer/footer.html")
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Could not load footer.");
+                }
+
+                return response.text();
+
+            })
+
+            .then(html => {
+
+                const footerContainer = document.getElementById("site-footer");
+
+                footerContainer.innerHTML = html;
+
+                fixSharedPaths(
+                    footerContainer,
+                    "../../header-footer/footer.html"
+                );
+
+            })
+
+            .catch(error => {
+
+                console.error("Footer loading error:", error);
+
+            });
+
+    </script>
+
+</body>
+</html>
