@@ -7,7 +7,7 @@
 
     <title>About | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./../../uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/BiteSizeJapan/uploads/images/logo.png?v=2">
 
     <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,13 +15,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Shared Header & Footer Styling -->
-    <link rel="stylesheet" href="code/header-footer/header-footer.css">
+    <link rel="stylesheet" href="/BiteSizeJapan/code/header-footer/header-footer.css">
 
     <style>
-
-        /* ========================================
-           GENERAL PAGE STYLING
-        ======================================== */
 
         * {
             box-sizing: border-box;
@@ -34,10 +30,7 @@
             color: #333;
         }
 
-
-        /* ========================================
-           ABOUT INTRO
-        ======================================== */
+        /* ABOUT INTRO */
 
         .about-hero {
             text-align: center;
@@ -65,10 +58,7 @@
             line-height: 1.8;
         }
 
-
-        /* ========================================
-           ABOUT CONTENT
-        ======================================== */
+        /* ABOUT CONTENT */
 
         .about-content {
             max-width: 850px;
@@ -97,10 +87,7 @@
             margin: 0;
         }
 
-
-        /* ========================================
-           SOCIAL MEDIA
-        ======================================== */
+        /* SOCIAL MEDIA */
 
         .social-section {
             text-align: center;
@@ -141,10 +128,7 @@
             font-size: 12px;
         }
 
-
-        /* ========================================
-           MOBILE LAYOUT
-        ======================================== */
+        /* MOBILE LAYOUT */
 
         @media (max-width: 600px) {
 
@@ -167,21 +151,16 @@
 
 <body>
 
-    <!-- ========================================
-         SHARED WEBSITE HEADER
-    ======================================== -->
-
+    <!-- SHARED WEBSITE HEADER -->
     <div id="site-header"></div>
 
 
-    <!-- ========================================
-         ABOUT INTRO
-    ======================================== -->
+    <!-- ABOUT INTRO -->
 
     <section class="about-hero">
 
         <img
-            src="./../../uploads/images/logo.png"
+            src="/BiteSizeJapan/uploads/images/logo.png"
             alt="Bite Size Japan Logo"
             class="about-logo"
         >
@@ -197,9 +176,7 @@
     </section>
 
 
-    <!-- ========================================
-         ABOUT CONTENT
-    ======================================== -->
+    <!-- ABOUT CONTENT -->
 
     <main class="about-content">
 
@@ -269,43 +246,34 @@
     </main>
 
 
-    <!-- ========================================
-         SHARED WEBSITE FOOTER
-    ======================================== -->
-
+    <!-- SHARED WEBSITE FOOTER -->
     <div id="site-footer"></div>
 
 
-    <!-- ========================================
-         LOAD SHARED HEADER & FOOTER
-    ======================================== -->
+    <!-- LOAD SHARED HEADER & FOOTER -->
 
     <script>
 
         // Load website header
-        fetch("code/header-footer/footer.html")
+        fetch("/BiteSizeJapan/code/header-footer/header.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/header.html");
+                    throw new Error("Could not load header.html");
                 }
                 return response.text();
             })
             .then(data => {
-            data = data.replaceAll('href="about.html"', 'href="../../code/navigation/about.html"');
-            data = data.replaceAll('href="study.html"', 'href="../../code/navigation/study.html"');
-            data = data.replaceAll('href="printables.html"', 'href="../../code/navigation/printables.html"');
-            data = data.replaceAll('href="videos.html"', 'href="../../code/navigation/videos.html"');
-            data = data.replaceAll('href="library.html"', 'href="../../code/navigation/library.html"');
-            data = data.replaceAll('href="../../index.html"', 'href="../../index.html"');
 
                 document.getElementById("site-header").innerHTML = data;
 
-                // Highlight the current page
-                const currentPage = window.location.pathname.split("/").pop();
+                // Highlight current page
+                const currentPage = window.location.pathname;
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
 
-                    if (link.getAttribute("href") === currentPage) {
+                    const linkURL = new URL(link.href, window.location.origin);
+
+                    if (linkURL.pathname === currentPage) {
                         link.classList.add("active");
                     }
 
@@ -316,10 +284,10 @@
 
 
         // Load website footer
-        fetch("code/header-footer/footer.html")
+        fetch("/BiteSizeJapan/code/header-footer/footer.html")
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load ../header-footer/footer.html");
+                    throw new Error("Could not load footer.html");
                 }
                 return response.text();
             })
