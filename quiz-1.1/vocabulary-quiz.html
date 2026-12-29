@@ -1,0 +1,2507 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rainbow Vocabulary Quiz | Bite Size Japan</title>
+
+    <link rel="icon" type="image/png" href="../images/logo.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../header-footer.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f7fb;
+            color: #444;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 850px;
+            margin: 45px auto 60px;
+            min-height: 550px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            color: #c75f86;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #777;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* INTRO */
+
+        .intro-content {
+            text-align: center;
+        }
+
+        .quiz-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .intro-content h2 {
+            color: #c75f86;
+            margin-top: 5px;
+            margin-bottom: 12px;
+        }
+
+        .intro-content p {
+            line-height: 1.7;
+            color: #666;
+        }
+
+        .quiz-details {
+            background: #fdf5f8;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .quiz-details p {
+            margin: 8px 0;
+        }
+
+        /* CATEGORY SELECTION */
+
+        .category-selection {
+            background: #fff9fb;
+            border: 1px solid #f2dce5;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .category-selection h3 {
+            color: #c75f86;
+            margin: 0 0 12px;
+            text-align: center;
+        }
+
+        .category-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 5px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #555;
+        }
+
+        .category-option input {
+            width: 19px;
+            height: 19px;
+            accent-color: #e88eae;
+            cursor: pointer;
+        }
+
+        .category-description {
+            color: #888;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .selection-error {
+            display: none;
+            color: #bd5555;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .selection-error.show {
+            display: block;
+        }
+
+        /* BUTTONS */
+
+        .primary-button,
+        .secondary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .primary-button {
+            background: #e88eae;
+            color: white;
+            border: none;
+        }
+
+        .primary-button:hover {
+            background: #d8799c;
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            background: white;
+            color: #c75f86;
+            border: 2px solid #e88eae;
+        }
+
+        .secondary-button:hover {
+            background: #fdf5f8;
+            transform: translateY(-2px);
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        /* QUIZ PROGRESS */
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .question-count {
+            font-weight: 800;
+            color: #c75f86;
+        }
+
+        .category-label {
+            background: #fdf0f5;
+            color: #c75f86;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #f1e6eb;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #e88eae;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        /* QUESTIONS */
+
+        .question-text {
+            font-size: 23px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.5;
+            margin: 25px 0 25px;
+            color: #444;
+        }
+
+        .japanese-text {
+            font-size: 32px;
+            color: #c75f86;
+        }
+
+        .question-image {
+            display: block;
+            width: 100%;
+            max-width: 220px;
+            height: 170px;
+            object-fit: contain;
+            margin: 15px auto 20px;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .answer-button {
+            background: white;
+            border: 2px solid #f0dce4;
+            border-radius: 12px;
+            padding: 17px 14px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            color: #555;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 60px;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            border-color: #e88eae;
+            background: #fdf7fa;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        .answer-button.correct {
+            border-color: #65b88a;
+            background: #effaf3;
+            color: #39845a;
+        }
+
+        .answer-button.incorrect {
+            border-color: #e28b8b;
+            background: #fff1f1;
+            color: #bd5555;
+        }
+
+        /* TYPED ANSWERS */
+
+        .typed-answer-area {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .typed-answer-area.show {
+            display: block;
+        }
+
+        .answer-instruction {
+            text-align: center;
+            color: #c75f86;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .typed-answer-input {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0dce4;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 22px;
+            text-align: center;
+            outline: none;
+            color: #444;
+        }
+
+        .typed-answer-input:focus {
+            border-color: #e88eae;
+        }
+
+        .typed-answer-input:disabled {
+            background: #fafafa;
+        }
+
+        .typed-submit-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hint-button {
+            background: #fff8e9;
+            color: #a77a35;
+            border: 1px solid #f0d9a9;
+            border-radius: 25px;
+            padding: 9px 18px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .hint-button:hover {
+            background: #fff1d2;
+        }
+
+        .hint-text {
+            display: none;
+            background: #fff8e9;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+            color: #876b3b;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .hint-text.show {
+            display: block;
+        }
+
+        /* JAPANESE KEYBOARD */
+
+        .japanese-keyboard {
+            display: none;
+            margin-top: 20px;
+            background: #fdf7fa;
+            border: 1px solid #f0dce4;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .japanese-keyboard.show {
+            display: block;
+        }
+
+        .keyboard-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .keyboard-tab {
+            background: white;
+            color: #c75f86;
+            border: 1px solid #e8b8ca;
+            border-radius: 20px;
+            padding: 8px 22px;
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .keyboard-tab.active {
+            background: #e88eae;
+            color: white;
+            border-color: #e88eae;
+        }
+
+        .keyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .keyboard-key {
+            min-height: 43px;
+            background: white;
+            border: 1px solid #efd5df;
+            border-radius: 8px;
+            color: #555;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .keyboard-key:hover {
+            background: #fceaf1;
+            border-color: #e88eae;
+        }
+
+        .keyboard-tools {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .keyboard-tool {
+            background: #f7e6ed;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 5px;
+            color: #a84f70;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .keyboard-tool:hover {
+            background: #f1d4e0;
+        }
+
+        .keyboard-note {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin: 12px 0 0;
+        }
+
+        /* FEEDBACK */
+
+        .feedback-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct-feedback {
+            background: #effaf3;
+            border: 1px solid #b8e2c8;
+        }
+
+        .feedback-box.incorrect-feedback {
+            background: #fff1f1;
+            border: 1px solid #edc2c2;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .correct-feedback .feedback-title {
+            color: #39845a;
+        }
+
+        .incorrect-feedback .feedback-title {
+            color: #bd5555;
+        }
+
+        .feedback-explanation {
+            color: #555;
+            margin: 5px 0 0;
+        }
+
+        .next-button-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .next-button-container.show {
+            display: block;
+        }
+
+        /* RESULTS */
+
+        .results-content {
+            text-align: center;
+        }
+
+        .results-content h2 {
+            color: #c75f86;
+            font-size: 28px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #fdf0f5;
+            border: 8px solid #e88eae;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 25px auto;
+        }
+
+        .score-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #c75f86;
+            line-height: 1.1;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: #888;
+            font-weight: 700;
+        }
+
+        .results-message {
+            color: #666;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .results-summary {
+            background: #fdf5f8;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 25px 0;
+        }
+
+        .results-summary p {
+            margin: 7px 0;
+        }
+
+        @media (max-width: 600px) {
+
+            .page-container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .quiz-card {
+                padding: 22px 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .question-text {
+                font-size: 20px;
+            }
+
+            .japanese-text {
+                font-size: 27px;
+            }
+
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-button {
+                min-height: 54px;
+            }
+
+            .keyboard-key {
+                min-height: 39px;
+                font-size: 18px;
+            }
+
+            .category-description {
+                display: none;
+            }
+
+            .button-row {
+                gap: 10px;
+            }
+
+            .secondary-button {
+                font-size: 14px;
+                padding: 11px 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="page-container">
+
+        <div class="page-heading">
+
+            <h1>Rainbow Vocabulary Quiz</h1>
+
+            <p>Level 1 · Book 1: Rainbow</p>
+
+        </div>
+
+
+        <div class="quiz-card">
+
+
+            <!-- ======================================
+                 INTRO SCREEN
+            ======================================= -->
+
+            <section id="intro-screen" class="screen active">
+
+                <div class="intro-content">
+
+                    <h2>Ready to Test Your Knowledge?</h2>
+
+                    <p>
+                        See how much you remember from
+                        <strong>Rainbow</strong>!
+                        Practice recognizing Japanese color words,
+                        reading kana, and remembering their meanings.
+                    </p>
+
+
+                    <div class="quiz-details">
+
+                        <p><strong>10 questions</strong> per attempt</p>
+
+                        <p>Questions are randomly selected</p>
+
+                        <p>Multiple-choice and typed-answer questions</p>
+
+                        <p>Learn from explanations after each answer</p>
+
+                        <p>Earn up to 10 points</p>
+
+                    </div>
+
+
+                    <div class="category-selection">
+
+                        <h3>Choose Your Question Categories</h3>
+
+                        <label class="category-option">
+
+                            <input
+                                type="checkbox"
+                                id="category-kanji"
+                                value="Kanji"
+                                checked
+                            >
+
+                            Kanji Questions
+
+                            <span class="category-description">
+                                Recognize color kanji
+                            </span>
+
+                        </label>
+
+
+                        <label class="category-option">
+
+                            <input
+                                type="checkbox"
+                                id="category-kana"
+                                value="Kana"
+                                checked
+                            >
+
+                            Kana Questions
+
+                            <span class="category-description">
+                                Practice Japanese kana
+                            </span>
+
+                        </label>
+
+
+                        <label class="category-option">
+
+                            <input
+                                type="checkbox"
+                                id="category-romaji"
+                                value="Romaji"
+                                checked
+                            >
+
+                            Romaji Questions
+
+                            <span class="category-description">
+                                Practice romanized Japanese
+                            </span>
+
+                        </label>
+
+
+                        <p id="selection-error" class="selection-error">
+                            Please select at least one question category.
+                        </p>
+
+                    </div>
+
+
+                    <button class="primary-button" onclick="startQuiz()">
+                        Start Quiz
+                    </button>
+
+
+                    <div class="button-row">
+
+                        <a href="../reader-book-1.1.html" class="secondary-button">
+                            Read Rainbow
+                        </a>
+
+                        <a href="../quizes.html" class="secondary-button">
+                            Back to Quizzes
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 QUESTION SCREEN
+            ======================================= -->
+
+            <section id="question-screen" class="screen">
+
+                <div class="quiz-top">
+
+                    <span class="question-count" id="question-count">
+                        Question 1 of 10
+                    </span>
+
+                    <span class="category-label" id="category-label">
+                        Kanji
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div class="progress-fill" id="progress-fill"></div>
+
+                </div>
+
+
+                <div id="question-image-container"></div>
+
+
+                <div class="question-text" id="question-text"></div>
+
+
+                <!-- MULTIPLE CHOICE ANSWERS -->
+
+                <div class="answer-grid" id="answer-grid"></div>
+
+
+                <!-- TYPED ANSWER -->
+
+                <div class="typed-answer-area" id="typed-answer-area">
+
+                    <p class="answer-instruction" id="answer-instruction"></p>
+
+                    <input
+                        type="text"
+                        id="typed-answer-input"
+                        class="typed-answer-input"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        placeholder="Type your answer..."
+                    >
+
+
+                    <div class="typed-submit-row">
+
+                        <button
+                            class="primary-button"
+                            id="submit-typed-answer"
+                            onclick="submitTypedAnswer()"
+                        >
+                            Submit Answer
+                        </button>
+
+                        <button
+                            class="hint-button"
+                            id="hint-button"
+                            onclick="showHint()"
+                        >
+                            Show Hint
+                        </button>
+
+                    </div>
+
+
+                    <div class="hint-text" id="hint-text"></div>
+
+
+                    <!-- JAPANESE KEYBOARD -->
+
+                    <div class="japanese-keyboard" id="japanese-keyboard">
+
+                        <div class="keyboard-tabs">
+
+                            <button
+                                class="keyboard-tab active"
+                                id="hiragana-tab"
+                                onclick="switchKeyboard('hiragana')"
+                            >
+                                Hiragana あ
+                            </button>
+
+                            <button
+                                class="keyboard-tab"
+                                id="katakana-tab"
+                                onclick="switchKeyboard('katakana')"
+                            >
+                                Katakana ア
+                            </button>
+
+                        </div>
+
+
+                        <div class="keyboard-grid" id="keyboard-grid"></div>
+
+
+                        <div class="keyboard-tools">
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="addSmallKana()"
+                            >
+                                Small ぁ
+                            </button>
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="addDakuten()"
+                            >
+                                ゛ Dakuten
+                            </button>
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="addHandakuten()"
+                            >
+                                ゜ Handakuten
+                            </button>
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="deleteKeyboardCharacter()"
+                            >
+                                Backspace
+                            </button>
+
+                        </div>
+
+
+                        <div class="keyboard-tools">
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="clearTypedAnswer()"
+                            >
+                                Clear
+                            </button>
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="insertKeyboardCharacter('ー')"
+                            >
+                                ー
+                            </button>
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="insertKeyboardCharacter(' ')"
+                            >
+                                Space
+                            </button>
+
+                            <button
+                                class="keyboard-tool"
+                                onclick="insertKeyboardCharacter('。')"
+                            >
+                                。
+                            </button>
+
+                        </div>
+
+
+                        <p class="keyboard-note">
+                            You can also type using your device's keyboard.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FEEDBACK -->
+
+                <div class="feedback-box" id="feedback-box">
+
+                    <div class="feedback-title" id="feedback-title"></div>
+
+                    <p class="feedback-explanation" id="feedback-explanation"></p>
+
+                </div>
+
+
+                <div class="next-button-container" id="next-button-container">
+
+                    <button
+                        class="primary-button"
+                        id="next-button"
+                        onclick="nextQuestion()"
+                    >
+                        Next Question
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 RESULTS SCREEN
+            ======================================= -->
+
+            <section id="results-screen" class="screen">
+
+                <div class="results-content">
+
+                    <h2>Quiz Complete!</h2>
+
+
+                    <div class="score-circle">
+
+                        <span class="score-number" id="final-score">
+                            0/10
+                        </span>
+
+                        <span class="score-label">
+                            YOUR SCORE
+                        </span>
+
+                    </div>
+
+
+                    <p class="results-message" id="results-message"></p>
+
+
+                    <div class="results-summary">
+
+                        <p>
+                            <strong>Correct answers:</strong>
+                            <span id="correct-count">0</span>
+                        </p>
+
+                        <p>
+                            <strong>Incorrect answers:</strong>
+                            <span id="incorrect-count">0</span>
+                        </p>
+
+                    </div>
+
+
+                    <div class="button-row">
+
+                        <button
+                            class="primary-button"
+                            onclick="startQuiz()"
+                        >
+                            Try Again
+                        </button>
+
+                        <a
+                            href="../reader-book-1.1.html"
+                            class="secondary-button"
+                        >
+                            Read Rainbow Again
+                        </a>
+
+                        <a
+                            href="../quizes.html"
+                            class="secondary-button"
+                        >
+                            Back to Quizzes
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <div id="site-footer"></div>
+
+
+
+    <!-- ==========================================
+         QUIZ JAVASCRIPT
+    =========================================== -->
+
+    <script>
+
+        // ==========================================
+        // QUESTION BANK
+        // ==========================================
+
+        const questionBank = [
+
+            // ======================================
+            // KANJI QUESTIONS
+            // Orange is intentionally excluded.
+            // ======================================
+
+            {
+                category: "Kanji",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">赤</span> mean?',
+                image: "red.png",
+                answers: ["Red", "Blue", "Yellow", "Green"],
+                correct: "Red",
+                explanation: "赤 (あか / aka) means red."
+            },
+
+            {
+                category: "Kanji",
+                type: "typed",
+                question: 'Type the kanji for <strong>blue</strong>.',
+                image: "blue.png",
+                answerFormat: "Kanji",
+                answers: ["青"],
+                hint: "This kanji has only eight strokes.",
+                explanation: "青 (あお / ao) means blue."
+            },
+
+            {
+                category: "Kanji",
+                type: "multiple",
+                question: 'Which kanji means <strong>yellow</strong>?',
+                image: "yellow.png",
+                answers: ["緑", "黄色", "赤", "紫"],
+                correct: "黄色",
+                explanation: "黄色 (きいろ / kiiro) means yellow."
+            },
+
+            {
+                category: "Kanji",
+                type: "typed",
+                question: 'Type the kanji for <strong>green</strong>.',
+                image: "green.png",
+                answerFormat: "Kanji",
+                answers: ["緑"],
+                hint: "This kanji is used for the color green.",
+                explanation: "緑 (みどり / midori) means green."
+            },
+
+            {
+                category: "Kanji",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">紫</span> mean?',
+                image: "purple.png",
+                answers: ["Purple", "Red", "Green", "Blue"],
+                correct: "Purple",
+                explanation: "紫 (むらさき / murasaki) means purple."
+            },
+
+            {
+                category: "Kanji",
+                type: "typed",
+                question: 'Type the kanji for <strong>rainbow</strong>.',
+                image: "rainbow.png",
+                answerFormat: "Kanji",
+                answers: ["虹"],
+                hint: "This is the kanji used in the word にじ.",
+                explanation: "虹 (にじ / niji) means rainbow."
+            },
+
+            {
+                category: "Kanji",
+                type: "multiple",
+                question: 'Which kanji means <strong>red</strong>?',
+                image: "red.png",
+                answers: ["青", "赤", "紫", "緑"],
+                correct: "赤",
+                explanation: "赤 (あか / aka) means red."
+            },
+
+            {
+                category: "Kanji",
+                type: "typed",
+                question: 'Type the kanji for <strong>yellow</strong>.',
+                image: "yellow.png",
+                answerFormat: "Kanji",
+                answers: ["黄色"],
+                hint: "This color is written using two kanji characters.",
+                explanation: "黄色 (きいろ / kiiro) means yellow."
+            },
+
+            {
+                category: "Kanji",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">緑</span> mean?',
+                image: "green.png",
+                answers: ["Green", "Yellow", "Purple", "Red"],
+                correct: "Green",
+                explanation: "緑 (みどり / midori) means green."
+            },
+
+
+            // ======================================
+            // KANA QUESTIONS
+            // ======================================
+
+            {
+                category: "Kana",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">あか</span> mean?',
+                image: "red.png",
+                answers: ["Red", "Orange", "Blue", "Purple"],
+                correct: "Red",
+                explanation: "あか (aka) means red."
+            },
+
+            {
+                category: "Kana",
+                type: "typed",
+                question: 'Type the hiragana for <strong>blue</strong>.',
+                image: "blue.png",
+                answerFormat: "Hiragana",
+                answers: ["あお"],
+                hint: "This word has two hiragana characters. It starts with あ.",
+                explanation: "あお (ao) means blue."
+            },
+
+            {
+                category: "Kana",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">きいろ</span> mean?',
+                image: "yellow.png",
+                answers: ["Yellow", "Green", "Red", "Blue"],
+                correct: "Yellow",
+                explanation: "きいろ (kiiro) means yellow."
+            },
+
+            {
+                category: "Kana",
+                type: "typed",
+                question: 'Type the hiragana for <strong>green</strong>.',
+                image: "green.png",
+                answerFormat: "Hiragana",
+                answers: ["みどり"],
+                hint: "This word has three hiragana characters.",
+                explanation: "みどり (midori) means green."
+            },
+
+            {
+                category: "Kana",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">むらさき</span> mean?',
+                image: "purple.png",
+                answers: ["Purple", "Blue", "Orange", "Yellow"],
+                correct: "Purple",
+                explanation: "むらさき (murasaki) means purple."
+            },
+
+            {
+                category: "Kana",
+                type: "typed",
+                question: 'Type the hiragana for <strong>rainbow</strong>.',
+                image: "rainbow.png",
+                answerFormat: "Hiragana",
+                answers: ["にじ"],
+                hint: "This word has two hiragana characters. It starts with に.",
+                explanation: "にじ (niji) means rainbow."
+            },
+
+            {
+                category: "Kana",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">オレンジ</span> mean?',
+                image: "orange.png",
+                answers: ["Orange", "Red", "Yellow", "Purple"],
+                correct: "Orange",
+                explanation: "オレンジ (orenji) means orange. Japanese normally writes this color in katakana."
+            },
+
+            {
+                category: "Kana",
+                type: "typed",
+                question: 'Type the katakana for <strong>orange</strong>.',
+                image: "orange.png",
+                answerFormat: "Katakana",
+                answers: ["オレンジ"],
+                hint: "It starts with オ and ends with ジ.",
+                explanation: "オレンジ (orenji) means orange. Katakana is the standard way to write this word."
+            },
+
+            {
+                category: "Kana",
+                type: "multiple",
+                question: 'Which word means <strong>rainbow</strong>?',
+                image: "rainbow.png",
+                answers: ["にじ", "あお", "あか", "みどり"],
+                correct: "にじ",
+                explanation: "にじ (niji) means rainbow."
+            },
+
+            {
+                category: "Kana",
+                type: "typed",
+                question: 'Type the hiragana reading for <strong>purple</strong>.',
+                image: "purple.png",
+                answerFormat: "Hiragana",
+                answers: ["むらさき"],
+                hint: "This word has four hiragana characters.",
+                explanation: "むらさき (murasaki) means purple."
+            },
+
+
+            // ======================================
+            // ROMAJI QUESTIONS
+            // ======================================
+
+            {
+                category: "Romaji",
+                type: "multiple",
+                question: 'What is the romaji for <span class="japanese-text">あか</span>?',
+                image: "red.png",
+                answers: ["aka", "ao", "kiiro", "midori"],
+                correct: "aka",
+                explanation: "あか is written as aka in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "typed",
+                question: 'Type the romaji for <strong>blue</strong>.',
+                image: "blue.png",
+                answerFormat: "Romaji",
+                answers: ["ao"],
+                hint: "This answer has only two letters.",
+                explanation: "あお is written as ao in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "multiple",
+                question: 'What is the romaji for <span class="japanese-text">きいろ</span>?',
+                image: "yellow.png",
+                answers: ["kiiro", "kuro", "aka", "ao"],
+                correct: "kiiro",
+                explanation: "きいろ is written as kiiro in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "typed",
+                question: 'Type the romaji for <strong>green</strong>.',
+                image: "green.png",
+                answerFormat: "Romaji",
+                answers: ["midori"],
+                hint: "This word has six letters.",
+                explanation: "みどり is written as midori in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "multiple",
+                question: 'What is the romaji for <span class="japanese-text">むらさき</span>?',
+                image: "purple.png",
+                answers: ["murasaki", "midor i", "orenji", "niji"],
+                correct: "murasaki",
+                explanation: "むらさき is written as murasaki in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "typed",
+                question: 'Type the romaji for <strong>orange</strong>.',
+                image: "orange.png",
+                answerFormat: "Romaji",
+                answers: ["orenji"],
+                hint: "This word has six letters and begins with 'o'.",
+                explanation: "オレンジ is written as orenji in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "multiple",
+                question: 'What does <span class="japanese-text">niji</span> mean?',
+                image: "rainbow.png",
+                answers: ["Rainbow", "Blue", "Red", "Yellow"],
+                correct: "Rainbow",
+                explanation: "にじ (niji) means rainbow."
+            },
+
+            {
+                category: "Romaji",
+                type: "typed",
+                question: 'Type the romaji for <strong>rainbow</strong>.',
+                image: "rainbow.png",
+                answerFormat: "Romaji",
+                answers: ["niji"],
+                hint: "This word has four letters.",
+                explanation: "にじ is written as niji in romaji."
+            },
+
+            {
+                category: "Romaji",
+                type: "multiple",
+                question: 'Which romaji word means <strong>red</strong>?',
+                image: "red.png",
+                answers: ["aka", "ao", "niji", "murasaki"],
+                correct: "aka",
+                explanation: "aka means red."
+            }
+
+        ];
+
+
+
+        // ==========================================
+        // QUIZ VARIABLES
+        // ==========================================
+
+        let quizQuestions = [];
+
+        let currentQuestionIndex = 0;
+
+        let score = 0;
+
+        let answered = false;
+
+        const totalQuestions = 10;
+
+        let currentKeyboardType = "hiragana";
+
+
+
+        // ==========================================
+        // SHUFFLE ARRAY
+        // ==========================================
+
+        function shuffleArray(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+
+        }
+
+
+
+        // ==========================================
+        // CHANGE SCREEN
+        // ==========================================
+
+        function showScreen(screenId) {
+
+            document.querySelectorAll(".screen").forEach(screen => {
+
+                screen.classList.remove("active");
+
+            });
+
+            document.getElementById(screenId).classList.add("active");
+
+        }
+
+
+
+        // ==========================================
+        // START QUIZ
+        // ==========================================
+
+        function startQuiz() {
+
+            const selectedCategories = [];
+
+            document.querySelectorAll(
+                ".category-option input:checked"
+            ).forEach(input => {
+
+                selectedCategories.push(input.value);
+
+            });
+
+
+            if (selectedCategories.length === 0) {
+
+                document.getElementById("selection-error")
+                    .classList.add("show");
+
+                return;
+
+            }
+
+
+            document.getElementById("selection-error")
+                .classList.remove("show");
+
+
+            const availableQuestions = questionBank.filter(question => {
+
+                return selectedCategories.includes(question.category);
+
+            });
+
+
+            if (availableQuestions.length < totalQuestions) {
+
+                alert("There are not enough questions in the selected categories.");
+
+                return;
+
+            }
+
+
+            quizQuestions = shuffleArray(availableQuestions)
+                .slice(0, totalQuestions);
+
+
+            currentQuestionIndex = 0;
+
+            score = 0;
+
+            answered = false;
+
+
+            showScreen("question-screen");
+
+            displayQuestion();
+
+        }
+
+
+
+        // ==========================================
+        // DISPLAY QUESTION
+        // ==========================================
+
+        function displayQuestion() {
+
+            answered = false;
+
+            const question = quizQuestions[currentQuestionIndex];
+
+
+            document.getElementById("question-count").textContent =
+
+                `Question ${currentQuestionIndex + 1} of ${totalQuestions}`;
+
+
+            document.getElementById("category-label").textContent =
+
+                question.category;
+
+
+            document.getElementById("progress-fill").style.width =
+
+                `${(currentQuestionIndex / totalQuestions) * 100}%`;
+
+
+            document.getElementById("question-text").innerHTML =
+
+                question.question;
+
+
+            // Display image
+
+            const imageContainer = document.getElementById(
+                "question-image-container"
+            );
+
+            imageContainer.innerHTML = "";
+
+
+            if (question.image) {
+
+                const image = document.createElement("img");
+
+                image.src = `../images/quiz-1.1/${question.image}`;
+
+                image.alt = "Rainbow vocabulary question";
+
+                image.className = "question-image";
+
+                imageContainer.appendChild(image);
+
+            }
+
+
+            // Hide both answer types before displaying the current one
+
+            const answerGrid = document.getElementById("answer-grid");
+
+            const typedArea = document.getElementById("typed-answer-area");
+
+            answerGrid.innerHTML = "";
+
+            answerGrid.style.display = "none";
+
+            typedArea.classList.remove("show");
+
+
+            // Multiple-choice question
+
+            if (question.type === "multiple") {
+
+                answerGrid.style.display = "grid";
+
+                const shuffledAnswers = shuffleArray(question.answers);
+
+
+                shuffledAnswers.forEach(answer => {
+
+                    const button = document.createElement("button");
+
+                    button.className = "answer-button";
+
+                    button.textContent = answer;
+
+                    button.addEventListener("click", () => {
+
+                        selectMultipleChoiceAnswer(button, answer);
+
+                    });
+
+                    answerGrid.appendChild(button);
+
+                });
+
+            }
+
+
+            // Typed-answer question
+
+            if (question.type === "typed") {
+
+                typedArea.classList.add("show");
+
+                document.getElementById("answer-instruction").textContent =
+
+                    `Type your answer in ${question.answerFormat}.`;
+
+
+                const input = document.getElementById("typed-answer-input");
+
+                input.value = "";
+
+                input.disabled = false;
+
+                input.placeholder = `Type in ${question.answerFormat}...`;
+
+
+                document.getElementById("submit-typed-answer").disabled = false;
+
+                document.getElementById("hint-button").disabled = false;
+
+
+                document.getElementById("hint-text").classList.remove("show");
+
+                document.getElementById("hint-text").textContent = "";
+
+
+                // Only show the Japanese keyboard for kana answers
+
+                const keyboard = document.getElementById("japanese-keyboard");
+
+
+                if (
+                    question.answerFormat === "Hiragana" ||
+                    question.answerFormat === "Katakana"
+                ) {
+
+                    keyboard.classList.add("show");
+
+                    currentKeyboardType = question.answerFormat.toLowerCase();
+
+                    updateKeyboardTabs();
+
+                    displayKeyboard();
+
+                } else {
+
+                    keyboard.classList.remove("show");
+
+                }
+
+            }
+
+
+            // Reset feedback
+
+            const feedbackBox = document.getElementById("feedback-box");
+
+            feedbackBox.className = "feedback-box";
+
+            document.getElementById("feedback-title").textContent = "";
+
+            document.getElementById("feedback-explanation").textContent = "";
+
+
+            document.getElementById("next-button-container")
+                .classList.remove("show");
+
+
+            document.getElementById("next-button").textContent =
+
+                currentQuestionIndex === totalQuestions - 1
+
+                    ? "See Results"
+
+                    : "Next Question";
+
+        }
+
+
+
+        // ==========================================
+        // SELECT MULTIPLE-CHOICE ANSWER
+        // ==========================================
+
+        function selectMultipleChoiceAnswer(selectedButton, selectedAnswer) {
+
+            if (answered) return;
+
+            answered = true;
+
+            const question = quizQuestions[currentQuestionIndex];
+
+            const isCorrect = selectedAnswer === question.correct;
+
+
+            if (isCorrect) {
+
+                score++;
+
+            }
+
+
+            const answerButtons = document.querySelectorAll(".answer-button");
+
+
+            answerButtons.forEach(button => {
+
+                button.disabled = true;
+
+                if (button.textContent === question.correct) {
+
+                    button.classList.add("correct");
+
+                }
+
+            });
+
+
+            if (!isCorrect) {
+
+                selectedButton.classList.add("incorrect");
+
+            }
+
+
+            displayFeedback(isCorrect, question);
+
+        }
+
+
+
+        // ==========================================
+        // SUBMIT TYPED ANSWER
+        // ==========================================
+
+        function submitTypedAnswer() {
+
+            if (answered) return;
+
+            const question = quizQuestions[currentQuestionIndex];
+
+            const input = document.getElementById("typed-answer-input");
+
+            const userAnswer = normalizeAnswer(input.value);
+
+            const correctAnswers = question.answers.map(answer => {
+
+                return normalizeAnswer(answer);
+
+            });
+
+
+            if (userAnswer === "") {
+
+                input.focus();
+
+                return;
+
+            }
+
+
+            answered = true;
+
+
+            const isCorrect = correctAnswers.includes(userAnswer);
+
+
+            if (isCorrect) {
+
+                score++;
+
+            }
+
+
+            input.disabled = true;
+
+            document.getElementById("submit-typed-answer").disabled = true;
+
+            document.getElementById("hint-button").disabled = true;
+
+
+            displayFeedback(isCorrect, question);
+
+        }
+
+
+
+        // ==========================================
+        // NORMALIZE ANSWERS
+        // ==========================================
+
+        function normalizeAnswer(answer) {
+
+            return answer
+
+                .trim()
+
+                .toLowerCase()
+
+                .replace(/\s+/g, "")
+
+                .normalize("NFC");
+
+        }
+
+
+
+        // ==========================================
+        // DISPLAY FEEDBACK
+        // ==========================================
+
+        function displayFeedback(isCorrect, question) {
+
+            const feedbackBox = document.getElementById("feedback-box");
+
+            feedbackBox.classList.add("show");
+
+
+            if (isCorrect) {
+
+                feedbackBox.classList.add("correct-feedback");
+
+                document.getElementById("feedback-title").textContent =
+
+                    "✓ Correct!";
+
+            } else {
+
+                feedbackBox.classList.add("incorrect-feedback");
+
+                document.getElementById("feedback-title").textContent =
+
+                    "✗ Not Quite!";
+
+            }
+
+
+            let explanation = question.explanation;
+
+
+            if (!isCorrect) {
+
+                explanation += ` The correct answer is: ${question.answers[0]}.`;
+
+            }
+
+
+            document.getElementById("feedback-explanation").textContent =
+
+                explanation;
+
+
+            document.getElementById("next-button-container")
+                .classList.add("show");
+
+        }
+
+
+
+        // ==========================================
+        // SHOW HINT
+        // ==========================================
+
+        function showHint() {
+
+            if (answered) return;
+
+            const question = quizQuestions[currentQuestionIndex];
+
+            const hintBox = document.getElementById("hint-text");
+
+
+            hintBox.textContent = question.hint || "Think about the word you learned in Rainbow.";
+
+            hintBox.classList.add("show");
+
+        }
+
+
+
+        // ==========================================
+        // NEXT QUESTION
+        // ==========================================
+
+        function nextQuestion() {
+
+            if (!answered) return;
+
+            currentQuestionIndex++;
+
+
+            if (currentQuestionIndex < totalQuestions) {
+
+                displayQuestion();
+
+            } else {
+
+                showResults();
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // SHOW RESULTS
+        // ==========================================
+
+        function showResults() {
+
+            showScreen("results-screen");
+
+
+            const incorrect = totalQuestions - score;
+
+
+            document.getElementById("final-score").textContent =
+
+                `${score}/${totalQuestions}`;
+
+
+            document.getElementById("correct-count").textContent =
+
+                score;
+
+
+            document.getElementById("incorrect-count").textContent =
+
+                incorrect;
+
+
+            let message = "";
+
+
+            if (score === 10) {
+
+                message = "Perfect score! Excellent work!";
+
+            } else if (score >= 8) {
+
+                message = "Great job! You remembered a lot of your Rainbow vocabulary!";
+
+            } else if (score >= 6) {
+
+                message = "Good work! You're making progress. Keep practicing!";
+
+            } else if (score >= 4) {
+
+                message = "Nice try! Reviewing Rainbow might help strengthen what you've learned.";
+
+            } else {
+
+                message = "Keep practicing! You can reread Rainbow and try again.";
+
+            }
+
+
+            document.getElementById("results-message").textContent =
+
+                message;
+
+
+            document.getElementById("progress-fill").style.width = "100%";
+
+        }
+
+
+
+        // ==========================================
+        // JAPANESE KEYBOARD
+        // ==========================================
+
+        const kanaKeyboards = {
+
+            hiragana: [
+
+                ["あ", "い", "う", "え", "お"],
+
+                ["か", "き", "く", "け", "こ"],
+
+                ["さ", "し", "す", "せ", "そ"],
+
+                ["た", "ち", "つ", "て", "と"],
+
+                ["な", "に", "ぬ", "ね", "の"],
+
+                ["は", "ひ", "ふ", "へ", "ほ"],
+
+                ["ま", "み", "む", "め", "も"],
+
+                ["や", "ゆ", "よ", "わ", "を"],
+
+                ["ら", "り", "る", "れ", "ろ"],
+
+                ["ん", "が", "ぎ", "ぐ", "げ"],
+
+                ["ご", "ざ", "じ", "ず", "ぜ"],
+
+                ["ぞ", "だ", "ぢ", "づ", "で"],
+
+                ["ど", "ば", "び", "ぶ", "べ"],
+
+                ["ぼ", "ぱ", "ぴ", "ぷ", "ぺ"],
+
+                ["ぽ"]
+
+            ],
+
+
+            katakana: [
+
+                ["ア", "イ", "ウ", "エ", "オ"],
+
+                ["カ", "キ", "ク", "ケ", "コ"],
+
+                ["サ", "シ", "ス", "セ", "ソ"],
+
+                ["タ", "チ", "ツ", "テ", "ト"],
+
+                ["ナ", "ニ", "ヌ", "ネ", "ノ"],
+
+                ["ハ", "ヒ", "フ", "ヘ", "ホ"],
+
+                ["マ", "ミ", "ム", "メ", "モ"],
+
+                ["ヤ", "ユ", "ヨ", "ワ", "ヲ"],
+
+                ["ラ", "リ", "ル", "レ", "ロ"],
+
+                ["ン", "ガ", "ギ", "グ", "ゲ"],
+
+                ["ゴ", "ザ", "ジ", "ズ", "ゼ"],
+
+                ["ゾ", "ダ", "ヂ", "ヅ", "デ"],
+
+                ["ド", "バ", "ビ", "ブ", "ベ"],
+
+                ["ボ", "パ", "ピ", "プ", "ペ"],
+
+                ["ポ"]
+
+            ]
+
+        };
+
+
+
+        // ==========================================
+        // DISPLAY KEYBOARD
+        // ==========================================
+
+        function displayKeyboard() {
+
+            const keyboardGrid = document.getElementById("keyboard-grid");
+
+            keyboardGrid.innerHTML = "";
+
+
+            kanaKeyboards[currentKeyboardType].forEach(row => {
+
+                row.forEach(character => {
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "keyboard-key";
+
+                    button.textContent = character;
+
+                    button.addEventListener("click", () => {
+
+                        insertKeyboardCharacter(character);
+
+                    });
+
+                    keyboardGrid.appendChild(button);
+
+                });
+
+            });
+
+        }
+
+
+
+        // ==========================================
+        // SWITCH HIRAGANA / KATAKANA
+        // ==========================================
+
+        function switchKeyboard(type) {
+
+            currentKeyboardType = type;
+
+            updateKeyboardTabs();
+
+            displayKeyboard();
+
+        }
+
+
+
+        function updateKeyboardTabs() {
+
+            document.getElementById("hiragana-tab")
+                .classList.toggle("active", currentKeyboardType === "hiragana");
+
+
+            document.getElementById("katakana-tab")
+                .classList.toggle("active", currentKeyboardType === "katakana");
+
+        }
+
+
+
+        // ==========================================
+        // INSERT KEYBOARD CHARACTER
+        // ==========================================
+
+        function insertKeyboardCharacter(character) {
+
+            const input = document.getElementById("typed-answer-input");
+
+            if (input.disabled) return;
+
+
+            const start = input.selectionStart;
+
+            const end = input.selectionEnd;
+
+            const currentValue = input.value;
+
+
+            input.value =
+
+                currentValue.slice(0, start) +
+
+                character +
+
+                currentValue.slice(end);
+
+
+            const newPosition = start + character.length;
+
+            input.setSelectionRange(newPosition, newPosition);
+
+            input.focus();
+
+        }
+
+
+
+        // ==========================================
+        // BACKSPACE
+        // ==========================================
+
+        function deleteKeyboardCharacter() {
+
+            const input = document.getElementById("typed-answer-input");
+
+            if (input.disabled) return;
+
+
+            const start = input.selectionStart;
+
+            const end = input.selectionEnd;
+
+            const currentValue = input.value;
+
+
+            if (start !== end) {
+
+                input.value =
+
+                    currentValue.slice(0, start) +
+
+                    currentValue.slice(end);
+
+                input.setSelectionRange(start, start);
+
+            } else if (start > 0) {
+
+                input.value =
+
+                    currentValue.slice(0, start - 1) +
+
+                    currentValue.slice(end);
+
+                input.setSelectionRange(start - 1, start - 1);
+
+            }
+
+
+            input.focus();
+
+        }
+
+
+
+        // ==========================================
+        // CLEAR ANSWER
+        // ==========================================
+
+        function clearTypedAnswer() {
+
+            const input = document.getElementById("typed-answer-input");
+
+            if (input.disabled) return;
+
+            input.value = "";
+
+            input.focus();
+
+        }
+
+
+
+        // ==========================================
+        // SMALL KANA
+        // ==========================================
+
+        function addSmallKana() {
+
+            const input = document.getElementById("typed-answer-input");
+
+            if (input.disabled) return;
+
+
+            const smallKana = {
+
+                "あ": "ぁ",
+                "い": "ぃ",
+                "う": "ぅ",
+                "え": "ぇ",
+                "お": "ぉ",
+
+                "つ": "っ",
+                "や": "ゃ",
+                "ゆ": "ゅ",
+                "よ": "ょ",
+
+                "ア": "ァ",
+                "イ": "ィ",
+                "ウ": "ゥ",
+                "エ": "ェ",
+                "オ": "ォ",
+
+                "ツ": "ッ",
+                "ヤ": "ャ",
+                "ユ": "ュ",
+                "ヨ": "ョ"
+
+            };
+
+
+            replaceLastCharacter(smallKana);
+
+        }
+
+
+
+        // ==========================================
+        // DAKUTEN
+        // ==========================================
+
+        function addDakuten() {
+
+            const dakutenMap = {
+
+                "か": "が", "き": "ぎ", "く": "ぐ", "け": "げ", "こ": "ご",
+
+                "さ": "ざ", "し": "じ", "す": "ず", "せ": "ぜ", "そ": "ぞ",
+
+                "た": "だ", "ち": "ぢ", "つ": "づ", "て": "で", "と": "ど",
+
+                "は": "ば", "ひ": "び", "ふ": "ぶ", "へ": "べ", "ほ": "ぼ",
+
+                "カ": "ガ", "キ": "ギ", "ク": "グ", "ケ": "ゲ", "コ": "ゴ",
+
+                "サ": "ザ", "シ": "ジ", "ス": "ズ", "セ": "ゼ", "ソ": "ゾ",
+
+                "タ": "ダ", "チ": "ヂ", "ツ": "ヅ", "テ": "デ", "ト": "ド",
+
+                "ハ": "バ", "ヒ": "ビ", "フ": "ブ", "ヘ": "ベ", "ホ": "ボ"
+
+            };
+
+
+            replaceLastCharacter(dakutenMap);
+
+        }
+
+
+
+        // ==========================================
+        // HANDAKUTEN
+        // ==========================================
+
+        function addHandakuten() {
+
+            const handakutenMap = {
+
+                "は": "ぱ", "ひ": "ぴ", "ふ": "ぷ", "へ": "ぺ", "ほ": "ぽ",
+
+                "ハ": "パ", "ヒ": "ピ", "フ": "プ", "ヘ": "ペ", "ホ": "ポ"
+
+            };
+
+
+            replaceLastCharacter(handakutenMap);
+
+        }
+
+
+
+        // ==========================================
+        // REPLACE LAST CHARACTER
+        // ==========================================
+
+        function replaceLastCharacter(characterMap) {
+
+            const input = document.getElementById("typed-answer-input");
+
+            if (input.disabled) return;
+
+
+            const start = input.selectionStart;
+
+            const end = input.selectionEnd;
+
+            const currentValue = input.value;
+
+
+            if (start === 0) return;
+
+
+            const previousCharacter = currentValue.slice(start - 1, start);
+
+            const replacement = characterMap[previousCharacter];
+
+
+            if (!replacement) return;
+
+
+            input.value =
+
+                currentValue.slice(0, start - 1) +
+
+                replacement +
+
+                currentValue.slice(end);
+
+
+            const newPosition = start - 1 + replacement.length;
+
+            input.setSelectionRange(newPosition, newPosition);
+
+            input.focus();
+
+        }
+
+
+
+        // ==========================================
+        // ENTER KEY SUBMITS ANSWER
+        // ==========================================
+
+        document.getElementById("typed-answer-input")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    submitTypedAnswer();
+
+                }
+
+            });
+
+
+    </script>
+
+
+
+    <!-- ==========================================
+         SHARED HEADER & FOOTER
+    =========================================== -->
+
+    <script>
+
+        // Load website header
+
+        fetch("../header.html")
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error("Could not load header.html");
+
+                }
+
+                return response.text();
+
+            })
+
+            .then(data => {
+
+                document.getElementById("site-header").innerHTML = data;
+
+
+                const currentPage = window.location.pathname.split("/").pop();
+
+
+                document.querySelectorAll(".site-header nav a").forEach(link => {
+
+                    const linkPage = link.getAttribute("href");
+
+
+                    if (
+
+                        linkPage === "study.html" &&
+
+                        (
+
+                            currentPage === "study.html" ||
+
+                            currentPage.startsWith("flashcards") ||
+
+                            currentPage.startsWith("quiz")
+
+                        )
+
+                    ) {
+
+                        link.classList.add("active");
+
+                    } else if (linkPage === currentPage) {
+
+                        link.classList.add("active");
+
+                    }
+
+                });
+
+            })
+
+            .catch(error => console.error("Header loading error:", error));
+
+
+
+        // Load website footer
+
+        fetch("../footer.html")
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error("Could not load footer.html");
+
+                }
+
+                return response.text();
+
+            })
+
+            .then(data => {
+
+                document.getElementById("site-footer").innerHTML = data;
+
+            })
+
+            .catch(error => console.error("Footer loading error:", error));
+
+    </script>
+
+</body>
+
+</html>
+```
