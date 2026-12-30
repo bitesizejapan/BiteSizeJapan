@@ -787,35 +787,103 @@
 
 
                 // ========================================
-                // FLEXIBLE BLANK PAGE
-                // ========================================
-                
-                const layout = getReadingLayout();
-                
-                const shouldShowGhostPage =
-                    layout === "single" ||
-                    layout === "auto" ||
-                    (layout === "double" && pages.length % 2 !== 0);
-                
-                
-                if (
-                    shouldShowGhostPage &&
-                    !pages.includes(flexibleBlankPage)
-                ) {
-                
-                    const backCoverIndex = pages.indexOf(36);
-                
-                    if (backCoverIndex !== -1) {
-                
-                        pages.splice(
-                            backCoverIndex,
-                            0,
-                            flexibleBlankPage
-                        );
-                
-                    }
-                
-                }
+// GET VISIBLE PDF PAGES
+// ========================================
+
+function getVisiblePageNumbers() {
+
+    const pages = [];
+
+    const showHiragana =
+        languageCheckboxes.hiragana.checked;
+
+    const showPhonetic =
+        languageCheckboxes.phonetic.checked;
+
+    const showRomaji =
+        languageCheckboxes.romaji.checked;
+
+    const showEnglish =
+        languageCheckboxes.english.checked;
+
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+
+        if (permanentPages.includes(pageNumber)) {
+
+            pages.push(pageNumber);
+
+            continue;
+
+        }
+
+        if (showHiragana && hiraganaPages.includes(pageNumber)) {
+
+            pages.push(pageNumber);
+
+            continue;
+
+        }
+
+        if (showPhonetic && phoneticPages.includes(pageNumber)) {
+
+            pages.push(pageNumber);
+
+            continue;
+
+        }
+
+        if (showRomaji && romajiPages.includes(pageNumber)) {
+
+            pages.push(pageNumber);
+
+            continue;
+
+        }
+
+        if (showEnglish && englishPages.includes(pageNumber)) {
+
+            pages.push(pageNumber);
+
+        }
+
+    }
+
+
+    // ========================================
+    // FLEXIBLE BLANK PAGE
+    // ========================================
+
+    const layout = getReadingLayout();
+
+    const shouldShowGhostPage =
+        layout === "single" ||
+        layout === "auto" ||
+        (layout === "double" && pages.length % 2 !== 0);
+
+
+    if (
+        shouldShowGhostPage &&
+        !pages.includes(flexibleBlankPage)
+    ) {
+
+        const backCoverIndex = pages.indexOf(36);
+
+        if (backCoverIndex !== -1) {
+
+            pages.splice(
+                backCoverIndex,
+                0,
+                flexibleBlankPage
+            );
+
+        }
+
+    }
+
+    return pages;
+
+}
 
 
             // ========================================
