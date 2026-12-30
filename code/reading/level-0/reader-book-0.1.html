@@ -730,8 +730,6 @@
 
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 
-                    // Always include the cover, title, end, and back cover.
-
                     if (permanentPages.includes(pageNumber)) {
 
                         pages.push(pageNumber);
@@ -827,27 +825,51 @@
 
 
             // ========================================
-            // FIND PAGE INDEX
+            // FIND THE CLOSEST VISIBLE PAGE INDEX
             // ========================================
 
             function findPageIndex(originalPageNumber) {
 
-                const foundIndex =
-                    displayedPageNumbers.indexOf(originalPageNumber);
+                let closestIndex = 0;
 
-                if (foundIndex !== -1) {
+                for (let i = 0; i < displayedPageNumbers.length; i++) {
 
-                    return foundIndex;
+                    if (displayedPageNumbers[i] <= originalPageNumber) {
+
+                        closestIndex = i;
+
+                    } else {
+
+                        break;
+
+                    }
 
                 }
 
-                return 0;
+                return closestIndex;
 
             }
 
 
             // ========================================
-            // CHECK CURRENT SINGLE-PAGE MODE
+            // GET THE LAST INTERIOR SPREAD
+            // ========================================
+
+            function getLastInteriorSpreadStartPage() {
+
+                const interiorPages =
+                    visiblePageNumbers.slice(1, -1);
+
+                const lastSpreadIndex =
+                    Math.max(0, interiorPages.length - 2);
+
+                return interiorPages[lastSpreadIndex] || 2;
+
+            }
+
+
+            // ========================================
+            // CHECK WHETHER CURRENT VIEW IS SINGLE PAGE
             // ========================================
 
             function isCurrentViewSinglePage() {
@@ -921,10 +943,14 @@
 
 
             // ========================================
-            // SCHEDULE A COVER MODE TRANSITION
+            // SCHEDULE FRONT COVER TRANSITION
             // ========================================
 
-            function scheduleModeTransition(originalPageNumber, nextMode, sourceFlipbook) {
+            function scheduleModeTransition(
+                originalPageNumber,
+                nextMode,
+                sourceFlipbook
+            ) {
 
                 if (modeTransitionPending) return;
 
@@ -1002,22 +1028,25 @@
 
                 if (currentBookMode === "front") {
 
-                    // Temporary front-cover sequence.
-                    // The cover and title page are loaded individually.
+                    // Front cover and title page only.
 
                     displayedPageNumbers =
                         visiblePageNumbers.slice(0, 2);
 
-                } else if (
-                    currentBookMode === "interior" ||
-                    currentBookMode === "back"
-                ) {
+                } else if (currentBookMode === "interior") {
 
-                    // Remove the front cover from the interior book.
-                    // This keeps the double-page spreads aligned.
+                    // IMPORTANT:
+                    // Remove BOTH the front and back covers.
+                    // The back cover will be loaded separately.
 
                     displayedPageNumbers =
-                        visiblePageNumbers.slice(1);
+                        visiblePageNumbers.slice(1, -1);
+
+                } else if (currentBookMode === "back") {
+
+                    // Back cover only.
+
+                    displayedPageNumbers = [36];
 
                 } else {
 
@@ -1028,6 +1057,10 @@
 
                 }
 
+
+                // ========================================
+                // FIND STARTING PAGE
+                // ========================================
 
                 const pageToRestore =
                     findPageIndex(startOriginalPage);
@@ -1198,47 +1231,7 @@
                         ) {
 
                             scheduleModeTransition(
-                                originalPageNumber,
-                                "interior",
-                                thisPageFlip
-                            );
-
-                            return;
-
-                        }
-
-
-                        // ========================================
-                        // DOUBLE-PAGE READING TO BACK COVER
-                        // ========================================
-
-                        if (
-                            currentBookMode === "interior" &&
-                            originalPageNumber === 36
-                        ) {
-
-                            scheduleModeTransition(
-                                36,
-                                "back",
-                                thisPageFlip
-                            );
-
-                            return;
-
-                        }
-
-
-                        // ========================================
-                        // BACK COVER TO DOUBLE-PAGE READING
-                        // ========================================
-
-                        if (
-                            currentBookMode === "back" &&
-                            originalPageNumber !== 36
-                        ) {
-
-                            scheduleModeTransition(
-                                originalPageNumber,
+                                2,
                                 "interior",
                                 thisPageFlip
                             );
@@ -1324,7 +1317,7 @@
 
 
             // ========================================
-            // PAGE NAVIGATION BUTTONS
+            // PAGE NAVIGATION: PREVIOUS
             // ========================================
 
             document.getElementById("previous-button").onclick = function() {
@@ -1332,8 +1325,24 @@
                 if (!pageFlip) return;
 
 
-                // The interior book starts after the front cover.
-                // Allow Previous to return to the front cover.
+                // BACK COVER TO FINAL INTERIOR SPREAD
+
+                if (currentBookMode === "back") {
+
+                    const lastInteriorPage =
+                        getLastInteriorSpreadStartPage();
+
+                    createFlipbook(
+                        lastInteriorPage,
+                        "interior"
+                    );
+
+                    return;
+
+                }
+
+
+                // INTERIOR TO FRONT COVER
 
                 if (
                     currentBookMode === "interior" &&
@@ -1352,13 +1361,48 @@
             };
 
 
+            // ========================================
+            // PAGE NAVIGATION: NEXT
+            // ========================================
+
             document.getElementById("next-button").onclick = function() {
 
-                if (pageFlip) {
+                if (!pageFlip) return;
 
-                    pageFlip.flipNext();
+
+                // FINAL INTERIOR SPREAD TO BACK COVER
+
+                if (
+                    currentBookMode === "interior" &&
+                    useSeparateCovers()
+                ) {
+
+                    const activePageIndex =
+                        typeof pageFlip.getCurrentPageIndex === "function"
+                            ? pageFlip.getCurrentPageIndex()
+                            : currentPageIndex;
+
+                    const finalSpreadStartIndex =
+                        Math.max(0, displayedPageNumbers.length - 2);
+
+
+                    // When the reader is already on the final
+                    // interior spread, load the back cover alone.
+
+                    if (activePageIndex >= finalSpreadStartIndex) {
+
+                        createFlipbook(36, "back");
+
+                        return;
+
+                    }
 
                 }
+
+
+                // FRONT COVER OR NORMAL INTERIOR PAGE
+
+                pageFlip.flipNext();
 
             };
 
@@ -1424,7 +1468,6 @@
 
             const isFullscreen =
                 document.fullscreenElement === flipbook;
-
 
             const isMobile =
                 window.matchMedia("(max-width: 600px)").matches;
