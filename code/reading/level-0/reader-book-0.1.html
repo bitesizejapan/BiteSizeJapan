@@ -267,16 +267,13 @@
                 font-size: 13px;
             }
 
-            .reader-setting {
-                flex-direction: column;
-                gap: 5px;
-                font-size: 13px;
+            /* Hide Reading Layout on mobile. */
+
+            #layout-controls {
+                display: none;
             }
 
-            .reader-setting select {
-                max-width: 165px;
-                font-size: 13px;
-            }
+            /* Hide Fullscreen on mobile. */
 
             #fullscreen-button {
                 display: none;
@@ -307,7 +304,7 @@
                 min-width: 85px;
             }
 
-            /* Use navigation buttons only on mobile. */
+            /* Mobile navigation uses the buttons only. */
 
             #flipbook,
             #flipbook * {
@@ -458,7 +455,8 @@
         // BOOK SETTINGS
         // ========================================
 
-        const pdfUrl = "/BiteSizeJapan/uploads/books/level-0/Level%200%20-%20Book%201%20Book.pdf";
+        const pdfUrl =
+            "/BiteSizeJapan/uploads/books/level-0/Level%200%20-%20Book%201%20Book.pdf";
 
         const bookId = "book-0-1";
 
@@ -494,6 +492,8 @@
         const englishPages = [
             21, 25, 29, 33
         ];
+
+        // Flexible blank page.
 
         const flexibleBlankPage = 35;
 
@@ -623,19 +623,26 @@
             const mobileLayout =
                 window.matchMedia("(max-width: 600px)");
 
+
             let pageFlip = null;
 
             let currentPageIndex = 0;
 
             let rebuildRequest = 0;
 
-            let mobileNextInProgress = false;
+            let currentBookMode = "normal";
+
+            let displayedPageNumbers = [];
+
+            let visiblePageNumbers = [];
+
+            let modeTransitionPending = false;
+
+            let mobileTurnInProgress = false;
 
             const mobileFadeDuration = 200;
 
             const originalBookPages = [];
-
-            let visiblePageNumbers = [];
 
 
             // ========================================
@@ -683,6 +690,8 @@
 
             function getReadingLayout() {
 
+                // Match Rainbow's mobile configuration.
+
                 if (mobileLayout.matches) {
 
                     return "auto";
@@ -690,6 +699,20 @@
                 }
 
                 return layoutSelector.value;
+
+            }
+
+
+            // ========================================
+            // CHECK WHETHER COVERS SHOULD BE SEPARATE
+            // ========================================
+
+            function useSeparateCovers() {
+
+                return (
+                    !mobileLayout.matches &&
+                    layoutSelector.value === "double"
+                );
 
             }
 
@@ -716,6 +739,8 @@
 
 
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+
+                    // Always include the cover, title, end, and back cover.
 
                     if (permanentPages.includes(pageNumber)) {
 
@@ -777,10 +802,11 @@
                 // Only desktop Double Page mode needs
                 // an even number of pages.
                 //
-                // Mobile uses "auto" and skips this page.
+                // Mobile and desktop Single Page mode
+                // do not use the flexible blank page.
 
                 if (
-                    getReadingLayout() === "double" &&
+                    useSeparateCovers() &&
                     pages.length % 2 !== 0
                 ) {
 
@@ -804,16 +830,37 @@
 
 
             // ========================================
-            // FIND THE CLOSEST VISIBLE PAGE
+            // GET CURRENT ORIGINAL PDF PAGE
             // ========================================
 
-            function findVisiblePageIndex(originalPageNumber) {
+            function getCurrentOriginalPage() {
+
+                if (currentBookMode === "back") {
+
+                    return 36;
+
+                }
+
+                return (
+                    displayedPageNumbers[currentPageIndex] ||
+                    visiblePageNumbers[0] ||
+                    1
+                );
+
+            }
+
+
+            // ========================================
+            // FIND PAGE INDEX
+            // ========================================
+
+            function findPageIndex(originalPageNumber) {
 
                 let closestIndex = 0;
 
-                for (let i = 0; i < visiblePageNumbers.length; i++) {
+                for (let i = 0; i < displayedPageNumbers.length; i++) {
 
-                    if (visiblePageNumbers[i] <= originalPageNumber) {
+                    if (displayedPageNumbers[i] <= originalPageNumber) {
 
                         closestIndex = i;
 
@@ -831,36 +878,67 @@
 
 
             // ========================================
+            // GET LAST INTERIOR SPREAD
+            // ========================================
+
+            function getLastInteriorSpreadStartPage() {
+
+                const interiorPages =
+                    visiblePageNumbers.slice(1, -1);
+
+                const lastSpreadIndex =
+                    Math.max(0, interiorPages.length - 2);
+
+                return interiorPages[lastSpreadIndex] || 2;
+
+            }
+
+
+            // ========================================
+            // CHECK SINGLE-PAGE DISPLAY
+            // ========================================
+
+            function isCurrentViewSinglePage() {
+
+                return (
+                    mobileLayout.matches ||
+                    layoutSelector.value === "single" ||
+                    currentBookMode === "front" ||
+                    currentBookMode === "back"
+                );
+
+            }
+
+
+            // ========================================
             // UPDATE PAGE COUNTER AND PROGRESS
             // ========================================
 
             function updatePageCounter(pageIndex) {
 
-                if (visiblePageNumbers.length === 0) return;
-
-                const layout = getReadingLayout();
+                if (displayedPageNumbers.length === 0) return;
 
                 const firstIndex = Math.max(
                     0,
-                    Math.min(pageIndex, visiblePageNumbers.length - 1)
+                    Math.min(pageIndex, displayedPageNumbers.length - 1)
                 );
 
                 const firstOriginalPage =
-                    visiblePageNumbers[firstIndex];
+                    displayedPageNumbers[firstIndex];
 
                 let lastIndex = firstIndex;
 
-                if (layout === "double") {
+                if (!isCurrentViewSinglePage()) {
 
                     lastIndex = Math.min(
                         firstIndex + 1,
-                        visiblePageNumbers.length - 1
+                        displayedPageNumbers.length - 1
                     );
 
                 }
 
                 const lastOriginalPage =
-                    visiblePageNumbers[lastIndex];
+                    displayedPageNumbers[lastIndex];
 
 
                 if (firstIndex === lastIndex) {
@@ -891,24 +969,148 @@
 
 
             // ========================================
+            // SCHEDULE COVER MODE TRANSITION
+            // ========================================
+
+            function scheduleModeTransition(
+                originalPageNumber,
+                nextMode,
+                sourceFlipbook
+            ) {
+
+                if (modeTransitionPending) return;
+
+                modeTransitionPending = true;
+
+                requestAnimationFrame(function() {
+
+                    modeTransitionPending = false;
+
+                    // Ignore transitions from destroyed flipbooks.
+
+                    if (sourceFlipbook !== pageFlip) return;
+
+                    createFlipbook(
+                        originalPageNumber,
+                        nextMode
+                    );
+
+                });
+
+            }
+
+
+            // ========================================
             // CREATE FLIPBOOK
             // ========================================
 
-            function createFlipbook(startOriginalPage = 1) {
+            function createFlipbook(
+                startOriginalPage = 1,
+                requestedMode = null
+            ) {
 
                 const layout = getReadingLayout();
 
-                const isSinglePage = layout === "single";
+                const separateCovers = useSeparateCovers();
+
+
+                // ========================================
+                // DETERMINE BOOK MODE
+                // ========================================
+
+                let nextMode = "normal";
+
+                if (separateCovers) {
+
+                    if (requestedMode) {
+
+                        nextMode = requestedMode;
+
+                    } else if (startOriginalPage === 1) {
+
+                        nextMode = "front";
+
+                    } else if (startOriginalPage === 36) {
+
+                        nextMode = "back";
+
+                    } else {
+
+                        nextMode = "interior";
+
+                    }
+
+                }
+
+
+                currentBookMode = nextMode;
+
+                window.bookCoverDisplayMode = currentBookMode;
+
+
+                // ========================================
+                // DETERMINE WHICH PAGES TO LOAD
+                // ========================================
 
                 visiblePageNumbers = getVisiblePageNumbers();
 
+
+                if (currentBookMode === "front") {
+
+                    // Load the front cover and title page.
+                    // PageFlip displays them individually.
+
+                    displayedPageNumbers =
+                        visiblePageNumbers.slice(0, 2);
+
+                } else if (currentBookMode === "interior") {
+
+                    // Remove both covers from the interior.
+                    // This keeps the double-page spreads aligned.
+
+                    displayedPageNumbers =
+                        visiblePageNumbers.slice(1, -1);
+
+                } else if (currentBookMode === "back") {
+
+                    // Load only the back cover.
+
+                    displayedPageNumbers = [36];
+
+                } else {
+
+                    // Normal reading for Single Page,
+                    // mobile, and other layouts.
+
+                    displayedPageNumbers =
+                        visiblePageNumbers.slice();
+
+                }
+
+
+                // ========================================
+                // FIND STARTING PAGE
+                // ========================================
+
                 const pageToRestore =
-                    findVisiblePageIndex(startOriginalPage);
+                    findPageIndex(startOriginalPage);
 
                 currentPageIndex = pageToRestore;
 
 
-                // Destroy the previous flipbook.
+                // ========================================
+                // DETERMINE PAGE ORIENTATION
+                // ========================================
+
+                const isSinglePage =
+                    currentBookMode === "front" ||
+                    currentBookMode === "back" ||
+                    layout === "single";
+
+
+                // ========================================
+                // DESTROY PREVIOUS FLIPBOOK
+                // ========================================
 
                 if (pageFlip) {
 
@@ -917,6 +1119,7 @@
                     pageFlip = null;
 
                     window.pageFlipInstance = null;
+
 
                     const readerStage =
                         document.getElementById("reader-stage");
@@ -957,6 +1160,10 @@
                     if (thisRebuild !== rebuildRequest) return;
 
 
+                    // ========================================
+                    // CREATE PAGEFLIP INSTANCE
+                    // ========================================
+
                     pageFlip = new St.PageFlip(currentFlipbook, {
 
                         width: 400,
@@ -982,8 +1189,12 @@
                     });
 
 
+                    // ========================================
+                    // PREPARE PAGES
+                    // ========================================
+
                     const pagesForFlipbook =
-                        visiblePageNumbers.map(function(originalPageNumber) {
+                        displayedPageNumbers.map(function(originalPageNumber) {
 
                             const originalPage =
                                 originalBookPages[originalPageNumber];
@@ -1020,14 +1231,50 @@
                     window.pageFlipInstance = pageFlip;
 
 
-                    pageFlip.on("flip", function(event) {
+                    // ========================================
+                    // HANDLE PAGE TURNS
+                    // ========================================
+
+                    const thisPageFlip = pageFlip;
+
+                    thisPageFlip.on("flip", function(event) {
+
+                        if (thisPageFlip !== pageFlip) return;
 
                         currentPageIndex = event.data;
+
+                        const originalPageNumber =
+                            displayedPageNumbers[currentPageIndex];
+
+
+                        // ========================================
+                        // FRONT COVER TO DOUBLE-PAGE INTERIOR
+                        // ========================================
+
+                        if (
+                            currentBookMode === "front" &&
+                            originalPageNumber !== 1
+                        ) {
+
+                            scheduleModeTransition(
+                                2,
+                                "interior",
+                                thisPageFlip
+                            );
+
+                            return;
+
+                        }
+
 
                         updatePageCounter(currentPageIndex);
 
                     });
 
+
+                    // ========================================
+                    // RESTORE STARTING PAGE
+                    // ========================================
 
                     pageFlip.turnToPage(pageToRestore);
 
@@ -1036,6 +1283,154 @@
                     updatePageCounter(currentPageIndex);
 
                 });
+
+            }
+
+
+            // ========================================
+            // MOBILE DISSOLVE TRANSITION
+            // ========================================
+
+            function dissolveMobilePageTurn(direction) {
+
+                if (!pageFlip || mobileTurnInProgress) return;
+
+                const activePageFlip = pageFlip;
+
+                const flipbook =
+                    document.getElementById("flipbook");
+
+                if (!flipbook) return;
+
+
+                const currentIndex =
+                    activePageFlip.getCurrentPageIndex();
+
+                const pageCount =
+                    activePageFlip.getPageCount();
+
+
+                // Prevent turning beyond the first or last page.
+
+                if (
+                    direction === "next" &&
+                    currentIndex >= pageCount - 1
+                ) {
+
+                    return;
+
+                }
+
+                if (
+                    direction === "previous" &&
+                    currentIndex <= 0
+                ) {
+
+                    return;
+
+                }
+
+
+                mobileTurnInProgress = true;
+
+
+                // ========================================
+                // FADE OUT
+                // ========================================
+
+                flipbook.style.transition =
+                    "opacity " + mobileFadeDuration + "ms ease";
+
+                flipbook.style.opacity = "0";
+
+
+                // ========================================
+                // CHANGE PAGE WITHOUT PAGEFLIP ANIMATION
+                // ========================================
+
+                setTimeout(function() {
+
+                    // Make sure the flipbook hasn't been rebuilt.
+
+                    if (
+                        activePageFlip !== pageFlip ||
+                        flipbook !== document.getElementById("flipbook")
+                    ) {
+
+                        mobileTurnInProgress = false;
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        if (direction === "next") {
+
+                            activePageFlip.turnToNextPage();
+
+                        } else {
+
+                            activePageFlip.turnToPrevPage();
+
+                        }
+
+
+                        currentPageIndex =
+                            activePageFlip.getCurrentPageIndex();
+
+                        updatePageCounter(currentPageIndex);
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "Mobile page transition failed:",
+                            error
+                        );
+
+                    }
+
+
+                    // ========================================
+                    // FADE IN
+                    // ========================================
+
+                    requestAnimationFrame(function() {
+
+                        requestAnimationFrame(function() {
+
+                            if (
+                                activePageFlip !== pageFlip ||
+                                flipbook !== document.getElementById("flipbook")
+                            ) {
+
+                                mobileTurnInProgress = false;
+
+                                return;
+
+                            }
+
+
+                            flipbook.style.opacity = "1";
+
+
+                            setTimeout(function() {
+
+                                flipbook.style.transition = "";
+
+                                flipbook.style.opacity = "";
+
+                                mobileTurnInProgress = false;
+
+                            }, mobileFadeDuration);
+
+                        });
+
+                    });
+
+                }, mobileFadeDuration);
 
             }
 
@@ -1054,7 +1449,7 @@
             layoutSelector.addEventListener("change", function() {
 
                 const originalPage =
-                    visiblePageNumbers[currentPageIndex] || 1;
+                    getCurrentOriginalPage();
 
                 createFlipbook(originalPage);
 
@@ -1070,7 +1465,7 @@
                 checkbox.addEventListener("change", function() {
 
                     const originalPage =
-                        visiblePageNumbers[currentPageIndex] || 1;
+                        getCurrentOriginalPage();
 
                     saveLanguagePreferences();
 
@@ -1088,7 +1483,7 @@
             mobileLayout.addEventListener("change", function() {
 
                 const originalPage =
-                    visiblePageNumbers[currentPageIndex] || 1;
+                    getCurrentOriginalPage();
 
                 createFlipbook(originalPage);
 
@@ -1096,15 +1491,57 @@
 
 
             // ========================================
-            // PAGE NAVIGATION: PREVIOUS
+            // PREVIOUS BUTTON
             // ========================================
 
             document.getElementById("previous-button").onclick = function() {
 
                 if (!pageFlip) return;
 
-                // Keep the original Previous animation
-                // on both mobile and desktop.
+
+                // MOBILE: DISSOLVE TRANSITION
+
+                if (mobileLayout.matches) {
+
+                    dissolveMobilePageTurn("previous");
+
+                    return;
+
+                }
+
+
+                // BACK COVER TO FINAL INTERIOR SPREAD
+
+                if (currentBookMode === "back") {
+
+                    const lastInteriorPage =
+                        getLastInteriorSpreadStartPage();
+
+                    createFlipbook(
+                        lastInteriorPage,
+                        "interior"
+                    );
+
+                    return;
+
+                }
+
+
+                // INTERIOR TO FRONT COVER
+
+                if (
+                    currentBookMode === "interior" &&
+                    currentPageIndex === 0
+                ) {
+
+                    createFlipbook(1, "front");
+
+                    return;
+
+                }
+
+
+                // NORMAL DESKTOP PREVIOUS ANIMATION
 
                 pageFlip.flipPrev();
 
@@ -1112,7 +1549,7 @@
 
 
             // ========================================
-            // PAGE NAVIGATION: NEXT
+            // NEXT BUTTON
             // ========================================
 
             document.getElementById("next-button").onclick = function() {
@@ -1120,105 +1557,46 @@
                 if (!pageFlip) return;
 
 
-                // ========================================
                 // MOBILE: DISSOLVE TRANSITION
-                // ========================================
 
                 if (mobileLayout.matches) {
 
-                    // Prevent repeated clicks during the dissolve.
-
-                    if (mobileNextInProgress) return;
-
-
-                    // Do nothing if already on the final page.
-
-                    const currentIndex =
-                        pageFlip.getCurrentPageIndex();
-
-                    const pageCount =
-                        pageFlip.getPageCount();
-
-                    if (currentIndex >= pageCount - 1) return;
-
-
-                    const flipbook =
-                        document.getElementById("flipbook");
-
-                    if (!flipbook) return;
-
-
-                    mobileNextInProgress = true;
-
-
-                    // Fade out the current page.
-
-                    flipbook.style.transition =
-                        "opacity " + mobileFadeDuration + "ms ease";
-
-                    flipbook.style.opacity = "0";
-
-
-                    // Change the page after the fade-out.
-
-                    setTimeout(function() {
-
-                        try {
-
-                            if (pageFlip) {
-
-                                pageFlip.turnToNextPage();
-
-                            }
-
-                        } catch (error) {
-
-                            console.error(
-                                "Mobile page transition failed:",
-                                error
-                            );
-
-                        }
-
-
-                        // Wait for the new page to render.
-
-                        requestAnimationFrame(function() {
-
-                            requestAnimationFrame(function() {
-
-                                // Fade in the new page.
-
-                                flipbook.style.opacity = "1";
-
-
-                                // Release the button after the transition.
-
-                                setTimeout(function() {
-
-                                    flipbook.style.transition = "";
-
-                                    flipbook.style.opacity = "";
-
-                                    mobileNextInProgress = false;
-
-                                }, mobileFadeDuration);
-
-                            });
-
-                        });
-
-                    }, mobileFadeDuration);
-
+                    dissolveMobilePageTurn("next");
 
                     return;
 
                 }
 
 
-                // ========================================
-                // DESKTOP: ORIGINAL PAGE-FLIP ANIMATION
-                // ========================================
+                // FINAL INTERIOR SPREAD TO BACK COVER
+
+                if (
+                    currentBookMode === "interior" &&
+                    useSeparateCovers()
+                ) {
+
+                    const activePageIndex =
+                        pageFlip.getCurrentPageIndex();
+
+                    const finalSpreadStartIndex =
+                        Math.max(
+                            0,
+                            displayedPageNumbers.length - 2
+                        );
+
+
+                    if (activePageIndex >= finalSpreadStartIndex) {
+
+                        createFlipbook(36, "back");
+
+                        return;
+
+                    }
+
+                }
+
+
+                // NORMAL DESKTOP NEXT ANIMATION
 
                 pageFlip.flipNext();
 
@@ -1283,24 +1661,42 @@
 
             if (!flipbook || !pageFlip) return;
 
+
             const isFullscreen =
                 document.fullscreenElement === flipbook;
+
+            const isMobile =
+                window.matchMedia("(max-width: 600px)").matches;
+
+            const selectedLayout =
+                document.getElementById("reading-layout").value;
+
+            const coverMode =
+                window.bookCoverDisplayMode;
+
+            const isSinglePage =
+                isMobile ||
+                selectedLayout === "single" ||
+                coverMode === "front" ||
+                coverMode === "back";
+
+
+            // ========================================
+            // RESTORE NORMAL SIZING
+            // ========================================
 
             if (!isFullscreen) {
 
                 const settings = pageFlip.getSettings();
 
-                const isMobile =
-                    window.matchMedia("(max-width: 600px)").matches;
-
-                const single = !isMobile &&
-                    document.getElementById("reading-layout").value === "single";
-
-                settings.minWidth = single ? 700 : 300;
+                settings.minWidth = isMobile
+                    ? 300
+                    : (isSinglePage ? 700 : 300);
 
                 settings.maxWidth = 800;
 
                 settings.maxHeight = 1036;
+
 
                 const wrapper =
                     flipbook.querySelector(".stf__wrapper");
@@ -1320,14 +1716,9 @@
             }
 
 
-            const isMobile =
-                window.matchMedia("(max-width: 600px)").matches;
-
-            const selectedLayout =
-                document.getElementById("reading-layout").value;
-
-            const isSinglePage =
-                isMobile || selectedLayout === "single";
+            // ========================================
+            // CALCULATE FULLSCREEN SIZE
+            // ========================================
 
             const availableWidth =
                 Math.max(280, window.innerWidth - 48);
@@ -1337,7 +1728,8 @@
 
             const pageAspect = 400 / 518;
 
-            const spreadFactor = isSinglePage ? 1 : 2;
+            const spreadFactor =
+                isSinglePage ? 1 : 2;
 
 
             const fittedPageWidth = Math.min(
@@ -1356,6 +1748,10 @@
                 fittedPageWidth * spreadFactor;
 
 
+            // ========================================
+            // UPDATE PAGEFLIP SETTINGS
+            // ========================================
+
             const settings = pageFlip.getSettings();
 
             settings.minWidth = isSinglePage
@@ -1366,6 +1762,10 @@
 
             settings.maxHeight = fittedPageHeight;
 
+
+            // ========================================
+            // UPDATE PAGEFLIP WRAPPER
+            // ========================================
 
             const wrapper =
                 flipbook.querySelector(".stf__wrapper");
