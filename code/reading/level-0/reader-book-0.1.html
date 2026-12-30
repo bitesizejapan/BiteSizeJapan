@@ -789,34 +789,33 @@
                 // ========================================
                 // FLEXIBLE BLANK PAGE
                 // ========================================
-
-                // Only desktop Double Page mode needs
-                // an even number of pages.
-                //
-                // Mobile returns "auto" and skips this.
-
+                
+                const layout = getReadingLayout();
+                
+                const shouldShowGhostPage =
+                    layout === "single" ||
+                    layout === "auto" ||
+                    (layout === "double" && pages.length % 2 !== 0);
+                
+                
                 if (
-                    getReadingLayout() === "double" &&
-                    pages.length % 2 !== 0
+                    shouldShowGhostPage &&
+                    !pages.includes(flexibleBlankPage)
                 ) {
-
+                
                     const backCoverIndex = pages.indexOf(36);
-
+                
                     if (backCoverIndex !== -1) {
-
+                
                         pages.splice(
                             backCoverIndex,
                             0,
                             flexibleBlankPage
                         );
-
+                
                     }
-
+                
                 }
-
-                return pages;
-
-            }
 
 
             // ========================================
