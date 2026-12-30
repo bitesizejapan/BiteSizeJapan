@@ -1,4 +1,4 @@
-'''
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -308,13 +308,13 @@
                 min-width: 85px;
             }
 
-        /* MOBILE: DISABLE DIRECT FLIPBOOK INTERACTION */
+            /* Use navigation buttons only on mobile. */
 
-        #flipbook,
-        #flipbook * {
-            pointer-events: none !important;
-        }
-            
+            #flipbook,
+            #flipbook * {
+                pointer-events: none !important;
+            }
+
         }
 
         /* FULLSCREEN */
@@ -470,8 +470,6 @@
         // PAGE CATEGORIES
         // ========================================
 
-        // Pages that should always remain visible.
-
         const permanentPages = [
             1,  // Cover
             2,  // Title
@@ -479,34 +477,24 @@
             36  // Back Cover
         ];
 
-        // Hiragana pages.
-
         const hiraganaPages = [
             3, 6, 9, 12, 15,
             18, 22, 26, 30
         ];
-
-        // Phonetic pages.
 
         const phoneticPages = [
             4, 7, 10, 13, 16,
             19, 23, 27, 31
         ];
 
-        // Romaji pages.
-
         const romajiPages = [
             5, 8, 11, 14, 17,
             20, 24, 28, 32
         ];
 
-        // English pages.
-
         const englishPages = [
             21, 25, 29, 33
         ];
-
-        // Flexible blank page.
 
         const flexibleBlankPage = 35;
 
@@ -642,6 +630,10 @@
 
             let rebuildRequest = 0;
 
+            let mobileNextInProgress = false;
+
+            const mobileFadeDuration = 200;
+
             const originalBookPages = [];
 
             let visiblePageNumbers = [];
@@ -726,8 +718,6 @@
 
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 
-                    // Always include the cover, title, end, and back cover.
-
                     if (permanentPages.includes(pageNumber)) {
 
                         pages.push(pageNumber);
@@ -735,8 +725,6 @@
                         continue;
 
                     }
-
-                    // Include Hiragana pages if selected.
 
                     if (
                         showHiragana &&
@@ -749,8 +737,6 @@
 
                     }
 
-                    // Include Phonetic pages if selected.
-
                     if (
                         showPhonetic &&
                         phoneticPages.includes(pageNumber)
@@ -762,8 +748,6 @@
 
                     }
 
-                    // Include Romaji pages if selected.
-
                     if (
                         showRomaji &&
                         romajiPages.includes(pageNumber)
@@ -774,8 +758,6 @@
                         continue;
 
                     }
-
-                    // Include English pages if selected.
 
                     if (
                         showEnglish &&
@@ -793,10 +775,10 @@
                 // FLEXIBLE BLANK PAGE
                 // ========================================
 
-                // Only desktop Double Page mode needs an
-                // even number of pages.
+                // Only desktop Double Page mode needs
+                // an even number of pages.
                 //
-                // Mobile returns "auto", so it skips this.
+                // Mobile uses "auto" and skips this page.
 
                 if (
                     getReadingLayout() === "double" &&
@@ -1115,37 +1097,133 @@
 
 
             // ========================================
-            // PAGE NAVIGATION BUTTONS
+            // PAGE NAVIGATION: PREVIOUS
             // ========================================
 
             document.getElementById("previous-button").onclick = function() {
 
-                if (pageFlip) {
+                if (!pageFlip) return;
 
-                    pageFlip.flipPrev();
+                // Keep the original Previous animation
+                // on both mobile and desktop.
 
-                }
+                pageFlip.flipPrev();
 
             };
 
 
+            // ========================================
+            // PAGE NAVIGATION: NEXT
+            // ========================================
+
             document.getElementById("next-button").onclick = function() {
 
-            if (!pageFlip) return;
-        
-            // Mobile: advance without the animated flip.
-            if (mobileLayout.matches) {
-        
-                pageFlip.turnToNextPage();
-        
-            } else {
-        
-                // Desktop: keep the original animation.
+                if (!pageFlip) return;
+
+
+                // ========================================
+                // MOBILE: DISSOLVE TRANSITION
+                // ========================================
+
+                if (mobileLayout.matches) {
+
+                    // Prevent repeated clicks during the dissolve.
+
+                    if (mobileNextInProgress) return;
+
+
+                    // Do nothing if already on the final page.
+
+                    const currentIndex =
+                        pageFlip.getCurrentPageIndex();
+
+                    const pageCount =
+                        pageFlip.getPageCount();
+
+                    if (currentIndex >= pageCount - 1) return;
+
+
+                    const flipbook =
+                        document.getElementById("flipbook");
+
+                    if (!flipbook) return;
+
+
+                    mobileNextInProgress = true;
+
+
+                    // Fade out the current page.
+
+                    flipbook.style.transition =
+                        "opacity " + mobileFadeDuration + "ms ease";
+
+                    flipbook.style.opacity = "0";
+
+
+                    // Change the page after the fade-out.
+
+                    setTimeout(function() {
+
+                        try {
+
+                            if (pageFlip) {
+
+                                pageFlip.turnToNextPage();
+
+                            }
+
+                        } catch (error) {
+
+                            console.error(
+                                "Mobile page transition failed:",
+                                error
+                            );
+
+                        }
+
+
+                        // Wait for the new page to render.
+
+                        requestAnimationFrame(function() {
+
+                            requestAnimationFrame(function() {
+
+                                // Fade in the new page.
+
+                                flipbook.style.opacity = "1";
+
+
+                                // Release the button after the transition.
+
+                                setTimeout(function() {
+
+                                    flipbook.style.transition = "";
+
+                                    flipbook.style.opacity = "";
+
+                                    mobileNextInProgress = false;
+
+                                }, mobileFadeDuration);
+
+                            });
+
+                        });
+
+                    }, mobileFadeDuration);
+
+
+                    return;
+
+                }
+
+
+                // ========================================
+                // DESKTOP: ORIGINAL PAGE-FLIP ANIMATION
+                // ========================================
+
                 pageFlip.flipNext();
-        
-            }
-        
-        };
+
+            };
 
 
             // ========================================
@@ -1451,3 +1529,4 @@
 
 </body>
 </html>
+```
