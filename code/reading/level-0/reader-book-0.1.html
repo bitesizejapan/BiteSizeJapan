@@ -1,3 +1,4 @@
+'''
 <!DOCTYPE html>
 <html lang="en">
 
@@ -1130,13 +1131,21 @@
 
             document.getElementById("next-button").onclick = function() {
 
-                if (pageFlip) {
-
-                    pageFlip.flipNext();
-
-                }
-
-            };
+            if (!pageFlip) return;
+        
+            // Mobile: advance without the animated flip.
+            if (mobileLayout.matches) {
+        
+                pageFlip.turnToNextPage();
+        
+            } else {
+        
+                // Desktop: keep the original animation.
+                pageFlip.flipNext();
+        
+            }
+        
+        };
 
 
             // ========================================
