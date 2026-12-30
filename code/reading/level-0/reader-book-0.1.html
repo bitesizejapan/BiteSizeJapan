@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -267,16 +268,13 @@
                 font-size: 13px;
             }
 
-            .reader-setting {
-                flex-direction: column;
-                gap: 5px;
-                font-size: 13px;
+            /* Hide Reading Layout on mobile. */
+
+            #layout-controls {
+                display: none;
             }
 
-            .reader-setting select {
-                max-width: 165px;
-                font-size: 13px;
-            }
+            /* Hide Fullscreen on mobile. */
 
             #fullscreen-button {
                 display: none;
@@ -619,9 +617,6 @@
             }
 
 
-            const flipbookContainer =
-                document.getElementById("flipbook");
-
             const pageCounter =
                 document.getElementById("page-counter");
 
@@ -630,6 +625,7 @@
 
             const mobileLayout =
                 window.matchMedia("(max-width: 600px)");
+
 
             let pageFlip = null;
 
@@ -687,9 +683,11 @@
 
             function getReadingLayout() {
 
+                // Mobile always uses Single Page mode.
+
                 if (mobileLayout.matches) {
 
-                    return "auto";
+                    return "single";
 
                 }
 
@@ -788,10 +786,16 @@
                 // FLEXIBLE BLANK PAGE
                 // ========================================
 
-                // Insert the blank page before the back cover
-                // whenever the selected page count is odd.
+                // Only desktop Double Page mode needs an
+                // even number of pages.
+                //
+                // Mobile and desktop Single Page mode
+                // skip the flexible blank page.
 
-                if (pages.length % 2 !== 0) {
+                if (
+                    getReadingLayout() === "double" &&
+                    pages.length % 2 !== 0
+                ) {
 
                     const backCoverIndex = pages.indexOf(36);
 
@@ -949,13 +953,17 @@
                 const currentFlipbook =
                     document.getElementById("flipbook");
 
-                currentFlipbook.style.width = "90%";
+                currentFlipbook.style.width = mobileLayout.matches
+                    ? "95%"
+                    : "90%";
 
                 currentFlipbook.style.height = "560px";
 
                 currentFlipbook.style.maxWidth = "1100px";
 
-                currentFlipbook.style.margin = "20px auto 25px";
+                currentFlipbook.style.margin = mobileLayout.matches
+                    ? "15px auto 20px"
+                    : "20px auto 25px";
 
 
                 const thisRebuild = ++rebuildRequest;
@@ -974,7 +982,12 @@
 
                         size: "stretch",
 
-                        minWidth: isSinglePage ? 700 : 300,
+                        // Mobile uses a smaller minimum width
+                        // so the page can fit the available screen.
+
+                        minWidth: mobileLayout.matches
+                            ? 300
+                            : (isSinglePage ? 700 : 300),
 
                         maxWidth: 800,
 
@@ -1201,7 +1214,9 @@
                 const single = !isMobile &&
                     document.getElementById("reading-layout").value === "single";
 
-                settings.minWidth = single ? 700 : 300;
+                settings.minWidth = isMobile
+                    ? 300
+                    : (single ? 700 : 300);
 
                 settings.maxWidth = 800;
 
@@ -1433,3 +1448,4 @@
 
 </body>
 </html>
+```
