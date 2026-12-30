@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Rainbow | Bite Size Japan</title>
+    <title>Hiragana (あ Row) | Bite Size Japan</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/BiteSizeJapan/uploads/images/logo.png?v=2">
 
@@ -370,7 +370,7 @@
 
     <main id="reader-stage">
 
-        <h1>Level 1 – Book 1: Rainbow</h1>
+        <h1>Hiragana (あ Row)</h1>
 
         <p id="loading-message">Loading your book...</p>
 
@@ -389,8 +389,13 @@
                     <span class="language-heading">Show:</span>
 
                     <label class="language-option">
-                        <input type="checkbox" id="show-japanese" checked>
-                        Japanese
+                        <input type="checkbox" id="show-hiragana" checked>
+                        Hiragana
+                    </label>
+
+                    <label class="language-option">
+                        <input type="checkbox" id="show-phonetic" checked>
+                        Phonetic
                     </label>
 
                     <label class="language-option">
@@ -462,11 +467,11 @@
         // ========================================
 
         const pdfUrl =
-            "/BiteSizeJapan/uploads/books/level-1/Level%201%20-%20Book%201%20Book.pdf";
+            "/BiteSizeJapan/uploads/books/level-0/Level%200%20-%20Book%201%20Book.pdf";
 
-        const bookId = "book-1-1";
+        const bookId = "book-0-1";
 
-        const totalPages = 26;
+        const totalPages = 36;
 
 
         // ========================================
@@ -476,25 +481,32 @@
         const permanentPages = [
             1,  // Cover
             2,  // Title
-            24, // End
-            26  // Back Cover
+            34, // End
+            36  // Back Cover
         ];
 
-        const japanesePages = [
-            3, 6, 9, 12, 15, 18, 21
+        const hiraganaPages = [
+            3, 6, 9, 12, 15,
+            18, 22, 26, 30
+        ];
+
+        const phoneticPages = [
+            4, 7, 10, 13, 16,
+            19, 23, 27, 31
         ];
 
         const romajiPages = [
-            4, 7, 10, 13, 16, 19, 22
+            5, 8, 11, 14, 17,
+            20, 24, 28, 32
         ];
 
         const englishPages = [
-            5, 8, 11, 14, 17, 20, 23
+            21, 25, 29, 33
         ];
 
         // Flexible blank page.
 
-        const flexibleBlankPage = 25;
+        const flexibleBlankPage = 35;
 
 
         // ========================================
@@ -502,11 +514,13 @@
         // ========================================
 
         const preferenceKey =
-            "bitesizejapan-book-1-1-language-settings";
+            "bitesizejapan-book-0-1-language-settings";
 
         const languageCheckboxes = {
 
-            japanese: document.getElementById("show-japanese"),
+            hiragana: document.getElementById("show-hiragana"),
+
+            phonetic: document.getElementById("show-phonetic"),
 
             romaji: document.getElementById("show-romaji"),
 
@@ -596,7 +610,7 @@
 
         pdfjsLib.getDocument(pdfUrl).promise.then(async function(pdf) {
 
-            console.log("Level 1 Book 1 PDF loaded successfully!");
+            console.log("Level 0 Book 1 PDF loaded successfully!");
 
             console.log("Total pages:", pdf.numPages);
 
@@ -681,6 +695,8 @@
 
             function getReadingLayout() {
 
+                // Match Rainbow's mobile configuration.
+
                 if (mobileLayout.matches) {
 
                     return "auto";
@@ -700,8 +716,11 @@
 
                 const pages = [];
 
-                const showJapanese =
-                    languageCheckboxes.japanese.checked;
+                const showHiragana =
+                    languageCheckboxes.hiragana.checked;
+
+                const showPhonetic =
+                    languageCheckboxes.phonetic.checked;
 
                 const showRomaji =
                     languageCheckboxes.romaji.checked;
@@ -723,8 +742,19 @@
                     }
 
                     if (
-                        showJapanese &&
-                        japanesePages.includes(pageNumber)
+                        showHiragana &&
+                        hiraganaPages.includes(pageNumber)
+                    ) {
+
+                        pages.push(pageNumber);
+
+                        continue;
+
+                    }
+
+                    if (
+                        showPhonetic &&
+                        phoneticPages.includes(pageNumber)
                     ) {
 
                         pages.push(pageNumber);
@@ -773,7 +803,7 @@
                     !pages.includes(flexibleBlankPage)
                 ) {
 
-                    const backCoverIndex = pages.indexOf(26);
+                    const backCoverIndex = pages.indexOf(36);
 
                     if (backCoverIndex !== -1) {
 
@@ -1025,8 +1055,6 @@
                     currentPageIndex = pageToRestore;
 
                     updatePageCounter(currentPageIndex);
-
-                    updateFullscreenBookLayout();
 
                 });
 
@@ -1290,7 +1318,7 @@
             document.getElementById("loading-message").textContent =
                 "Your book is ready!";
 
-            console.log("Level 1 Book 1 flipbook created successfully!");
+            console.log("Level 0 Book 1 flipbook created successfully!");
 
         }).catch(function(error) {
 
