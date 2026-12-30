@@ -861,124 +861,44 @@
                 mobileTurnInProgress = false;
 
 
-                // Destroy the previous flipbook.
-
-                if (pageFlip) {
-
-                    pageFlip.destroy();
-
-                    pageFlip = null;
-
-                    window.pageFlipInstance = null;
-
-                    const readerStage = document.getElementById("reader-stage");
-
-                    const pageControls = document.getElementById("page-controls");
-
-                    const oldFlipbook = document.getElementById("flipbook");
-
-                    const newFlipbook = document.createElement("div");
-
-                    newFlipbook.id = "flipbook";
-
-                    readerStage.replaceChild(newFlipbook, oldFlipbook);
-
-                }
-
-
-                const flipbookContainer = document.getElementById("flipbook");
-
-                flipbookContainer.style.width = "90%";
-
-                flipbookContainer.style.height = "560px";
-
-                flipbookContainer.style.maxWidth = "1100px";
-
-                flipbookContainer.style.margin = "20px auto 25px";
-
-
-                const thisRebuild = ++rebuildRequest;
-
-
-                requestAnimationFrame(function() {
-
-                    if (thisRebuild !== rebuildRequest) return;
-
-
-                    pageFlip = new St.PageFlip(flipbookContainer, {
-
-                        width: 400,
-
-                        height: 518,
-
-                        size: "stretch",
-
-                        minWidth: isSinglePage ? 700 : 300,
-
-                        maxWidth: 800,
-
-                        minHeight: 363,
-
-                        maxHeight: 1036,
-
-                        showCover: false,
-
-                        usePortrait: true,
-
-                        mobileScrollSupport: false
-
-                    });
-
-
-                    const pagesForFlipbook = visiblePageNumbers.map(function(originalPageNumber) {
-
-                        const originalPage = originalBookPages[originalPageNumber];
-
-                        const clonedPage = originalPage.cloneNode(true);
-
-                        const originalCanvas = originalPage.querySelector("canvas");
-
-                        const clonedCanvas = clonedPage.querySelector("canvas");
-
-                        if (originalCanvas && clonedCanvas) {
-
-                            const clonedContext = clonedCanvas.getContext("2d");
-
-                            clonedContext.drawImage(originalCanvas, 0, 0);
-
-                        }
-
-                        return clonedPage;
-
-                    });
-
-
-                    pageFlip.loadFromHTML(pagesForFlipbook);
-
-                    window.pageFlipInstance = pageFlip;
-
-
-                    pageFlip.on("flip", function(event) {
-
-                        currentPageIndex = event.data;
-
-                        updatePageCounter(currentPageIndex);
-
-                    });
-
-
-                    pageFlip.turnToPage(pageToRestore);
-
-                    currentPageIndex = pageToRestore;
-
-                    updatePageCounter(currentPageIndex);
-
-                    updateFullscreenBookLayout();
-
-                });
-
+              // Destroy the previous flipbook.
+            
+            if (pageFlip) {
+            
+                pageFlip.destroy();
+            
+                pageFlip = null;
+            
+                window.pageFlipInstance = null;
+            
             }
-
+            
+            
+            // Always create a fresh flipbook container.
+            
+            const readerStage = document.getElementById("reader-stage");
+            
+            const pageControls = document.getElementById("page-controls");
+            
+            const oldFlipbook = document.getElementById("flipbook");
+            
+            const newFlipbook = document.createElement("div");
+            
+            newFlipbook.id = "flipbook";
+            
+            
+            // Replace the old container if it still exists.
+            // Otherwise, insert the new container in the correct location.
+            
+            if (oldFlipbook && oldFlipbook.parentNode) {
+            
+                oldFlipbook.parentNode.replaceChild(newFlipbook, oldFlipbook);
+            
+            } else {
+            
+                readerStage.insertBefore(newFlipbook, pageControls);
+            
+            }
 
             // ========================================
             // MOBILE PAGE TURNING
