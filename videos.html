@@ -7,14 +7,17 @@
 
     <title>Videos | Bite Size Japan</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="/BiteSizeJapan/uploads/images/logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="/BiteSizeJapan/uploads/images/logo.png?v=2">
 
-    <link rel="stylesheet" href="/BiteSizeJapan/code/header-footer/header-footer.css">
+    <link rel="stylesheet"
+          href="/BiteSizeJapan/code/header-footer/header-footer.css">
 
     <!-- Nunito Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <style>
 
@@ -74,8 +77,6 @@
         .youtube-button:hover {
             background-color: #c75f86;
         }
-
-        /* CSS-drawn external link arrow */
 
         .external-link-icon {
             position: relative;
@@ -377,7 +378,7 @@
             border-radius: 20px;
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
@@ -501,7 +502,8 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(10px);
-            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+            transition: opacity 0.2s ease, visibility 0.2s ease,
+                        transform 0.2s ease, background-color 0.2s ease;
         }
 
         .back-to-top.visible {
@@ -566,6 +568,7 @@
     </style>
 
 </head>
+
 
 <body>
 
@@ -651,34 +654,47 @@
 
             <h2>
                 Level 0
-                <span class="video-count" id="level0Count">2 videos</span>
+                <span class="video-count" id="level0Count">1 video</span>
             </h2>
 
         </div>
 
         <div class="carousel-wrapper">
 
-            <button class="carousel-arrow left" onclick="scrollCarousel('level0', -1)" aria-label="Previous videos">
+            <button
+                class="carousel-arrow left"
+                onclick="scrollCarousel('level0', -1)"
+                aria-label="Previous videos">
+
                 &#8249;
+
             </button>
+
 
             <div class="video-carousel" id="level0">
 
-                <!-- BOOK 1 VIDEO -->
+                <!-- LEVEL 0 - BOOK 1 READ ALOUD -->
 
                 <div
                     class="video-card"
                     data-added="1"
-                    onclick="openVideo('hG1iqI4VtNE')"
+                    onclick="openVideo('h10RkV8309c')"
                     role="button"
                     tabindex="0"
-                    onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVideo('hG1iqI4VtNE'); }">
+                    onkeydown="if(event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openVideo('h10RkV8309c');
+                    }">
 
                     <div class="video-thumbnail">
 
                         <img
-                            src="https://img.youtube.com/vi/hG1iqI4VtNE/hqdefault.jpg"
-                            alt="Level 0 Book 1 video thumbnail">
+                            src="https://img.youtube.com/vi/h10RkV8309c/hqdefault.jpg"
+                            alt="Level 0 Book 1 Read Aloud video thumbnail">
+
+                        <span class="new-badge">
+                            Level 0 · Book 1 Read Aloud
+                        </span>
 
                         <div class="play-button" aria-hidden="true"></div>
 
@@ -688,44 +704,12 @@
 
                         <span class="video-level">Level 0</span>
 
-                        <h3>Book 1 【N5】 Japanese Reading Practice</h3>
+                        <h3>Level 0 · Book 1 Read Aloud</h3>
 
-                        <p>Practice reading Japanese with beginner-friendly stories.</p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- BOOK 2 VIDEO -->
-
-                <div
-                    class="video-card"
-                    data-added="2"
-                    onclick="openVideo('eHPSMHieRjw')"
-                    role="button"
-                    tabindex="0"
-                    onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVideo('eHPSMHieRjw'); }">
-
-                    <div class="video-thumbnail">
-
-                        <img
-                            src="https://img.youtube.com/vi/eHPSMHieRjw/hqdefault.jpg"
-                            alt="Level 0 Book 2 video thumbnail">
-
-                        <span class="new-badge">NEW</span>
-
-                        <div class="play-button" aria-hidden="true"></div>
-
-                    </div>
-
-                    <div class="video-info">
-
-                        <span class="video-level">Level 0</span>
-
-                        <h3>Book 2 【N5】 Japanese Reading Practice</h3>
-
-                        <p>Continue your Japanese reading practice with Book 2.</p>
+                        <p>
+                            Follow along with the first book in the
+                            Bite Size Japan reading series.
+                        </p>
 
                     </div>
 
@@ -733,8 +717,14 @@
 
             </div>
 
-            <button class="carousel-arrow right" onclick="scrollCarousel('level0', 1)" aria-label="Next videos">
+
+            <button
+                class="carousel-arrow right"
+                onclick="scrollCarousel('level0', 1)"
+                aria-label="Next videos">
+
                 &#8250;
+
             </button>
 
         </div>
@@ -751,14 +741,22 @@
     <section class="video-section" id="otherVideosSection">
 
         <div class="section-heading">
+
             <h2>Other Videos</h2>
+
         </div>
 
         <div class="carousel-wrapper">
 
-            <button class="carousel-arrow left" onclick="scrollCarousel('otherVideos', -1)" aria-label="Previous videos">
+            <button
+                class="carousel-arrow left"
+                onclick="scrollCarousel('otherVideos', -1)"
+                aria-label="Previous videos">
+
                 &#8249;
+
             </button>
+
 
             <div class="video-carousel" id="otherVideos">
 
@@ -766,8 +764,14 @@
 
             </div>
 
-            <button class="carousel-arrow right" onclick="scrollCarousel('otherVideos', 1)" aria-label="Next videos">
+
+            <button
+                class="carousel-arrow right"
+                onclick="scrollCarousel('otherVideos', 1)"
+                aria-label="Next videos">
+
                 &#8250;
+
             </button>
 
         </div>
@@ -781,9 +785,14 @@
          VIDEO POPUP
     ======================================== -->
 
-    <div class="video-modal" id="videoModal" onclick="closeVideo(event)">
+    <div
+        class="video-modal"
+        id="videoModal"
+        onclick="closeVideo(event)">
 
-        <div class="modal-content" onclick="event.stopPropagation()">
+        <div
+            class="modal-content"
+            onclick="event.stopPropagation()">
 
             <button
                 class="modal-close"
@@ -842,11 +851,14 @@
 
             document.querySelectorAll(".video-carousel").forEach(function(carousel) {
 
-                const cards = Array.from(carousel.querySelectorAll(".video-card"));
+                const cards = Array.from(
+                    carousel.querySelectorAll(".video-card")
+                );
 
                 cards.sort(function(a, b) {
 
-                    return Number(a.dataset.added || 0) - Number(b.dataset.added || 0);
+                    return Number(a.dataset.added || 0) -
+                           Number(b.dataset.added || 0);
 
                 });
 
@@ -875,7 +887,8 @@
 
                 if (countLabel) {
 
-                    countLabel.textContent = count + (count === 1 ? " video" : " videos");
+                    countLabel.textContent =
+                        count + (count === 1 ? " video" : " videos");
 
                 }
 
@@ -895,8 +908,10 @@
             if (!carousel) return;
 
             carousel.scrollBy({
+
                 left: direction * 300,
                 behavior: "smooth"
+
             });
 
         }
@@ -911,7 +926,10 @@
             const modal = document.getElementById("videoModal");
             const player = document.getElementById("modalVideo");
 
-            player.src = "https://www.youtube.com/embed/" + videoID + "?autoplay=1";
+            player.src =
+                "https://www.youtube.com/embed/" +
+                videoID +
+                "?autoplay=1";
 
             modal.classList.add("active");
 
@@ -996,11 +1014,13 @@
 
                 if (cards.length > 0) {
 
-                    section.style.display = matchingVideos > 0 ? "block" : "none";
+                    section.style.display =
+                        matchingVideos > 0 ? "block" : "none";
 
                     if (message) {
 
-                        message.style.display = matchingVideos === 0 ? "block" : "none";
+                        message.style.display =
+                            matchingVideos === 0 ? "block" : "none";
 
                     }
 
@@ -1053,7 +1073,8 @@
         // BACK TO TOP BUTTON
         // ========================================
 
-        const backToTopButton = document.getElementById("backToTop");
+        const backToTopButton =
+            document.getElementById("backToTop");
 
         window.addEventListener("scroll", function() {
 
@@ -1093,58 +1114,100 @@
     </script>
 
 
-    <!-- SHARED HEADER & FOOTER LOADER -->
+    <!-- ========================================
+         SHARED HEADER & FOOTER LOADER
+    ======================================== -->
 
     <script>
 
         // Load website header
 
         fetch("/BiteSizeJapan/code/header-footer/header.html")
+
             .then(response => {
+
                 if (!response.ok) {
+
                     throw new Error("Could not load the shared header");
+
                 }
+
                 return response.text();
+
             })
+
             .then(data => {
+
                 document.getElementById("site-header").innerHTML = data;
 
                 const pageLinks = {
+
                     "Home": "/BiteSizeJapan/",
                     "Library": "/BiteSizeJapan/library.html",
                     "Videos": "/BiteSizeJapan/videos.html",
                     "Printables": "/BiteSizeJapan/printables.html",
                     "Study": "/BiteSizeJapan/study.html",
                     "About": "/BiteSizeJapan/about.html"
+
                 };
 
                 document.querySelectorAll(".site-header nav a").forEach(link => {
+
                     const label = link.textContent.trim();
+
                     if (pageLinks[label]) {
+
                         link.href = pageLinks[label];
+
                     }
 
-                    if (new URL(link.href, window.location.origin).pathname === window.location.pathname) {
+                    if (
+                        new URL(link.href, window.location.origin).pathname ===
+                        window.location.pathname
+                    ) {
+
                         link.classList.add("active");
+
                     }
+
                 });
+
             })
-            .catch(error => console.error("Header loading error:", error));
+
+            .catch(error => {
+
+                console.error("Header loading error:", error);
+
+            });
 
 
         // Load website footer
 
         fetch("/BiteSizeJapan/code/header-footer/footer.html")
+
             .then(response => {
+
                 if (!response.ok) {
+
                     throw new Error("Could not load the shared footer");
+
                 }
+
                 return response.text();
+
             })
+
             .then(data => {
+
                 document.getElementById("site-footer").innerHTML = data;
+
             })
-            .catch(error => console.error("Footer loading error:", error));
+
+            .catch(error => {
+
+                console.error("Footer loading error:", error);
+
+            });
 
     </script>
 
